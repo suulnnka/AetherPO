@@ -1,0 +1,22 @@
+# AetherPO
+
+开源、零开模、可手搓的便携单声道采样器与步进音序器（科学计算器尺寸，ESP32-S3 驱动）。
+
+![AetherPO Hero Render](docs/renders/aetherpo_mjf_dark.jpg)
+
+## 核心硬件规格
+- **尺寸与外观**：`84.4 × 154.0 × 16.8 mm`（TE OP-XY / Braun ET66 黑武士计算器工业风，R2.2 锐利倒角 + 三段阶梯沉台 + 7×5 圆点阵喇叭孔，全 3D 打印免支撑双壳）
+- **主控**：`ESP32-S3-WROOM-1-N16R8`（16MB Flash + 8MB Octal PSRAM，无 TF 卡，USB-C 直连管理采样）
+- **音频链路**：`ES8388`（24-bit Codec，软件单声道）+ `NS4150B` 功放 + `1511` 封闭音腔喇叭 + `4015` 硅胶减震麦 + 3.5mm Line In / Line Out
+- **交互界面**：`1.68"` 全彩长条屏（`142×428`，`NV3007`，焊接 13pin FPC）+ `4 × EC11` 带按压编码器（曜石黑/枪灰/暖钛灰 + 1 颗焦橙点缀）+ `4 × 5` 高特 MX 兼容矮轴（**亮黑色无刻键帽** + 背面反贴 `SK6812-MINI-E` RGB 边缘光晕）
+- **制造方式**：主板 **100% 背面单面贴片（JLC 经济型 SMT）** + 正面直插手焊 + 哑光黑 3D 打印上下壳（MJF PA12 / 哑光 PLA-CF）+ `503450` 软包锂电池
+
+## 仓库目录
+- [docs/hardware-spec.md](docs/hardware-spec.md) — 整机硬件架构、引脚分配表与总体规划
+- [docs/pre-schematic-design.md](docs/pre-schematic-design.md) — 原理图前 6 大子电路精确参数与 Layout 避坑规则
+- [docs/mechanical-design.md](docs/mechanical-design.md) — 3D 打印结构堆叠、紧固件清单与装机顺序
+- [hardware/bom-jlc-smt.csv](hardware/bom-jlc-smt.csv) — 嘉立创背面单面 SMT BOM 清单（含立创编号与基础库标注）
+- [cad/aetherpo_enclosure.scad](cad/aetherpo_enclosure.scad) — 参数化 OpenSCAD 外壳源码
+- [cad/stl/](cad/stl/) — 可直接切片打印的上壳与底壳 STL 文件
+- [cad/dxf/aetherpo_top_plate.dxf](cad/dxf/aetherpo_top_plate.dxf) — 2D 精确开孔参考图（用于立创 EDA / KiCad 器件对齐）
+- [docs/renders/](docs/renders/) — 哑光白 FDM、炭黑 MJF 尼龙与内部结构爆炸效果图
