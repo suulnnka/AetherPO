@@ -1,20 +1,20 @@
 Designator,Comment,Footprint,LCSC Part #,Qty,JLC Library,Notes
-U1,ESP32-S3-WROOM-1-N16R8,ESP32-S3-WROOM-1,C2913202,1,Extended,16MB Flash + 8MB Octal PSRAM (Bottom SMT)
+U1,ESP32-S3-WROOM-1-N8R2,ESP32-S3-WROOM-1,C2913204,1,Extended,8MB Flash + 2MB Quad PSRAM (Bottom SMT)
 U2,ES8388,QFN-28-EP(4x4),C365736,1,Extended,24-bit Audio Codec (2-in/2-out, software mono)
 U3,NS4150B,MSOP-8,C189961,1,Extended,3W Mono Audio Amp (Active-High CTRL for pop-free boot)
 U4,SY8089AAAC,SOT-23-5,C78988,1,Extended,2A Sync Buck for Digital 3.3V
 U5,SGM2036S-3.3XN5G/TR,SOT-23-5,C5152750,1,Extended,300mA Ultra-Low-Noise LDO for Audio AVDD 3.3V
 U6,TP4056,ESOP-8,C725790,1,Basic,1A LiPo Charger (Rprog=2.4k for 500mA)
-"U7,U8,U9",74HC165D,SOP-16,C61060,3,Extended,8-bit Shift Register x3 = 24-key NKRO scan
-U10,SN74LVC1T45DCKR,SC-70-6,C9382,1,Extended,3.3V-to-VSYS Level Shifter for SK6812-MINI-E
+"U7,U8,U9,U10",74HC165D,SOP-16,C61060,4,Extended,8-bit Shift Register x4 = 32-bit NKRO scan (16 MX + 12 small keys)
+U11,SN74LVC1T45DCKR,SC-70-6,C9382,1,Extended,3.3V-to-VSYS Level Shifter for SK6812-MINI-E
 D1,USBLC6-2SC6,SOT-23-6,C7519,1,Basic,USB 2.0 ESD Protection
 D2,B5819W,SOD-123,C8598,1,Basic,Schottky Diode for USB Power Path
 Q1,AO3401A,SOT-23,C15127,1,Basic,P-MOSFET for USB/Battery Power Path
 Q2,2N7002,SOT-23,C8545,1,Basic,N-MOSFET for LCD Backlight PWM
-LED1-LED20,SK6812MINI-E,LED-SK6812MINI-E-REV,C5149201,20,Extended,Reverse-mount RGB LED (3.4x3.0mm PCB cutout)
+LED1-LED16,SK6812MINI-E,LED-SK6812MINI-E-REV,C5149201,16,Extended,Reverse-mount RGB LED for 4x4 MX grid (3.4x3.0mm PCB cutout)
 J1,TYPE-C-31-M-12,USB-C-SMD-16P,C165948,1,Extended,USB-C 16-pin Receptacle
 L1,2.2uH 2A Shielded,IND-SMD-4018,C167220,1,Basic,Power Inductor for SY8089 Buck
-R_10K,10k 1%,R0603,C25804,42,Basic,Pull-ups (24 keys + 8 enc + EN/BOOT/BL/SHDN/PowerPath)
+R_10K,10k 1%,R0603,C25804,42,Basic,Pull-ups (28 keys + 8 enc + EN/BOOT/BL/SHDN/PowerPath + 1 spare)
 R_100K,100k 1%,R0603,C25803,3,Basic,Buck FB top + VBAT ADC divider
 R_22K,22k 1%,R0603,C25879,1,Basic,Buck FB bottom (~3.32V)
 R_5K1,5.1k 1%,R0603,C23186,2,Basic,USB-C CC1/CC2 pull-down
@@ -24,11 +24,11 @@ R_1K,1k 1%,R0603,C21190,3,Basic,Mic RC filter + TP4056 LED current limit
 R_330,330R 1%,R0603,C23138,1,Basic,LED data series damping
 R_33,33R 1%,R0603,C23140,5,Basic,I2S series damping resistors
 R_22,22R 1%,R0603,C23345,3,Basic,Headphone Out protection + LCD backlight limit
-C_100N,100nF 50V X7R,C0603,C14663,36,Basic,Decoupling (20x LED + ICs + ADC + EN)
+C_100N,100nF 50V X7R,C0603,C14663,33,Basic,Decoupling (16x LED + ICs incl. 4x 74HC165 + ADC + EN)
 C_10N,10nF 50V X7R,C0603,C57112,8,Basic,EC11 A/B phase RC hardware debounce
 C_1U,1uF 25V X5R,C0603,C15849,10,Basic,Audio AC coupling + LDO + Reset
 C_10U,10uF 16V X5R,C0603,C19702,10,Basic,TP4056 + ES8388 VMID/VREF + Mic RC + Amp
 C_22U,22uF 10V X5R,C0805,C45783,4,Basic,SY8089 In/Out + ESP32-S3 bulk
 C_47U,47uF 10V X5R,C1206,C96123,6,Extended,Line Out AC coupling (2x47uF per ch) + LED bulk
-SW_BOOT_RST,Tactile 3x4mm SMD,SW-SMD-3x4,C318884,2,Basic,Bottom BOOT & RST buttons
+SW_BOOT_RST,Tactile 3x4mm SMD,SW-SMD-3x4,C318884,2,Basic,Bottom BOOT & RST buttons (also fits 12x Top hand-soldered small keys)
 LED_CHG,Red/Green 0603 LED,LED0603,C2286,2,Basic,TP4056 Charge Status Indicators

@@ -4,9 +4,9 @@
 // Design Language:
 //   - Crisp architectural geometry (tight R=2.2mm corners, flat planar decks)
 //   - Visual slimming via stepped lower chassis bevel + recessed perimeter shadow seam
-//   - Full-width recessed upper visor band unifying the 1.68" 428x142 IPS strip
+//   - Full-width recessed upper visor band unifying 6 top keys + 1.68" IPS + 6 bottom keys + 7x5 speaker grille + mic
 //   - Dieter Rams / TE precision 7x5 circular dot-matrix 1511 speaker grille
-//   - Recessed architectural key-well frame for 4x5 glossy black low-profile keycaps
+//   - Recessed architectural key-well frame for 4x4 glossy black low-profile keycaps
 //   - Subtle side tactile grip serrations + integrated bottom-left lanyard slot
 //   - 100% 3D-printable (MJF PA12 black nylon / PLA-CF matte black), zero supports
 // ============================================================================
@@ -16,7 +16,7 @@ part = "assembly"; // Options: "top", "bottom", "assembly", "plate_2d"
 $fn = 48;
 
 // --- Global Architectural Envelope ---
-case_w       = 84.4;   // Sleeker scientific calculator width (was 86.0)
+case_w       = 84.4;   // Sleeker scientific calculator width
 case_l       = 154.0;
 corner_r     = 2.2;    // Tight TE / OP-XY architectural corner radius
 wall         = 2.0;    // Crisp 2.0mm precision wall
@@ -37,27 +37,36 @@ split_z      = 9.8;    // Clean split line with recessed shadow groove (below 3.
 pcb_w = 80.0;
 pcb_l = 148.6;
 
-// --- Key Grid (4 cols x 5 rows, MX 19.05mm pitch) ---
+// --- Key Grid (4 cols x 4 rows, MX 19.05mm pitch) ---
 pitch  = 19.05;
 col_xs = [-1.5 * pitch, -0.5 * pitch, 0.5 * pitch, 1.5 * pitch];
-row_ys = [17.80, -1.25, -20.30, -39.35, -58.40];
+row_ys = [-1.25, -20.30, -39.35, -58.40];
 mx_cutout = 14.0;
 
-// --- 4x EC11 Encoders (Aligned with 4 Key Columns) ---
-enc_y       = 40.2;
+// --- 4x EC11 Encoders (Aligned with 4 Key Columns, non-clickable) ---
+enc_y       = 18.6;
 enc_hole_d  = 7.6;
 enc_well_d  = 14.4;    // Subtle 0.4mm countersunk architectural ring around each knob
 
-// --- Top Visor Header (1.68" Screen + 7x5 Dot Speaker Grille + Mic) ---
-header_y    = 59.8;
-visor_w     = 76.4;
-visor_h     = 17.6;
+// --- Top Visor Header (6 top keys + 1.68" Screen + 6 bottom keys + 7x5 Dot Speaker Grille + Mic) ---
+header_y    = 50.2;
+visor_y     = 49.0;
+visor_w     = 77.2;
+visor_h     = 35.4;
 
 scr_x       = -14.2;   // Left-aligned inside visor band
 scr_aa_w    = 40.4;    // Active viewing window (39.68mm + tight margin)
 scr_aa_h    = 13.6;    // Active viewing window (13.16mm + tight margin)
 scr_glass_w = 45.6;
 scr_glass_h = 16.9;
+
+// 12x Small Tactile Keys (6 above screen + 6 below screen, aligned to screen width)
+sbtn_pitch  = 7.5;
+sbtn_xs     = [for (i = [-2.5 : 1 : 2.5]) scr_x + i * sbtn_pitch];
+sbtn_ys     = [63.3, 34.6]; // Top 6 (Y=63.3), Bottom 6 (Y=34.6, clears FPC slot & screw boss)
+sbtn_cut_w  = 5.2;
+sbtn_cut_h  = 3.8;
+sbtn_cut_r  = 0.9;
 
 spk_x       = 20.6;    // Precision 7x5 circular dot-matrix grille
 spk_w       = 15.4;
@@ -76,8 +85,8 @@ port_out_x  = 25.5;
 screw_pts = [
     [-37.0,  71.2],
     [ 37.0,  71.2],
-    [-37.0,  29.2],
-    [ 37.0,  29.2],
+    [-37.0,  29.4],
+    [ 37.0,  29.4],
     [-37.0, -71.5],
     [ 37.0, -71.5]
 ];
@@ -198,18 +207,18 @@ module top_shell() {
         }
 
         // --- Architectural Stepped Front Face Details (TE / OP-XY Style) ---
-        // A. Recessed Keypad Deck (0.8mm sunken tray framing the 4x5 glossy black keys)
-        translate([0, -20.3, deck_z])
+        // A. Recessed Keypad Deck (0.8mm sunken tray framing the 4x4 glossy black keys)
+        translate([0, -29.825, deck_z])
             linear_extrude(height = bezel_rim_h + 0.5)
-                rrect_2d(77.2, 96.4, 1.4);
+                rrect_2d(77.2, 77.4, 1.4);
 
         // B. Recessed Encoder Bar Channel (0.8mm sunken horizontal track for the 4 knobs)
         translate([0, enc_y, deck_z])
             linear_extrude(height = bezel_rim_h + 0.5)
                 rrect_2d(77.2, 16.4, 1.4);
 
-        // C. Recessed Full-Width Top Visor Band (unifies 1.68" screen + dot grille + mic)
-        translate([0, header_y, deck_z])
+        // C. Recessed Full-Width Top Visor Band (unifies 6+6 small keys + 1.68" screen + dot grille + mic)
+        translate([0, visor_y, deck_z])
             linear_extrude(height = bezel_rim_h + 0.5)
                 rrect_2d(visor_w, visor_h, 1.4);
 
@@ -222,11 +231,20 @@ module top_shell() {
                 }
 
         // --- Functional Precision Cutouts ---
-        // 4x5 MX Switch Cutouts (14.0 x 14.0 mm)
+        // 4x4 MX Switch Cutouts (14.0 x 14.0 mm)
         for (x = col_xs) {
             for (y = row_ys) {
                 translate([x, y, deck_z - plate_t / 2])
                     cube([mx_cutout, mx_cutout, plate_t + 2.0], center = true);
+            }
+        }
+
+        // 12x Small Tactile Button Cutouts (6 above screen + 6 below screen)
+        for (y = sbtn_ys) {
+            for (x = sbtn_xs) {
+                translate([x, y, deck_z - plate_t / 2])
+                    linear_extrude(height = plate_t + 2.0, center = true)
+                        rrect_2d(sbtn_cut_w, sbtn_cut_h, sbtn_cut_r);
             }
         }
 
@@ -363,6 +381,8 @@ module top_plate_2d() {
         rrect_2d(pcb_w, pcb_l, 2.0);
         for (x = col_xs) for (y = row_ys)
             translate([x, y]) square([mx_cutout, mx_cutout], center = true);
+        for (y = sbtn_ys) for (x = sbtn_xs)
+            translate([x, y]) rrect_2d(sbtn_cut_w, sbtn_cut_h, sbtn_cut_r);
         for (x = col_xs)
             translate([x, enc_y]) circle(d = enc_hole_d);
         translate([scr_x, header_y]) rrect_2d(scr_aa_w, scr_aa_h, 0.6);
@@ -393,7 +413,17 @@ module mockup_internals() {
                 cylinder(d = 12.6, h = 7.2);
     }
 
-    // 20x Glossy Black Low-Profile Keycaps (17.6 x 17.6 x 5.0 mm)
+    // 12x Small Tactile Keycaps (6 above screen + 6 below screen)
+    for (y = sbtn_ys) {
+        for (x = sbtn_xs) {
+            color([0.16, 0.16, 0.18])
+                translate([x, y, deck_z - 1.2])
+                    linear_extrude(height = 2.6)
+                        rrect_2d(sbtn_cut_w - 0.5, sbtn_cut_h - 0.5, 0.6);
+        }
+    }
+
+    // 16x Glossy Black Low-Profile Keycaps (17.6 x 17.6 x 5.0 mm)
     for (x = col_xs) {
         for (y = row_ys) {
             color([0.05, 0.05, 0.06])
