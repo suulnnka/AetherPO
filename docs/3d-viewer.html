@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AetherPO — 交互式 3D 渲染预览</title>
-  <meta name="description" content="AetherPO 开源便携单声道采样器与步进音序器（2.25 英寸 76×284 ST7789P3 长条屏，4×4 矮轴，6+6 小按键，4×EC11）交互式 3D 硬件模型与爆炸图预览。" />
+  <meta name="description" content="AetherPO 开源便携单声道采样器与步进音序器（2.25 英寸 76×284 ST7789P3 长条屏，4×4 矮轴，4+6 小按键，4×EC11）交互式 3D 硬件模型与爆炸图预览。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181c'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%23e85016'/%3E%3Crect x='6' y='8' width='11' height='4' rx='1' fill='%234fd1e8'/%3E%3Crect x='6' y='16' width='20' height='10' rx='2' fill='%232e2e35'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -466,8 +466,10 @@
         scrAaX: -9.8,
         scrAaW: 55.8,
         scrAaH: 15.2,
-        sbtnPitch: 8.8,
-        sbtnYs: [62.8, 35.0],
+        sbtnScrPitch: 55.8 / 4,
+        sbtnTopY: 62.8,
+        sbtnBotY: 35.0,
+        sbtnFixXs: [27.2, 35.0],
         sbtnCutW: 5.2,
         sbtnCutH: 3.8,
         sbtnCutR: 0.9,
@@ -475,7 +477,7 @@
         spkY: 49.0,
         spkW: 11.4,
         spkH: 15.4,
-        micX: 32.2,
+        micX: 19.2,
         micY: 35.0,
         micHoleD: 1.8,
         portSwX: -26.5,
@@ -488,7 +490,12 @@
           [-37.0, -71.5], [ 37.0, -71.5]
         ]
       };
-      CAD.sbtnXs = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].map(i => CAD.scrAaX + i * CAD.sbtnPitch);
+      CAD.sbtnScrXs = [-1.5, -0.5, 0.5, 1.5].map(i => CAD.scrAaX + i * CAD.sbtnScrPitch);
+      CAD.sbtnPts = [
+        ...CAD.sbtnScrXs.map(x => [x, CAD.sbtnTopY]),
+        ...CAD.sbtnScrXs.map(x => [x, CAD.sbtnBotY]),
+        ...CAD.sbtnFixXs.map(x => [x, CAD.sbtnBotY])
+      ];
 
       const SCALE = 0.02; // 1 mm -> 0.02 scene units (device ~ 1.69 x 3.08 x 0.34)
       const S = v => v * SCALE;
@@ -762,7 +769,7 @@
         pcb:  { group: new THREE.Group(), offset: 60,   label: '04 · 主 PCB (ESP32-S3-N8R2 / ES8311)', anchorY: 10 },
         comp: { group: new THREE.Group(), offset: 96,   label: '03 · 2.25" ST7789P3 10pin 屏 / 轴体 / 喇叭', anchorY: 13 },
         top:  { group: new THREE.Group(), offset: 136,  label: '02 · 一体化上壳 + 1.5mm 定位板', anchorY: 15.5 },
-        caps: { group: new THREE.Group(), offset: 170,  label: '01 · 4×4 矮键帽 / 4× 旋钮 / 6+6 小键帽', anchorY: 20 }
+        caps: { group: new THREE.Group(), offset: 170,  label: '01 · 4×4 矮键帽 / 4× 旋钮 / 4+6 小键帽', anchorY: 20 }
       };
       Object.values(layers).forEach(l => root.add(l.group));
 
@@ -946,15 +953,13 @@
         g.add(boxMM(CAD.spkW - 0.4, CAD.spkH - 0.4, 3.3, CAD.spkX, CAD.spkY, CAD.pcbTopZ + 0.1, mats.switchHousing));
         g.add(cylMM(7.5, 0.3, CAD.spkX, CAD.spkY, CAD.pcbTopZ + 3.3, mats.darkMetal, 20));
 
-        // 4015 silicone-boot mic at (32.2, 35.0)
+        // 4015 silicone-boot mic at (19.2, 35.0) between bottom-left 4 and bottom-right 2 keys
         g.add(cylMM(4.8, 2.4, CAD.micX, CAD.micY, CAD.pcbTopZ + 0.8, mats.silicone, 20));
 
-        // 12x 3x4mm SMD tactile switches (6 above + 6 below screen)
-        for (const y of CAD.sbtnYs) {
-          for (const x of CAD.sbtnXs) {
-            g.add(boxMM(4.0, 3.0, 1.4, x, y, CAD.pcbTopZ, mats.switchHousing));
-            g.add(cylMM(1.8, 0.6, x, y, CAD.pcbTopZ + 1.4, mats.smallKey, 12));
-          }
+        // 10x 3x4mm SMD tactile switches (4 top + 4 bottom-left + 2 bottom-right fixed)
+        for (const [x, y] of CAD.sbtnPts) {
+          g.add(boxMM(4.0, 3.0, 1.4, x, y, CAD.pcbTopZ, mats.switchHousing));
+          g.add(cylMM(1.8, 0.6, x, y, CAD.pcbTopZ + 1.4, mats.smallKey, 12));
         }
 
         // 4x EC11 rotary encoders (non-clickable)
@@ -982,7 +987,7 @@
         }
       }
 
-      // --- LAYER 02: TOP SHELL (INTEGRATED 1.5MM MX PLATE + 3 RECESSED DECKS + 76 EXACT CUTOUTS) ---
+      // --- LAYER 02: TOP SHELL (INTEGRATED 1.5MM MX PLATE + 3 RECESSED DECKS + 74 EXACT CUTOUTS) ---
       {
         const g = layers.top.group;
         const w = CAD.caseW, l = CAD.caseL, r = CAD.cornerR, wall = CAD.wall;
@@ -1006,8 +1011,8 @@
         for (const x of CAD.colXs) for (const y of CAD.rowYs) {
           plateShape.holes.push(makeRRectShape(CAD.mxCut, CAD.mxCut, 0.25, x, y, true));
         }
-        // 12x small tactile button cutouts (6+6)
-        for (const y of CAD.sbtnYs) for (const x of CAD.sbtnXs) {
+        // 10x small tactile button cutouts (4+6)
+        for (const [x, y] of CAD.sbtnPts) {
           plateShape.holes.push(makeRRectShape(CAD.sbtnCutW, CAD.sbtnCutH, CAD.sbtnCutR, x, y, true));
         }
         // 4x EC11 encoder holes
@@ -1069,7 +1074,7 @@
         }
       }
 
-      // --- LAYER 01: KEYCAPS (16x 4x4), KNOBS (4x FLUTED), SMALL KEYCAPS (12x 6+6) ---
+      // --- LAYER 01: KEYCAPS (16x 4x4), KNOBS (4x FLUTED), SMALL KEYCAPS (10x 4+6) ---
       const interactiveMeshes = [];
       const padMeshes = [];
       const padPress = new Float32Array(16);
@@ -1080,7 +1085,7 @@
         0, 1, 0, 0
       ];
       const smallBtnMeshes = [];
-      const smallBtnPress = new Float32Array(12);
+      const smallBtnPress = new Float32Array(10);
       const knobGroups = [];
       const knobVals = [0.68, 0.42, 0.55, 0.80]; // CUT, RES, PCH, VOL
 
@@ -1109,30 +1114,28 @@
           }
         }
 
-        // 12x small tactile keycaps (6 above + 6 below screen)
+        // 10x small tactile keycaps (4 top + 4 bottom-left aligned to screen + 2 bottom-right fixed)
         const sbtnGeo = extrudeXY(
           makeRRectShape(4.2, 2.8, 0.55),
           0, 2.2,
           { bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.22, bevelSegments: 2 }
         );
         const sbtnLabels = [
-          'PLAY', 'REC', 'WRITE', 'FX', 'BPM', 'SHIFT',
-          'SOUND', 'PATTERN', 'TRIM', 'MIX', 'COPY', 'CLEAR'
+          'SOUND', 'PATTERN', 'WRITE', 'FX',
+          'TRIM', 'MIX', 'BPM', 'CLEAR',
+          'PLAY', 'REC'
         ];
-        let sIdx = 0;
-        for (const y of CAD.sbtnYs) {
-          for (const x of CAD.sbtnXs) {
-            const m = new THREE.Mesh(sbtnGeo, mats.smallKey);
-            const baseY = S(CAD.deckZ - 0.9);
-            m.position.set(S(x), baseY, S(-y));
-            m.castShadow = true;
-            m.receiveShadow = true;
-            m.userData = { type: 'sbtn', index: sIdx, label: sbtnLabels[sIdx], baseY };
-            g.add(m);
-            smallBtnMeshes.push(m);
-            interactiveMeshes.push(m);
-            sIdx++;
-          }
+        for (let sIdx = 0; sIdx < CAD.sbtnPts.length; sIdx++) {
+          const [x, y] = CAD.sbtnPts[sIdx];
+          const m = new THREE.Mesh(sbtnGeo, mats.smallKey);
+          const baseY = S(CAD.deckZ - 0.9);
+          m.position.set(S(x), baseY, S(-y));
+          m.castShadow = true;
+          m.receiveShadow = true;
+          m.userData = { type: 'sbtn', index: sIdx, label: sbtnLabels[sIdx], baseY };
+          g.add(m);
+          smallBtnMeshes.push(m);
+          interactiveMeshes.push(m);
         }
 
         // 4x finely fluted cylindrical rotary knobs (Ø12.6 x 7.2 mm)
@@ -1627,7 +1630,7 @@
             lMat.opacity = 0.0;
           }
         }
-        for (let i = 0; i < 12; i++) {
+        for (let i = 0; i < smallBtnMeshes.length; i++) {
           smallBtnPress[i] *= Math.pow(0.0005, dt);
           const m = smallBtnMeshes[i];
           m.position.y = m.userData.baseY - S(smallBtnPress[i] * 0.6);

@@ -4,7 +4,7 @@
 // Mates directly with cad/aetherpo_enclosure.scad (v0.2, 2.25" 76x284):
 //   - 16x Low-Profile MX Keycap (17.6 x 17.6 x 4.8 mm, Cherry MX cross stem)
 //   -  4x Fluted EC11 Rotary Knob (Ø12.6 x 7.2 mm, Ø6mm D-shaft, 28 flutes)
-//   - 12x Captive Small Tactile Keycap (4.6 x 3.2 mm cap, 6.6 x 5.0 mm flange)
+//   - 10x Captive Small Tactile Keycap (4.6 x 3.2 mm cap, 6.6 x 5.0 mm flange)
 //
 // All parts are oriented for 100% SUPPORT-FREE 3D printing (MJF PA12 / SLA /
 // FDM 0.4mm nozzle, recommended 0.12mm layer height for FDM).
@@ -49,7 +49,7 @@ kn_ind_w     = 0.8;    // Recessed 12-o'clock indicator line (for optional white
 kn_ind_l     = 3.6;
 kn_ind_dep   = 0.45;
 
-// --- 3. Captive Small Tactile Keycap Parameters (print qty: 12) ---
+// --- 3. Captive Small Tactile Keycap Parameters (print qty: 10) ---
 // Sized for sbtn cutout 5.2 x 3.8 mm (R=0.9), plate_t=1.5mm, plate_gap=3.5mm
 // Change sw_h = 2.0 if using 3x4x2.0mm SMD switches instead of C318884 (H=1.5mm).
 sw_h         = 1.5;    // BOM default: C318884 (TS-1187A-B-A-B, H=1.5mm)
@@ -204,7 +204,7 @@ module small_keycap() {
 }
 
 // ============================================================================
-// Complete Print-Bed Plate (16x MX Keycaps + 4x EC11 Knobs + 12x Small Keycaps)
+// Complete Print-Bed Plate (16x MX Keycaps + 4x EC11 Knobs + 10x Small Keycaps)
 // ============================================================================
 
 module controls_plate_all() {
@@ -218,9 +218,9 @@ module controls_plate_all() {
         translate([(ix - 1.5) * 17.0, 36.0, 0])
             knob_ec11();
     }
-    // 2x6 = 12 Small Keycaps (10.5 x 9.0 mm spacing at top)
-    for (ix = [0:5]) for (iy = [0:1]) {
-        translate([(ix - 2.5) * 10.5, 51.0 + iy * 9.0, 0])
+    // 2x5 = 10 Small Keycaps (10.5 x 9.0 mm spacing at top; 4 top + 6 bottom)
+    for (ix = [0:4]) for (iy = [0:1]) {
+        translate([(ix - 2.0) * 10.5, 51.0 + iy * 9.0, 0])
             small_keycap();
     }
 }

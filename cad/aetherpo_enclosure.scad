@@ -4,7 +4,7 @@
 // Design Language:
 //   - Crisp architectural geometry (tight R=2.2mm corners, flat planar decks)
 //   - Visual slimming via stepped lower chassis bevel + recessed perimeter shadow seam
-//   - Full-width recessed upper visor band unifying 6 top keys + 2.25" TFT + 6 bottom keys + 5x7 vertical speaker grille + mic
+//   - Full-width recessed upper visor band unifying 4 top keys + 2.25" TFT + 6 bottom keys (4+2) + 5x7 vertical speaker grille + mic
 //   - Dieter Rams / TE precision 5x7 vertical circular dot-matrix 1511 speaker grille
 //   - Recessed architectural key-well frame for 4x4 glossy black low-profile keycaps
 //   - Subtle side tactile grip serrations + integrated bottom-left lanyard slot
@@ -48,7 +48,7 @@ enc_y       = 18.6;
 enc_hole_d  = 7.6;
 enc_well_d  = 14.4;    // Subtle 0.4mm countersunk architectural ring around each knob
 
-// --- Top Visor Header (6 top keys + 2.25" 76x284 Screen + 6 bottom keys + 5x7 Vertical Dot Speaker Grille + Mic) ---
+// --- Top Visor Header (4 top keys + 2.25" 76x284 Screen + 6 bottom keys [4+2] + 5x7 Vertical Dot Speaker Grille + Mic) ---
 header_y    = 49.0;    // Centered cleanly inside visor band
 visor_y     = 49.0;
 visor_w     = 77.2;
@@ -63,10 +63,18 @@ scr_aa_x    = -9.8;    // Active Area center (-7.8 - 2.0), aligns left edge with
 scr_aa_w    = 55.8;    // Viewing window (matches 55.69mm VA / 55.29mm AA)
 scr_aa_h    = 15.2;    // Viewing window (matches 15.20mm VA / 14.80mm AA)
 
-// 12x Small Tactile Keys (6 above screen + 6 below screen, aligned to Active Area)
-sbtn_pitch  = 8.8;
-sbtn_xs     = [for (i = [-2.5 : 1 : 2.5]) scr_aa_x + i * sbtn_pitch];
-sbtn_ys     = [62.8, 35.0]; // Top 6 (Y=62.8, clears antenna & Line In), Bottom 6 (Y=35.0, clears screw boss)
+// 10x Small Tactile Keys (4 above screen + 4 below-left aligned to screen + 2 fixed function keys on bottom-right)
+// Screen AA is 55.8mm wide -> 4 equal columns of 13.95mm so top 4 & bottom-left 4 sit dead-center per UI column
+sbtn_scr_pitch = scr_aa_w / 4; // 13.95mm -> X = [-30.725, -16.775, -2.825, +11.125]
+sbtn_top_y     = 62.8;         // Top 4 (clears antenna & Line In jack)
+sbtn_bot_y     = 35.0;         // Bottom 6 (clears M2 screw bosses at Ymax=31.8)
+sbtn_scr_xs    = [for (i = [-1.5 : 1 : 1.5]) scr_aa_x + i * sbtn_scr_pitch];
+sbtn_fix_xs    = [27.2, 35.0]; // Bottom-right 2 fixed function keys under speaker (7.8mm pitch, 1.0mm inside visor edge)
+sbtn_pts       = concat(
+    [for (x = sbtn_scr_xs) [x, sbtn_top_y]],
+    [for (x = sbtn_scr_xs) [x, sbtn_bot_y]],
+    [for (x = sbtn_fix_xs) [x, sbtn_bot_y]]
+);
 sbtn_cut_w  = 5.2;
 sbtn_cut_h  = 3.8;
 sbtn_cut_r  = 0.9;
@@ -77,15 +85,15 @@ spk_y       = header_y;
 spk_w       = 11.4;
 spk_h       = 15.4;
 
-// 4015 Mic positioned below speaker, aligned with bottom row of 6 small keys
-mic_x       = 32.2;
+// 4015 Mic positioned between bottom-left 4 screen keys and bottom-right 2 fixed keys (also farther from speaker)
+mic_x       = 19.2;
 mic_y       = 35.0;
 mic_hole_d  = 1.8;
 
 // --- Top Edge Ports (Y = +case_l/2) ---
 port_sw_x   = -26.5;
 port_usb_x  = -8.0;
-port_in_x   = 19.0;    // Shifted right to clear 6th top small key (Xmax=14.8)
+port_in_x   = 19.0;    // Clears 4th top small key (flange Xmax=14.425 vs jack Xmin=15.95)
 port_out_x  = 30.5;    // 11.5mm TRS jack pitch, clears top-right M2 boss (Xmin=34.6)
 
 // --- 6x M2 Mounting Screws ---
@@ -199,7 +207,7 @@ module top_shell() {
                         rrect_2d(spk_w, spk_h, 0.5);
                     }
 
-            // 3. 4015 Silicone-Boot Mic Retention Collar (below speaker, aligned with bottom small keys)
+            // 3. 4015 Silicone-Boot Mic Retention Collar (between bottom-left 4 screen keys and bottom-right 2 fixed keys)
             translate([mic_x, mic_y, deck_z - plate_t - 2.6])
                 cylinder(d = 7.2, h = 3.0);
 
@@ -224,7 +232,7 @@ module top_shell() {
             linear_extrude(height = bezel_rim_h + 0.5)
                 rrect_2d(77.2, 16.4, 1.4);
 
-        // C. Recessed Full-Width Top Visor Band (unifies 6+6 small keys + 2.25" screen + 5x7 dot grille + mic)
+        // C. Recessed Full-Width Top Visor Band (unifies 4+6 small keys + 2.25" screen + 5x7 dot grille + mic)
         translate([0, visor_y, deck_z])
             linear_extrude(height = bezel_rim_h + 0.5)
                 rrect_2d(visor_w, visor_h, 1.4);
@@ -246,13 +254,11 @@ module top_shell() {
             }
         }
 
-        // 12x Small Tactile Button Cutouts (6 above screen + 6 below screen)
-        for (y = sbtn_ys) {
-            for (x = sbtn_xs) {
-                translate([x, y, deck_z - plate_t / 2])
-                    linear_extrude(height = plate_t + 2.0, center = true)
-                        rrect_2d(sbtn_cut_w, sbtn_cut_h, sbtn_cut_r);
-            }
+        // 10x Small Tactile Button Cutouts (4 top + 4 bottom-left aligned to screen + 2 bottom-right fixed)
+        for (pt = sbtn_pts) {
+            translate([pt[0], pt[1], deck_z - plate_t / 2])
+                linear_extrude(height = plate_t + 2.0, center = true)
+                    rrect_2d(sbtn_cut_w, sbtn_cut_h, sbtn_cut_r);
         }
 
         // 4x EC11 Encoder Holes + crisp 0.3mm index tick marks at 12-o'clock
@@ -388,8 +394,8 @@ module top_plate_2d() {
         rrect_2d(pcb_w, pcb_l, 2.0);
         for (x = col_xs) for (y = row_ys)
             translate([x, y]) square([mx_cutout, mx_cutout], center = true);
-        for (y = sbtn_ys) for (x = sbtn_xs)
-            translate([x, y]) rrect_2d(sbtn_cut_w, sbtn_cut_h, sbtn_cut_r);
+        for (pt = sbtn_pts)
+            translate([pt[0], pt[1]]) rrect_2d(sbtn_cut_w, sbtn_cut_h, sbtn_cut_r);
         for (x = col_xs)
             translate([x, enc_y]) circle(d = enc_hole_d);
         translate([scr_aa_x, header_y]) rrect_2d(scr_aa_w, scr_aa_h, 0.6);
@@ -420,14 +426,12 @@ module mockup_internals() {
                 cylinder(d = 12.6, h = 7.2);
     }
 
-    // 12x Small Tactile Keycaps (6 above screen + 6 below screen)
-    for (y = sbtn_ys) {
-        for (x = sbtn_xs) {
-            color([0.16, 0.16, 0.18])
-                translate([x, y, deck_z - 1.2])
-                    linear_extrude(height = 2.6)
-                        rrect_2d(sbtn_cut_w - 0.5, sbtn_cut_h - 0.5, 0.6);
-        }
+    // 10x Small Tactile Keycaps (4 top + 4 bottom-left aligned to screen + 2 bottom-right fixed)
+    for (pt = sbtn_pts) {
+        color([0.16, 0.16, 0.18])
+            translate([pt[0], pt[1], deck_z - 1.2])
+                linear_extrude(height = 2.6)
+                    rrect_2d(sbtn_cut_w - 0.5, sbtn_cut_h - 0.5, 0.6);
     }
 
     // 16x Glossy Black Low-Profile Keycaps (17.6 x 17.6 x 5.0 mm)
