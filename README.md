@@ -17,7 +17,8 @@
 - [docs/mechanical-design.md](docs/mechanical-design.md) — 3D 打印结构堆叠、紧固件清单与装机顺序
 - [hardware/bom-jlc-smt.csv](hardware/bom-jlc-smt.csv) — 嘉立创背面单面 SMT BOM 清单（含立创编号与基础库标注）
 - [cad/aetherpo_enclosure.scad](cad/aetherpo_enclosure.scad) — 参数化 OpenSCAD 外壳源码
-- [cad/stl/](cad/stl/) — 可直接切片打印的上壳与底壳 STL 文件
+- [cad/aetherpo_controls.scad](cad/aetherpo_controls.scad) — 参数化 OpenSCAD 操作件源码（MX 矮键帽 / EC11 旋钮帽 / 防脱落小键帽）
+- [cad/stl/](cad/stl/) — 可直接零支撑切片打印的上壳、底壳、键帽、旋钮、小键帽及合盘 STL 文件
 - [cad/dxf/aetherpo_top_plate.dxf](cad/dxf/aetherpo_top_plate.dxf) — 2D 精确开孔参考图（用于立创 EDA / KiCad 器件对齐）
 - [docs/3d-viewer.html](docs/3d-viewer.html) — 交互式 3D 效果图网页（Three.js，支持旋转缩放、炭黑/哑光白切换、爆炸图层级、点击按键与旋钮实时联动 2.25" 屏幕波形）
 - [docs/renders/](docs/renders/) — 炭黑 MJF 尼龙、哑光白与内部结构爆炸效果图

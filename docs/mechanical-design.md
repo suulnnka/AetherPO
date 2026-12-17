@@ -46,9 +46,18 @@
 
 ## 4. 导出制造文件清单
 
-| 文件路径 | 用途 |
-| :--- | :--- |
-| `cad/aetherpo_enclosure.scad` | OpenSCAD 参数化源码（v0.2 TE 黑武士架构） |
-| `cad/stl/aetherpo_top_case.stl` | 3D 打印上壳（已倒扣，**零支撑直接切片**，2-流形水密校验通过） |
-| `cad/stl/aetherpo_bottom_case.stl` | 3D 打印底壳（平放，**零支撑直接切片**，2-流形水密校验通过） |
-| `cad/dxf/aetherpo_top_plate.dxf` | 精确 2D 开孔坐标图（直接导入立创 EDA / KiCad 对齐 PCB 器件） |
+| 文件路径 | 用途 | 推荐打印数量与摆放 |
+| :--- | :--- | :--- |
+| `cad/aetherpo_enclosure.scad` | OpenSCAD 参数化外壳源码（v0.2 TE 黑武士架构） | — |
+| `cad/aetherpo_controls.scad` | OpenSCAD 参数化操作件源码（键帽 / 旋钮 / 小键帽，支持 `fit_tol` 公差与 `sw_h` 微动高度微调） | — |
+| `cad/stl/aetherpo_top_case.stl` | 3D 打印上壳（2-流形水密校验通过） | `×1`，已倒扣，**零支撑直接切片** |
+| `cad/stl/aetherpo_bottom_case.stl` | 3D 打印底壳（2-流形水密校验通过） | `×1`，平放，**零支撑直接切片** |
+| `cad/stl/aetherpo_keycap_mx.stl` | 1U 无刻矮键帽（`17.6×17.6×4.8mm`，标准 Cherry MX 十字菊花轴心） | `×16`，已倒扣（顶面朝下），**零支撑** |
+| `cad/stl/aetherpo_knob_ec11.stl` | 28 齿竖纹矮旋钮帽（`Ø12.6×7.2mm`，`Ø6mm` D 型半轴，顶面带 12 点钟刻槽） | `×4`，已倒扣（顶面朝下），**零支撑**（建议 3 暗色 + 1 焦橙分色） |
+| `cad/stl/aetherpo_small_keycap.stl` | 防脱落小键帽（`4.6×3.2mm` 键帽 + `6.6×5.0mm` 内侧限位裙边，默认适配 `C318884` `H=1.5mm` 微动） | `×12`，裙边朝下平放，**零支撑** |
+| `cad/stl/aetherpo_controls_set.stl` | 全套操作件一键合盘（`16 键帽 + 4 旋钮 + 12 小键帽`） | `×1` 盘，**零支撑**，适合同色一键切片或三维猴打包报价 |
+| `cad/dxf/aetherpo_top_plate.dxf` | 精确 2D 开孔坐标图（直接导入立创 EDA / KiCad 对齐 PCB 器件） | — |
+
+> **3D 打印操作件公差提示**：
+> * 推荐 FDM 使用 **`0.12 mm` 层高**、MJF PA12 或 SLA 光固化树脂以获得顺滑的 MX 十字轴心与 EC11 D 型孔手感；若实测插拔偏紧/偏松，可在 `cad/aetherpo_controls.scad` 顶部调整 `fit_tol`（步进 `±0.05 mm`）。
+> * 若 12 颗正面辅助小微动选用 `3×4×2.0 mm` 规格（而非 BOM 默认 `C318884` `H=1.5 mm`），将 `sw_h` 改为 `2.0` 重新导出即可（或将小键帽底面磨薄 `0.5 mm`）。
