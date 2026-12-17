@@ -1,0 +1,41 @@
+Designator,Comment,Footprint,LCSC Part #,Qty,JLC Library,Notes
+U1,ESP32-S3-WROOM-1-N8R2,ESP32-S3-WROOM-1,C2913204,1,Extended,8MB Flash + 2MB Quad PSRAM (Top SMT, vertical, antenna facing top-left edge)
+U2,ES8311,QFN-20-EP(3x3),C962342,1,Extended,"24-bit Mono Audio Codec (1-in/1-out diff, I2C 0x18 when CE=GND)"
+U3,NS4150B,MSOP-8,C189961,1,Extended,"3W Mono Audio Amp (5V supply, 100k input resistors + 1uF BYPASS for 8R 0.5W protection)"
+U4,SY8089AAAC,SOT-23-5,C78988,1,Extended,2A Sync Buck for Digital 3.32V
+U5,SGM2036S-3.3XN5G/TR,SOT-23-5,C5152750,1,Extended,300mA Ultra-Low-Noise LDO for Audio AVDD 3.3V
+"U7,U8,U9,U10",74HC165D,SOP-16,C61060,4,Extended,8-bit Shift Register x4 = 32-bit NKRO scan (26 keys incl. ON direct, 6 unused to GND)
+U11,SN74LVC1T45DCKR,SC-70-6,C9382,1,Extended,3.3V-to-5V Level Shifter for WS2812B-2020-V6
+MK1,Analog MEMS Mic Top-Port,LGA-4(2.75x1.85),C7566905,1,Extended,"VERIFY VDD_max>=3.3V & stock in JLC (e.g. MSM421ACT012); no 2.2k bias needed"
+F1,PPTC 1A 6V,FUSE-1206,C6165191,1,Extended,Resettable fuse on VBUS_5V input (verify stock or swap to JLC basic/promo)
+D1,USBLC6-2SC6,SOT-23-6,C7519,1,Basic,USB 2.0 ESD Protection
+D3,1N4148W,SOD-123,C81598,1,Basic,PO-33 Sync In reverse-clamp diode
+Q2,AO3401A,SOT-23,C15127,1,Basic,P-MOSFET high-side LCD LEDA PWM switch (for 8-pin FPC with internal LEDK=GND)
+"Q4,Q5",AO3400A,SOT-23,C20917,2,Basic,"N-MOSFET: Q4 Line Out hw mute + Q5 LCD_BL inverter driving Q2 gate"
+Q3,MMBT3904,SOT-23,C20526,1,Basic,"NPN Transistor for PO-33 Sync In shaping (~0.76V trigger, active-low)"
+LED1-LED16,WS2812B-2020-V6,LED-SMD-2020,C52917434,16,Extended,"Top-mount RGB LED above each 4x4 switch (no PCB cutout; 3.3~5.3V)"
+LED_PWR,Green/Red 0603 LED,LED0603,C2286,1,Basic,5V Power-On Indicator
+L1,2.2uH 2A Shielded,IND-SMD-4018,C167220,1,Basic,Power Inductor for SY8089 Buck
+J1,TYPE-C-31-M-12,USB-C-SMD-16P,C165948,1,Extended,USB-C 16-pin Receptacle (Left edge Y=56, Top SMT)
+"J2,J3",PJ-327A 5P SMD,AUDIO-SMD-3.5-5P,C668605,2,Extended,"5-pin SMD 3.5mm TRS with dual NC switch (alt: C707227; VERIFY T/TN/R/RN/S pinout)"
+J4,FPC 0.5mm 8P Flip-Top,FPC-SMD-0.5-8P,C6364658,1,Extended,"Under LCD (T225X7-C08-07 23mm FPC folded 180 deg, 0.3mm thick); prefer H<=2.0mm bottom/dual contact & VERIFY Pin 1"
+J5,PH2.0-2P-LT (Vertical SMD),CONN-SMD-PH2.0-2P,C722761,1,Extended,"PH2.0-2P vertical SMD (8.0x5.4mm, H=6.5mm) for 8R 0.5W wired 1511 box speaker (alt R/A: C295747; DO NOT use C50198758)"
+J6,2.54mm 1x4P SMD Header,HDR-SMD-2.54-1x4,C3008580,1,Extended,"UART0 debug header (TX/RX/GND/3V3); verify stock/alt SMD 4P header"
+"SW1-SW26,SW_BOOT,SW_RST",Tactile 6x6mm SMD 4P,SW-SMD-6x6,C2837531,28,Extended,"26 keys + BOOT + RST (unified PO-33 style; VERIFY 100-160gf & H=3.1~4.3/5.0mm)"
+ENC1-ENC4,EC11 SMD Rotary Encoder,ENC-SMD-EC11,C22402307,4,Extended,"VERIFY stock & JLC SMT height limit (e.g. PEC11S/EC11J); leave SW pins NC if present"
+R_10K,10k 1%,R0603,C25804,43,Basic,"26 keys + 8 enc + EN + BOOT + BL_PD + Q2_PU + SHDN_PD + CTRL_ser + 3x SyncIn"
+R_100K,100k 1%,R0603,C25803,9,Basic,"Buck FB top(1) + LineIn R/RN bleed(2) + SyncIn B-E(1) + LINE_IN_DET PU(1) + HP_DET PU/RC(2) + NS4150B INP/INN(2, 0.5W protection)"
+R_22K,22k 1%,R0603,C25879,1,Basic,"Buck FB bottom(1, ~3.32V)"
+R_5K1,5.1k 1%,R0603,C23186,2,Basic,USB-C CC1/CC2 pull-down
+R_4K7,4.7k 1%,R0603,C23162,3,Basic,I2C SDA/SCL pull-up(2) + Line Out bleed(1)
+R_1K,1k 1%,R0603,C21190,2,Basic,Mic RC filter(1) + LED_PWR current limit(1)
+R_330,330R 1%,R0603,C23138,2,Basic,WS2812B data series damping(1) + Q5 gate series(1)
+R_33,33R 1%,R0603,C23140,5,Basic,I2S 5-line series damping resistors
+R_22,22R 1%,R0603,C23345,2,Basic,Mono Line Out dual-mono split/protection resistors (Tip & Ring)
+R_10,10R 1%,R0603,C22859,2,Basic,2x 10R parallel (5R) LCD LEDA backlight current limit (~64mA @ 3.32V)
+C_100N,100nF 50V X7R,C0603,C14663,34,Basic,"Decoupling: 16x LED + ICs (ESP32/ES8311x3/NS4150B/4x74HC165/LVC1T45/SY8089x2/SGM2036x2/Mic/LCD) + 2x NS4150B IN AC coupling"
+C_10N,10nF 50V X7R,C0603,C57112,8,Basic,EC11 A/B phase RC hardware debounce
+C_1U,1uF 25V X5R,C0603,C15849,12,Basic,"ES8311 VREF/VMID/AVDD(4) + audio AC coupling(3: Mic/R/MIC1N) + NS4150B BYPASS(1) + HP_DET RC(1) + LDO(2) + EN reset(1)"
+C_10U,10uF 16V X5R,C0603,C19702,3,Basic,Mic RC(1) + NS4150B VDD(1) + ES8311 AVDD bulk(1)
+C_22U,22uF 10V X5R,C0805,C45783,4,Basic,VBUS_5V bulk(1) + SY8089 In/Out(2) + ESP32-S3 bulk(1)
+C_47U,47uF 10V X5R,C1206,C96123,4,Extended,"Mono Line Out AC coupling (2x47uF parallel) + WS2812B bulk (2x47uF)"
