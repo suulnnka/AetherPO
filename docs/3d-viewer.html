@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AetherPO — 交互式 3D 渲染预览</title>
-  <meta name="description" content="AetherPO 开源便携单声道采样器与步进音序器（2.25 英寸 76×284 ST7789P3 长条屏，4×4 矮轴，5+5 加大小按键，C 型挖空 PCB 屏背 802050 电池，15.6mm 紧凑机身）交互式 3D 硬件模型与爆炸图预览。" />
+  <meta name="description" content="AetherPO 开源便携单声道采样器与步进音序器（2.25 英寸 76×284 ST7789P3 长条屏，4×4 矮轴，5+5 加大小按键，13.0~16.0mm 阶梯抬高屏，屏背 802050 电池）交互式 3D 硬件模型与爆炸图预览。" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181c'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%23e85016'/%3E%3Crect x='6' y='8' width='11' height='4' rx='1' fill='%234fd1e8'/%3E%3Crect x='6' y='16' width='20' height='10' rx='2' fill='%232e2e35'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -366,9 +366,9 @@
     <div class="brand">
       <div class="brand-row">
         <h1>AetherPO</h1>
-        <span class="rev">V0.4 · 2.25&quot;</span>
+        <span class="rev">V0.5 · 2.25&quot;</span>
       </div>
-      <div class="spec-line">84.4 × 160.0 × 15.6 MM · 76×284 ST7789P3 · 802050</div>
+      <div class="spec-line">84.4 × 160.0 × 13.0–16.0 MM · 76×284 ST7789P3 · 802050</div>
     </div>
 
     <nav class="cam-group" aria-label="视角预设">
@@ -428,7 +428,7 @@
       }
 
       // =========================================================================
-      // Exact CAD Dimensions (copied 1:1 from cad/aetherpo_enclosure.scad v0.4, in mm)
+      // Exact CAD Dimensions (copied 1:1 from cad/aetherpo_enclosure.scad v0.5, in mm)
       // OpenSCAD (x, y, z) -> Three.js (x, z, -y) so +Y is UP, front faces +Y,
       // top edge (+y) is toward -Z, bottom edge (-y) is toward +Z.
       // =========================================================================
@@ -438,15 +438,22 @@
         cornerR: 2.2,
         wall: 2.0,
         bottomFloor: 1.6,
-        pcbBottomZ: 8.0,
+        pcbBottomZ: 5.6,
         pcbT: 1.6,
-        pcbTopZ: 9.6,
+        pcbTopZ: 7.2,
         plateGap: 3.5,
         plateT: 1.5,
-        deckZ: 14.6,
-        bezelRimH: 1.0,
-        topZ: 15.6,
-        splitZ: 8.8,
+        deckZ: 12.2,
+        bezelRimH: 0.8,
+        topZLow: 13.0,
+        stepH: 3.0,
+        topZHigh: 16.0,
+        deckZHigh: 15.0,
+        plateBotZLow: 10.7,
+        plateBotZHigh: 13.5,
+        splitZ: 6.2,
+        rampY0: 45.0,
+        rampY1: 48.0,
         pcbW: 80.0,
         pcbL: 154.6,
         pcbCutXMax: 14.6,
@@ -458,10 +465,12 @@
         mxCut: 14.0,
         encY: 15.6,
         encHoleD: 7.6,
-        headerY: 56.0,
-        visorY: 47.3,
+        headerY: 56.8,
+        visorY: 56.8,
         visorW: 77.2,
-        visorH: 38.0,
+        visorH: 17.2,
+        btnTrayY: 36.8,
+        btnTrayH: 15.8,
         scrGlassX: -7.8,
         scrGlassW: 62.5,
         scrGlassH: 17.9,
@@ -471,17 +480,17 @@
         scrAaH: 15.2,
         sbtnScrPitch: 55.8 / 4,
         sbtnPwrX: 32.2,
-        sbtnR1Y: 41.6,
-        sbtnR2Y: 33.0,
+        sbtnR1Y: 41.2,
+        sbtnR2Y: 32.8,
         sbtnCutW: 10.6,
         sbtnCutH: 5.8,
         sbtnCutR: 1.2,
         spkX: 32.2,
-        spkY: 56.0,
+        spkY: 56.8,
         spkW: 11.4,
         spkH: 15.4,
         micX: 21.65,
-        micY: 37.3,
+        micY: 37.0,
         micHoleD: 1.8,
         micDishD: 3.4,
         batX: -13.1,
@@ -786,21 +795,21 @@
         const g = layers.bot.group;
         const w = CAD.caseW, l = CAD.caseL, r = CAD.cornerR, wall = CAD.wall;
 
-        // Bottom tapered base (0 -> 1.6mm) + floor slab
-        const botOuter = makeRRectShape(w - 3.2, l - 3.2, 1.4);
+        // Bottom tapered base (0 -> 1.2mm) + floor slab
+        const botOuter = makeRRectShape(w - 2.4, l - 2.4, 1.5);
         const floorMesh = new THREE.Mesh(
           extrudeXY(botOuter, 0.2, CAD.bottomFloor, { bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2, bevelSegments: 2 }),
           mats.shellBot
         );
         const taper = new THREE.Mesh(
-          extrudeXY(makeRRectShape(w - 1.4, l - 1.4, r - 0.2), 0.7, 1.6, { bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.7, bevelSegments: 2 }),
+          extrudeXY(makeRRectShape(w - 1.2, l - 1.2, r - 0.2), 0.6, 1.4, { bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelSegments: 2 }),
           mats.shellBot
         );
         taper.castShadow = taper.receiveShadow = true;
         floorMesh.castShadow = floorMesh.receiveShadow = true;
         g.add(taper, floorMesh);
 
-        // Lower perimeter walls (1.6 -> splitZ=8.8)
+        // Lower perimeter walls (1.4 -> splitZ=6.2)
         const wallShape = makeRRectShape(w, l, r);
         wallShape.holes.push(makeRRectShape(w - 2 * wall, l - 2 * wall, 1.0, 0, 0, true));
         const wallMesh = new THREE.Mesh(extrudeXY(wallShape, 1.4, CAD.splitZ), mats.shellBot);
@@ -810,11 +819,11 @@
         // Side grip serrations (subtle tactile ridges)
         for (const side of [-1, 1]) {
           for (let gy = -58; gy <= -18; gy += 2.8) {
-            g.add(boxMM(0.5, 0.8, 4.6, side * (w / 2 - 0.1), gy, 2.9, mats.shellTop));
+            g.add(boxMM(0.5, 0.8, 3.2, side * (w / 2 - 0.1), gy, 2.0, mats.shellTop));
           }
         }
 
-        // 6x internal PCB standoffs (all 6 clamp PCB at pcbBottomZ=8.0)
+        // 6x internal PCB standoffs (all 6 clamp PCB at pcbBottomZ=5.6)
         for (const [sx, sy] of CAD.screwPts) {
           const st = makeRRectShape(5.2, 5.2, 2.6, sx, sy);
           st.holes.push(makeCirclePath(sx, sy, 2.3));
@@ -824,16 +833,16 @@
           g.add(cylMM(3.6, 0.3, sx, sy, 0.05, mats.darkMetal, 16));
         }
 
-        // 802050 battery cradle behind 2.25" screen (52.2 x 21.5 mm at (-13.1, +56.95))
+        // 802050 battery cradle behind raised 2.25" screen (52.2 x 21.5 mm at (-13.1, +56.95))
         const cradle = makeRRectShape(CAD.batW + 2.8, CAD.batL + 2.8, 1.4, CAD.batX, CAD.batY);
         cradle.holes.push(makeRRectShape(CAD.batW, CAD.batL, 0.8, CAD.batX, CAD.batY, true));
-        const cm = new THREE.Mesh(extrudeXY(cradle, CAD.bottomFloor, CAD.bottomFloor + 6.2), mats.shellBot);
+        const cm = new THREE.Mesh(extrudeXY(cradle, CAD.bottomFloor, CAD.bottomFloor + 4.0), mats.shellBot);
         cm.receiveShadow = true;
         g.add(cm);
 
         // Anti-flex ribs under 4x4 MX grid (between switch columns)
         for (const sx of [-19.05, 0.0, 19.05]) {
-          g.add(boxMM(1.4, 62.0, 4.0, sx, -33.0, CAD.bottomFloor, mats.shellBot));
+          g.add(boxMM(1.4, 62.0, 2.4, sx, -33.0, CAD.bottomFloor, mats.shellBot));
         }
 
         // Rear TE accent groove
@@ -842,7 +851,7 @@
         g.add(new THREE.Mesh(extrudeXY(rear, -0.05, 0.12), mats.darkMetal));
       }
 
-      // --- LAYER 05: 802050 BATTERY (BEHIND SCREEN) ---
+      // --- LAYER 05: 802050 BATTERY (BEHIND RAISED SCREEN) ---
       {
         const g = layers.bat.group;
         const bat = new THREE.Mesh(
@@ -852,10 +861,10 @@
         bat.castShadow = bat.receiveShadow = true;
         g.add(bat);
         g.add(boxMM(4.2, 18.8, 7.5, CAD.batX + 23.0, CAD.batY, 1.9, mats.kapton));
-        g.add(boxMM(1.0, 10.0, 1.0, CAD.batX + 13.0, CAD.batY - 12.0, 5.0, mats.wireRed));
-        g.add(boxMM(1.0, 10.0, 1.0, CAD.batX + 16.0, CAD.batY - 12.0, 5.0, mats.wireBlk));
-        // Thin 0.5mm Kapton/PET insulating sheet between 802050 and 2.25" LCD back
-        g.add(boxMM(50.5, 20.0, 0.5, CAD.batX, CAD.batY, 9.75, mats.eva));
+        g.add(boxMM(1.0, 10.0, 1.0, CAD.batX + 13.0, CAD.batY - 12.0, 4.0, mats.wireRed));
+        g.add(boxMM(1.0, 10.0, 1.0, CAD.batX + 16.0, CAD.batY - 12.0, 4.0, mats.wireBlk));
+        // Thin 0.5mm Kapton/PET insulating sheet between 802050 and raised 2.25" LCD back
+        g.add(boxMM(50.5, 20.0, 0.5, CAD.batX, CAD.batY, 9.9, mats.eva));
       }
 
       // --- LAYER 04: C-NOTCHED MAIN PCB ---
@@ -930,8 +939,8 @@
       {
         const g = layers.comp.group;
 
-        // 2.25" 76x284 ST7789P3 bare LCD (62.5 x 17.9 x 2.36 mm at (-7.8, 56.0))
-        const lcdZ0 = CAD.pcbTopZ + 1.1;
+        // 2.25" 76x284 ST7789P3 bare LCD seated against raised 13.5mm hood underside
+        const lcdZ0 = CAD.plateBotZHigh - CAD.scrGlassT; // 11.14 mm
         g.add(boxMM(CAD.scrGlassW, CAD.scrGlassH, CAD.scrGlassT - 0.4, CAD.scrGlassX, CAD.headerY, lcdZ0, mats.lcdBack));
         g.add(boxMM(CAD.scrGlassW, CAD.scrGlassH, 0.42, CAD.scrGlassX, CAD.headerY, lcdZ0 + CAD.scrGlassT - 0.4, mats.lcdFrame));
         const scrPlane = new THREE.Mesh(new THREE.PlaneGeometry(S(55.3), S(14.8)), mats.screen);
@@ -942,22 +951,19 @@
         glassPlane.rotation.x = -Math.PI / 2;
         glassPlane.position.set(S(CAD.scrAaX), S(lcdZ0 + CAD.scrGlassT + 0.14), S(-CAD.headerY));
         g.add(glassPlane);
-        // Amber 10-pin soldered FPC exiting right short edge and folding downward
+        // Amber 10-pin soldered FPC exiting right short edge and folding down to PCB bottom
         g.add(boxMM(2.0, 8.6, 0.18, CAD.scrGlassX + CAD.scrGlassW / 2 + 0.6, CAD.headerY, lcdZ0 + 0.8, mats.fpc));
-        g.add(boxMM(0.18, 8.6, 5.2, CAD.scrGlassX + CAD.scrGlassW / 2 + 1.5, CAD.headerY, lcdZ0 - 4.3, mats.fpc));
-        g.add(boxMM(4.2, 8.6, 0.18, CAD.scrGlassX + CAD.scrGlassW / 2 - 0.5, CAD.headerY, lcdZ0 - 4.3, mats.fpc));
-        for (let p = 0; p < 10; p++) {
-          g.add(boxMM(1.8, 0.38, 0.22, CAD.scrGlassX + CAD.scrGlassW / 2 - 1.6, CAD.headerY - 3.15 + p * 0.7, CAD.pcbTopZ - 3.2, mats.gold));
-        }
+        g.add(boxMM(0.18, 8.6, 6.6, CAD.scrGlassX + CAD.scrGlassW / 2 + 1.5, CAD.headerY, CAD.pcbBottomZ - 0.2, mats.fpc));
+        g.add(boxMM(4.2, 8.6, 0.18, CAD.scrGlassX + CAD.scrGlassW / 2 - 0.5, CAD.headerY, CAD.pcbBottomZ - 0.2, mats.fpc));
 
-        // Vertical 1511 enclosed box speaker (11.4 x 15.4 x 3.4 mm at (32.2, 56.0))
-        g.add(boxMM(CAD.spkW - 0.4, CAD.spkH - 0.4, 3.3, CAD.spkX, CAD.spkY, CAD.pcbTopZ + 0.1, mats.switchHousing));
-        g.add(cylMM(7.5, 0.3, CAD.spkX, CAD.spkY, CAD.pcbTopZ + 3.3, mats.darkMetal, 20));
+        // Vertical 1511 enclosed box speaker seated up against raised 13.5mm hood underside
+        g.add(boxMM(CAD.spkW - 0.4, CAD.spkH - 0.4, 3.3, CAD.spkX, CAD.spkY, CAD.plateBotZHigh - 3.3, mats.switchHousing));
+        g.add(cylMM(7.5, 0.3, CAD.spkX, CAD.spkY, CAD.plateBotZHigh - 0.2, mats.darkMetal, 20));
 
-        // 4015 silicone-boot mic at (21.65, 37.3) crosshair between [F4/S4] and [ON/SHIFT]
+        // 4015 silicone-boot mic at (21.65, 37.0) crosshair between [F4/S4] and [ON/SHIFT]
         g.add(cylMM(4.8, 2.4, CAD.micX, CAD.micY, CAD.pcbTopZ + 0.8, mats.silicone, 20));
 
-        // 10x 3x4mm SMD tactile switches (5+5 below screen)
+        // 10x 3x4mm SMD tactile switches (5+5 on lower deck)
         for (const [x, y] of CAD.sbtnPts) {
           g.add(boxMM(4.0, 3.0, 1.4, x, y, CAD.pcbTopZ, mats.switchHousing));
           g.add(cylMM(1.8, 0.6, x, y, CAD.pcbTopZ + 1.4, mats.smallKey, 12));
@@ -987,16 +993,45 @@
         }
       }
 
-      // --- LAYER 02: TOP SHELL (INTEGRATED 1.5MM MX PLATE + 3 RECESSED DECKS) ---
+      // --- LAYER 02: TOP SHELL (13.0MM SLIM LOWER BODY + 45-DEG STEPPED 16.0MM SCREEN HOOD) ---
       {
         const g = layers.top.group;
         const w = CAD.caseW, l = CAD.caseL, r = CAD.cornerR, wall = CAD.wall;
-        const plateBotZ = CAD.deckZ - CAD.plateT; // 13.1 mm
+        const yTop = l / 2, yBot = -l / 2;
+        const pLow = CAD.plateBotZLow;   // 10.7 mm
+        const pHigh = CAD.plateBotZHigh; // 13.5 mm
 
-        // Outer side walls (splitZ=8.8 -> plateBotZ=13.1)
+        // Helper for lower/upper partial rounded rectangle
+        const makeHoodRect = (ww, y0, y1, rb) => {
+          const s = new THREE.Shape();
+          const x0 = -ww / 2, x1 = ww / 2;
+          s.moveTo(x0, y0);
+          s.lineTo(x1, y0);
+          s.lineTo(x1, y1 - rb);
+          s.absarc(x1 - rb, y1 - rb, rb, 0, Math.PI / 2, false);
+          s.lineTo(x0 + rb, y1);
+          s.absarc(x0 + rb, y1 - rb, rb, Math.PI / 2, Math.PI, false);
+          s.closePath();
+          return s;
+        };
+        const makeLowerRect = (ww, y0, y1, rf) => {
+          const s = new THREE.Shape();
+          const x0 = -ww / 2, x1 = ww / 2;
+          s.moveTo(x0 + rf, y0);
+          s.lineTo(x1 - rf, y0);
+          s.absarc(x1 - rf, y0 + rf, rf, -Math.PI / 2, 0, false);
+          s.lineTo(x1, y1);
+          s.lineTo(x0, y1);
+          s.lineTo(x0, y0 + rf);
+          s.absarc(x0 + rf, y0 + rf, rf, Math.PI, Math.PI * 1.5, false);
+          s.closePath();
+          return s;
+        };
+
+        // 1. Full outer side walls (splitZ=6.2 -> pLow=10.7)
         const sideShape = makeRRectShape(w, l, r);
         sideShape.holes.push(makeRRectShape(w - 2 * wall, l - 2 * wall, 1.0, 0, 0, true));
-        const sideMesh = new THREE.Mesh(extrudeXY(sideShape, CAD.splitZ + 0.25, plateBotZ), mats.shellTop);
+        const sideMesh = new THREE.Mesh(extrudeXY(sideShape, CAD.splitZ + 0.25, pLow), mats.shellTop);
         sideMesh.castShadow = sideMesh.receiveShadow = true;
         g.add(sideMesh);
 
@@ -1005,72 +1040,114 @@
         seamShape.holes.push(makeRRectShape(w - 2 * wall, l - 2 * wall, 1.0, 0, 0, true));
         g.add(new THREE.Mesh(extrudeXY(seamShape, CAD.splitZ, CAD.splitZ + 0.28), mats.shellBot));
 
-        // 1.5mm Integrated MX Plate (13.1 -> 14.6 mm) with exact cutouts
-        const plateShape = makeRRectShape(w, l, r);
+        // 2. Lower 1.5mm Integrated MX Plate (Y = -80..45.2, Z = 10.7..12.2)
+        const plateLowShape = makeLowerRect(w, yBot, CAD.rampY0 + 0.4, r);
         for (const x of CAD.colXs) for (const y of CAD.rowYs) {
-          plateShape.holes.push(makeRRectShape(CAD.mxCut, CAD.mxCut, 0.25, x, y, true));
+          plateLowShape.holes.push(makeRRectShape(CAD.mxCut, CAD.mxCut, 0.25, x, y, true));
         }
         for (const [x, y] of CAD.sbtnPts) {
-          plateShape.holes.push(makeRRectShape(CAD.sbtnCutW, CAD.sbtnCutH, CAD.sbtnCutR, x, y, true));
+          plateLowShape.holes.push(makeRRectShape(CAD.sbtnCutW, CAD.sbtnCutH, CAD.sbtnCutR, x, y, true));
         }
         for (const x of CAD.colXs) {
-          plateShape.holes.push(makeCirclePath(x, CAD.encY, CAD.encHoleD));
+          plateLowShape.holes.push(makeCirclePath(x, CAD.encY, CAD.encHoleD));
         }
-        plateShape.holes.push(makeRRectShape(CAD.scrAaW, CAD.scrAaH, 0.6, CAD.scrAaX, CAD.headerY, true));
-        for (let ix = -2; ix <= 2; ix++) {
-          for (let iy = -3; iy <= 3; iy++) {
-            plateShape.holes.push(makeCirclePath(CAD.spkX + ix * 2.1, CAD.spkY + iy * 2.1, 1.2));
-          }
-        }
-        plateShape.holes.push(makeCirclePath(CAD.micX, CAD.micY, CAD.micHoleD));
-
-        const plateMesh = new THREE.Mesh(extrudeXY(plateShape, plateBotZ, CAD.deckZ), mats.shellTop);
-        plateMesh.castShadow = plateMesh.receiveShadow = true;
-        g.add(plateMesh);
+        plateLowShape.holes.push(makeCirclePath(CAD.micX, CAD.micY, CAD.micHoleD));
+        const plateLowMesh = new THREE.Mesh(extrudeXY(plateLowShape, pLow, CAD.deckZ), mats.shellTop);
+        plateLowMesh.castShadow = plateLowMesh.receiveShadow = true;
+        g.add(plateLowMesh);
 
         // Subtle countersunk dish ring around mic pinhole
         const micDish = makeRRectShape(CAD.micDishD, CAD.micDishD, CAD.micDishD / 2, CAD.micX, CAD.micY);
         micDish.holes.push(makeCirclePath(CAD.micX, CAD.micY, CAD.micHoleD));
         g.add(new THREE.Mesh(extrudeXY(micDish, CAD.deckZ - 0.02, CAD.deckZ + 0.08), mats.shellBot));
 
-        // Raised 1.0mm Architectural Perimeter Bezel (14.6 -> 15.6 mm) with 3 recessed deck trays
-        const bezelShape = makeRRectShape(w - 0.5, l - 0.5, r - 0.2);
-        bezelShape.holes.push(makeRRectShape(77.2, 77.4, 1.4, 0, -32.825, true)); // Key-well
-        bezelShape.holes.push(makeRRectShape(77.2, 16.4, 1.4, 0, CAD.encY, true)); // Encoder channel
-        bezelShape.holes.push(makeRRectShape(CAD.visorW, CAD.visorH, 1.4, 0, CAD.visorY, true)); // Visor band
-        const bezelMesh = new THREE.Mesh(
-          extrudeXY(bezelShape, CAD.deckZ, CAD.topZ - 0.25, {
-            bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25, bevelSegments: 2
+        // 3. Lower Raised 0.8mm Perimeter Bezel (Y = -80..45.2, Z = 12.2..13.0) with 3 recessed trays
+        const bezelLowShape = makeLowerRect(w - 0.4, yBot + 0.2, CAD.rampY0 + 0.2, r - 0.2);
+        bezelLowShape.holes.push(makeRRectShape(77.2, 77.4, 1.4, 0, -32.825, true)); // Key-well
+        bezelLowShape.holes.push(makeRRectShape(77.2, 16.4, 1.4, 0, CAD.encY, true)); // Encoder channel
+        bezelLowShape.holes.push(makeRRectShape(77.2, CAD.btnTrayH, 1.4, 0, CAD.btnTrayY, true)); // 5+5 button tray
+        const bezelLowMesh = new THREE.Mesh(
+          extrudeXY(bezelLowShape, CAD.deckZ, CAD.topZLow - 0.2, {
+            bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2, bevelSegments: 2
           }),
           mats.shellTop
         );
-        bezelMesh.castShadow = bezelMesh.receiveShadow = true;
-        g.add(bezelMesh);
+        bezelLowMesh.castShadow = bezelLowMesh.receiveShadow = true;
+        g.add(bezelLowMesh);
+
+        // 4. Seamless 45-degree transition ramp wedge (Y = 45.0..48.0, Z = 10.7..16.0)
+        const rampProfile = new THREE.Shape();
+        rampProfile.moveTo(CAD.rampY0, pLow);
+        rampProfile.lineTo(CAD.rampY1 + 0.2, pLow);
+        rampProfile.lineTo(CAD.rampY1 + 0.2, CAD.topZHigh - 0.2);
+        rampProfile.lineTo(CAD.rampY1, CAD.topZHigh);
+        rampProfile.lineTo(CAD.rampY0, CAD.topZLow);
+        rampProfile.closePath();
+        const rampGeo = new THREE.ExtrudeGeometry(rampProfile, { depth: w, bevelEnabled: false });
+        rampGeo.translate(0, 0, -w / 2);
+        // Map profile (u=OpenSCAD Y, v=OpenSCAD Z, d=OpenSCAD X) -> Three.js (x=d, y=v, z=-u)
+        rampGeo.rotateY(Math.PI / 2);
+        rampGeo.scale(SCALE, SCALE, SCALE);
+        rampGeo.computeVertexNormals();
+        const rampMesh = new THREE.Mesh(rampGeo, mats.shellTop);
+        rampMesh.castShadow = rampMesh.receiveShadow = true;
+        g.add(rampMesh);
+
+        // 5. Raised Screen Hood Side Walls (Y = 47.8..80, Z = 10.7..13.5)
+        const hoodWallShape = makeHoodRect(w, CAD.rampY1 - 0.2, yTop, r);
+        hoodWallShape.holes.push(makeRRectShape(w - 2 * wall, (yTop - wall) - (CAD.rampY1 + 0.2), 1.0, 0, ((yTop - wall) + (CAD.rampY1 + 0.2)) / 2, true));
+        const hoodWallMesh = new THREE.Mesh(extrudeXY(hoodWallShape, pLow, pHigh), mats.shellTop);
+        hoodWallMesh.castShadow = hoodWallMesh.receiveShadow = true;
+        g.add(hoodWallMesh);
+
+        // 6. Raised Hood 1.5mm Plate (Y = 47.8..80, Z = 13.5..15.0) with Screen AA + 5x7 Speaker Grille
+        const plateHighShape = makeHoodRect(w, CAD.rampY1 - 0.2, yTop, r);
+        plateHighShape.holes.push(makeRRectShape(CAD.scrAaW, CAD.scrAaH, 0.6, CAD.scrAaX, CAD.headerY, true));
+        for (let ix = -2; ix <= 2; ix++) {
+          for (let iy = -3; iy <= 3; iy++) {
+            plateHighShape.holes.push(makeCirclePath(CAD.spkX + ix * 2.1, CAD.spkY + iy * 2.1, 1.2));
+          }
+        }
+        const plateHighMesh = new THREE.Mesh(extrudeXY(plateHighShape, pHigh, CAD.deckZHigh), mats.shellTop);
+        plateHighMesh.castShadow = plateHighMesh.receiveShadow = true;
+        g.add(plateHighMesh);
+
+        // 7. Raised Hood 1.0mm Bezel (Y = 47.8..80, Z = 15.0..16.0) with recessed visor band
+        const bezelHighShape = makeHoodRect(w - 0.4, CAD.rampY1, yTop - 0.2, r - 0.2);
+        bezelHighShape.holes.push(makeRRectShape(CAD.visorW, CAD.visorH, 1.4, 0, CAD.visorY, true));
+        const bezelHighMesh = new THREE.Mesh(
+          extrudeXY(bezelHighShape, CAD.deckZHigh, CAD.topZHigh - 0.2, {
+            bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2, bevelSegments: 2
+          }),
+          mats.shellTop
+        );
+        bezelHighMesh.castShadow = bezelHighMesh.receiveShadow = true;
+        g.add(bezelHighMesh);
 
         // 12-o'clock index tick marks above the 4 encoders
         for (const x of CAD.colXs) {
           g.add(boxMM(0.7, 1.4, 0.12, x, CAD.encY + 7.2, CAD.deckZ, mats.tick));
         }
 
-        // Internal screen glass alignment pocket
+        // Internal screen glass alignment pocket & 1511 speaker rim (on raised 13.5mm underside)
         const pocket = makeRRectShape(CAD.scrGlassW + 2.6, CAD.scrGlassH + 2.0, 1.0, CAD.scrGlassX - 0.3, CAD.headerY);
         pocket.holes.push(makeRRectShape(CAD.scrGlassW, CAD.scrGlassH, 0.4, CAD.scrGlassX, CAD.headerY, true));
-        g.add(new THREE.Mesh(extrudeXY(pocket, plateBotZ - 2.4, plateBotZ), mats.shellTop));
+        g.add(new THREE.Mesh(extrudeXY(pocket, pHigh - 2.4, pHigh), mats.shellTop));
 
-        // Internal 1511 speaker acoustic sealing rim
         const spkRim = makeRRectShape(CAD.spkW + 2.2, CAD.spkH + 2.2, 1.0, CAD.spkX, CAD.spkY);
         spkRim.holes.push(makeRRectShape(CAD.spkW, CAD.spkH, 0.5, CAD.spkX, CAD.spkY, true));
-        g.add(new THREE.Mesh(extrudeXY(spkRim, plateBotZ - 1.2, plateBotZ), mats.shellTop));
+        g.add(new THREE.Mesh(extrudeXY(spkRim, pHigh - 1.4, pHigh), mats.shellTop));
 
-        // Internal 4015 mic collar + 6 M2 brass-insert bosses
+        // Internal 4015 mic collar + 6 M2 brass-insert bosses (top 2 rise to pHigh=13.5)
         const micCol = makeRRectShape(7.0, 7.0, 3.5, CAD.micX, CAD.micY);
         micCol.holes.push(makeCirclePath(CAD.micX, CAD.micY, 5.0));
-        g.add(new THREE.Mesh(extrudeXY(micCol, plateBotZ - 2.6, plateBotZ), mats.shellTop));
-        for (const [sx, sy] of CAD.screwPts) {
+        g.add(new THREE.Mesh(extrudeXY(micCol, pLow - 2.6, pLow), mats.shellTop));
+        CAD.screwPts.forEach(([sx, sy], i) => {
+          const ceilZ = (i < 2) ? pHigh : pLow;
           const boss = makeRRectShape(4.8, 4.8, 2.4, sx, sy);
           boss.holes.push(makeCirclePath(sx, sy, 3.2));
-          g.add(new THREE.Mesh(extrudeXY(boss, CAD.pcbTopZ + 0.1, plateBotZ), mats.shellTop));
-        }
+          g.add(new THREE.Mesh(extrudeXY(boss, CAD.pcbTopZ + 0.1, ceilZ), mats.shellTop));
+        });
       }
 
       // --- LAYER 01: KEYCAPS (16x 4x4), KNOBS (4x FLUTED), ENLARGED SMALL KEYCAPS (10x 5+5) ---
