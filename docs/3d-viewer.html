@@ -759,7 +759,7 @@
       const layers = {
         bot:  { group: new THREE.Group(), offset: 0,    label: '06 · 底壳 + M2 螺柱 (MJF / PLA-CF)', anchorY: 5 },
         bat:  { group: new THREE.Group(), offset: 30,   label: '05 · 503450 锂电池 + EVA 防穿刺垫', anchorY: 6 },
-        pcb:  { group: new THREE.Group(), offset: 60,   label: '04 · 主 PCB (ESP32-S3-N8R2 / ES8388)', anchorY: 10 },
+        pcb:  { group: new THREE.Group(), offset: 60,   label: '04 · 主 PCB (ESP32-S3-N8R2 / ES8311)', anchorY: 10 },
         comp: { group: new THREE.Group(), offset: 96,   label: '03 · 2.25" ST7789P3 10pin 屏 / 轴体 / 喇叭', anchorY: 13 },
         top:  { group: new THREE.Group(), offset: 136,  label: '02 · 一体化上壳 + 1.5mm 定位板', anchorY: 15.5 },
         caps: { group: new THREE.Group(), offset: 170,  label: '01 · 4×4 矮键帽 / 4× 旋钮 / 6+6 小键帽', anchorY: 20 }
@@ -872,8 +872,8 @@
         g.add(boxMM(18.0, 18.0, 3.0, -14.0, 51.0, CAD.pcbBottomZ - 3.0, mats.metal));
         g.add(boxMM(18.0, 7.5, 0.8, -14.0, 63.75, CAD.pcbBottomZ - 0.8, mats.pcb));
         g.add(boxMM(14.0, 4.2, 0.15, -14.0, 64.0, CAD.pcbBottomZ - 0.9, mats.gold)); // PCB antenna trace
-        // Bottom SMT: ES8388 (4x4 QFN), NS4150B, TP4056, SY8089 + 2.2uH inductor, 4x 74HC165D
-        g.add(boxMM(4.0, 4.0, 0.9, 20.0, 56.0, CAD.pcbBottomZ - 0.9, mats.switchHousing));
+        // Bottom SMT: ES8311 (3x3 QFN-20), NS4150B, TP4056, SY8089 + 2.2uH inductor, 4x 74HC165D
+        g.add(boxMM(3.0, 3.0, 0.8, 20.0, 56.0, CAD.pcbBottomZ - 0.8, mats.switchHousing));
         g.add(boxMM(3.0, 3.0, 0.9, 29.0, 50.0, CAD.pcbBottomZ - 0.9, mats.switchHousing));
         g.add(boxMM(4.0, 4.0, 1.8, 4.0, 58.0, CAD.pcbBottomZ - 1.8, mats.darkMetal)); // 2.2uH inductor
         g.add(boxMM(4.9, 3.9, 1.4, -28.0, 54.0, CAD.pcbBottomZ - 1.4, mats.switchHousing)); // TP4056
