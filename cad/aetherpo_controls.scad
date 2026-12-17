@@ -1,10 +1,10 @@
 // ============================================================================
 // AetherPO — 3D-Printable Tactile Controls (Keycaps, Knobs, Small Keycaps)
 // ============================================================================
-// Mates directly with cad/aetherpo_enclosure.scad (v0.2, 2.25" 76x284):
+// Mates directly with cad/aetherpo_enclosure.scad (v0.4, 2.25" 76x284, 5+5 keys):
 //   - 16x Low-Profile MX Keycap (17.6 x 17.6 x 4.8 mm, Cherry MX cross stem)
 //   -  4x Fluted EC11 Rotary Knob (Ø12.6 x 7.2 mm, Ø6mm D-shaft, 28 flutes)
-//   - 10x Captive Small Tactile Keycap (4.6 x 3.2 mm cap, 6.6 x 5.0 mm flange)
+//   - 10x Enlarged Captive Tactile Keycap (10.0 x 5.2 mm cap, 12.0 x 7.2 mm flange)
 //
 // All parts are oriented for 100% SUPPORT-FREE 3D printing (MJF PA12 / SLA /
 // FDM 0.4mm nozzle, recommended 0.12mm layer height for FDM).
@@ -49,22 +49,22 @@ kn_ind_w     = 0.8;    // Recessed 12-o'clock indicator line (for optional white
 kn_ind_l     = 3.6;
 kn_ind_dep   = 0.45;
 
-// --- 3. Captive Small Tactile Keycap Parameters (print qty: 10) ---
-// Sized for sbtn cutout 5.2 x 3.8 mm (R=0.9), plate_t=1.5mm, plate_gap=3.5mm
+// --- 3. Enlarged Captive Small Tactile Keycap Parameters (print qty: 10) ---
+// Sized for v0.3 sbtn cutout 10.6 x 5.8 mm (R=1.2), plate_t=1.5mm, plate_gap=3.5mm
 // Change sw_h = 2.0 if using 3x4x2.0mm SMD switches instead of C318884 (H=1.5mm).
 sw_h         = 1.5;    // BOM default: C318884 (TS-1187A-B-A-B, H=1.5mm)
 plate_gap    = 3.5;
 plate_t      = 1.5;
-sb_flange_w  = 6.6;    // Captive retention flange (overhangs 5.2mm cutout by 0.7mm/side)
-sb_flange_l  = 5.0;    // Captive retention flange (overhangs 3.8mm cutout by 0.6mm/side)
-sb_flange_r  = 1.1;
+sb_flange_w  = 12.0;   // Captive retention flange (overhangs 10.6mm cutout by 0.7mm/side)
+sb_flange_l  = 7.2;    // Captive retention flange (overhangs 5.8mm cutout by 0.7mm/side)
+sb_flange_r  = 1.3;
 sb_flange_h  = plate_gap - sw_h - 0.15; // 1.85mm (0.15mm play, zero pre-load)
-sb_cap_w     = 4.6;    // 0.30mm clearance per side inside 5.2mm cutout
-sb_cap_l     = 3.2;    // 0.30mm clearance per side inside 3.8mm cutout
-sb_cap_r     = 0.7;
-sb_protrude  = 1.3;    // Protrudes 1.3mm above deck_z (0.5mm proud of outer bezel rim)
-sb_cap_h     = plate_t + sb_protrude;   // 2.8mm
-sb_chamfer   = 0.30;
+sb_cap_w     = 10.0;   // 0.30mm clearance per side inside 10.6mm cutout
+sb_cap_l     = 5.2;    // 0.30mm clearance per side inside 5.8mm cutout
+sb_cap_r     = 1.0;
+sb_protrude  = 1.4;    // Protrudes 1.4mm above deck_z (0.4mm proud of outer bezel rim)
+sb_cap_h     = plate_t + sb_protrude;   // 2.9mm
+sb_chamfer   = 0.35;
 
 // ============================================================================
 // Helper Primitives
@@ -218,9 +218,9 @@ module controls_plate_all() {
         translate([(ix - 1.5) * 17.0, 36.0, 0])
             knob_ec11();
     }
-    // 2x5 = 10 Small Keycaps (10.5 x 9.0 mm spacing at top; 4 top + 6 bottom)
+    // 2x5 = 10 Enlarged Small Keycaps (15.0 x 10.5 mm spacing at top; 5+5 below screen)
     for (ix = [0:4]) for (iy = [0:1]) {
-        translate([(ix - 2.0) * 10.5, 51.0 + iy * 9.0, 0])
+        translate([(ix - 2.0) * 15.0, 52.0 + iy * 10.5, 0])
             small_keycap();
     }
 }
