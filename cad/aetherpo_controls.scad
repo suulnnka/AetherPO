@@ -1,7 +1,7 @@
 // ============================================================================
 // AetherPO — 3D-Printable Tactile Controls (Keycaps, Knobs, Small Keycaps)
 // ============================================================================
-// Mates directly with cad/aetherpo_enclosure.scad (v0.5, 2.25" 76x284, 5+5 keys):
+// Mates directly with cad/aetherpo_enclosure.scad (v0.4, 2.25" 76x284, 5+5 keys):
 //   - 16x Low-Profile MX Keycap (17.6 x 17.6 x 4.8 mm, Cherry MX cross stem)
 //   -  4x Fluted EC11 Rotary Knob (Ø12.6 x 7.2 mm, Ø6mm D-shaft, 28 flutes)
 //   - 10x Enlarged Captive Tactile Keycap (10.0 x 5.2 mm cap, 12.0 x 7.2 mm flange)
