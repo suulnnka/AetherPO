@@ -4,8 +4,8 @@
 // Design Language:
 //   - Crisp architectural geometry (tight R=2.2mm corners, flat planar decks)
 //   - Visual slimming via stepped lower chassis bevel + recessed perimeter shadow seam
-//   - Full-width recessed upper visor band unifying 6 top keys + 1.68" IPS + 6 bottom keys + 7x5 speaker grille + mic
-//   - Dieter Rams / TE precision 7x5 circular dot-matrix 1511 speaker grille
+//   - Full-width recessed upper visor band unifying 6 top keys + 2.25" TFT + 6 bottom keys + 5x7 vertical speaker grille + mic
+//   - Dieter Rams / TE precision 5x7 vertical circular dot-matrix 1511 speaker grille
 //   - Recessed architectural key-well frame for 4x4 glossy black low-profile keycaps
 //   - Subtle side tactile grip serrations + integrated bottom-left lanyard slot
 //   - 100% 3D-printable (MJF PA12 black nylon / PLA-CF matte black), zero supports
@@ -48,38 +48,45 @@ enc_y       = 18.6;
 enc_hole_d  = 7.6;
 enc_well_d  = 14.4;    // Subtle 0.4mm countersunk architectural ring around each knob
 
-// --- Top Visor Header (6 top keys + 1.68" Screen + 6 bottom keys + 7x5 Dot Speaker Grille + Mic) ---
-header_y    = 50.2;
+// --- Top Visor Header (6 top keys + 2.25" 76x284 Screen + 6 bottom keys + 5x7 Vertical Dot Speaker Grille + Mic) ---
+header_y    = 49.0;    // Centered cleanly inside visor band
 visor_y     = 49.0;
 visor_w     = 77.2;
 visor_h     = 35.4;
 
-scr_x       = -14.2;   // Left-aligned inside visor band
-scr_aa_w    = 40.4;    // Active viewing window (39.68mm + tight margin)
-scr_aa_h    = 13.6;    // Active viewing window (13.16mm + tight margin)
-scr_glass_w = 45.6;
-scr_glass_h = 16.9;
+// 2.25" ST7789P3 bare panel: Glass 62.5 x 17.9 x 2.36 mm, Active Area 55.29 x 14.80 mm
+// Narrow bezel (1.61mm) on Left (-X), COG/FPC chin (5.60mm) on Right (+X) -> AA center is 2.0mm left of glass center
+scr_glass_x = -7.8;    // Glass spans X = [-39.05, +23.45], left pocket rim merges into inner wall
+scr_glass_w = 62.5;
+scr_glass_h = 17.9;
+scr_aa_x    = -9.8;    // Active Area center (-7.8 - 2.0), aligns left edge with 4x4 keycaps
+scr_aa_w    = 55.8;    // Viewing window (matches 55.69mm VA / 55.29mm AA)
+scr_aa_h    = 15.2;    // Viewing window (matches 15.20mm VA / 14.80mm AA)
 
-// 12x Small Tactile Keys (6 above screen + 6 below screen, aligned to screen width)
-sbtn_pitch  = 7.5;
-sbtn_xs     = [for (i = [-2.5 : 1 : 2.5]) scr_x + i * sbtn_pitch];
-sbtn_ys     = [63.3, 34.6]; // Top 6 (Y=63.3), Bottom 6 (Y=34.6, clears FPC slot & screw boss)
+// 12x Small Tactile Keys (6 above screen + 6 below screen, aligned to Active Area)
+sbtn_pitch  = 8.8;
+sbtn_xs     = [for (i = [-2.5 : 1 : 2.5]) scr_aa_x + i * sbtn_pitch];
+sbtn_ys     = [62.8, 35.0]; // Top 6 (Y=62.8, clears antenna & Line In), Bottom 6 (Y=35.0, clears screw boss)
 sbtn_cut_w  = 5.2;
 sbtn_cut_h  = 3.8;
 sbtn_cut_r  = 0.9;
 
-spk_x       = 20.6;    // Precision 7x5 circular dot-matrix grille
-spk_w       = 15.4;
-spk_h       = 11.4;
+// 1511 Speaker rotated 90 deg vertically (11.4 x 15.4 mm, 5x7 circular dot-matrix grille)
+spk_x       = 32.2;
+spk_y       = header_y;
+spk_w       = 11.4;
+spk_h       = 15.4;
 
-mic_x       = 34.4;    // Minimalist single recessed mic port
+// 4015 Mic positioned below speaker, aligned with bottom row of 6 small keys
+mic_x       = 32.2;
+mic_y       = 35.0;
 mic_hole_d  = 1.8;
 
 // --- Top Edge Ports (Y = +case_l/2) ---
 port_sw_x   = -26.5;
 port_usb_x  = -8.0;
-port_in_x   = 11.0;
-port_out_x  = 25.5;
+port_in_x   = 19.0;    // Shifted right to clear 6th top small key (Xmax=14.8)
+port_out_x  = 30.5;    // 11.5mm TRS jack pitch, clears top-right M2 boss (Xmin=34.6)
 
 // --- 6x M2 Mounting Screws ---
 screw_pts = [
@@ -184,25 +191,25 @@ module top_shell() {
                     cylinder(d = 4.8, h = deck_z - plate_t - pcb_top_z + 0.4);
             }
 
-            // 2. 1511 Speaker Acoustic Sealing Rim
-            translate([spk_x, header_y, deck_z - plate_t - 1.2])
+            // 2. 1511 Speaker Acoustic Sealing Rim (rotated 90 deg vertically)
+            translate([spk_x, spk_y, deck_z - plate_t - 1.2])
                 linear_extrude(height = 1.6)
                     difference() {
                         rrect_2d(spk_w + 2.2, spk_h + 2.2, 1.0);
                         rrect_2d(spk_w, spk_h, 0.5);
                     }
 
-            // 3. 4015 Silicone-Boot Mic Retention Collar
-            translate([mic_x, header_y, deck_z - plate_t - 2.6])
+            // 3. 4015 Silicone-Boot Mic Retention Collar (below speaker, aligned with bottom small keys)
+            translate([mic_x, mic_y, deck_z - plate_t - 2.6])
                 cylinder(d = 7.2, h = 3.0);
 
-            // 4. 1.68" Screen Glass Alignment Pocket
-            translate([scr_x, header_y, deck_z - plate_t - 2.2])
-                linear_extrude(height = 2.6)
+            // 4. 2.25" Screen Glass Alignment Pocket (left rim merges cleanly into inner wall; right short-edge FPC notch)
+            translate([scr_glass_x, header_y, deck_z - plate_t - 2.4])
+                linear_extrude(height = 2.8)
                     difference() {
-                        rrect_2d(scr_glass_w + 2.0, scr_glass_h + 2.0, 1.0);
+                        translate([-0.3, 0]) rrect_2d(scr_glass_w + 2.6, scr_glass_h + 2.0, 1.0);
                         rrect_2d(scr_glass_w, scr_glass_h, 0.4);
-                        translate([0, -scr_glass_h / 2 - 0.5]) square([18.0, 3.0], center = true);
+                        translate([scr_glass_w / 2 + 0.5, 0]) square([3.0, 12.0], center = true);
                     }
         }
 
@@ -217,7 +224,7 @@ module top_shell() {
             linear_extrude(height = bezel_rim_h + 0.5)
                 rrect_2d(77.2, 16.4, 1.4);
 
-        // C. Recessed Full-Width Top Visor Band (unifies 6+6 small keys + 1.68" screen + dot grille + mic)
+        // C. Recessed Full-Width Top Visor Band (unifies 6+6 small keys + 2.25" screen + 5x7 dot grille + mic)
         translate([0, visor_y, deck_z])
             linear_extrude(height = bezel_rim_h + 0.5)
                 rrect_2d(visor_w, visor_h, 1.4);
@@ -256,23 +263,23 @@ module top_shell() {
                 cube([0.7, 1.4, 0.5], center = true);
         }
 
-        // 1.68" NV3007 Screen Viewing Window
-        translate([scr_x, header_y, deck_z - plate_t / 2])
+        // 2.25" ST7789P3 Screen Viewing Window (centered on Active Area)
+        translate([scr_aa_x, header_y, deck_z - plate_t / 2])
             linear_extrude(height = plate_t + 2.0, center = true)
                 rrect_2d(scr_aa_w, scr_aa_h, 0.6);
 
-        // Dieter Rams / TE Precision 7x5 Circular Dot-Matrix Speaker Grille (Ø1.2mm holes)
-        for (ix = [-3:3]) {
-            for (iy = [-2:2]) {
-                translate([spk_x + ix * 2.1, header_y + iy * 2.1, deck_z - plate_t / 2])
+        // Dieter Rams / TE Precision 5x7 Vertical Circular Dot-Matrix Speaker Grille (Ø1.2mm holes)
+        for (ix = [-2:2]) {
+            for (iy = [-3:3]) {
+                translate([spk_x + ix * 2.1, spk_y + iy * 2.1, deck_z - plate_t / 2])
                     cylinder(d = 1.2, h = plate_t + 2.0, center = true, $fn = 20);
             }
         }
 
         // 4015 Mic Pocket + Acoustic Pinhole
-        translate([mic_x, header_y, deck_z - plate_t - 2.8])
+        translate([mic_x, mic_y, deck_z - plate_t - 2.8])
             cylinder(d = 5.0, h = 2.8);
-        translate([mic_x, header_y, deck_z - plate_t / 2])
+        translate([mic_x, mic_y, deck_z - plate_t / 2])
             cylinder(d = mic_hole_d, h = plate_t + 2.0, center = true);
 
         // 6x M2 Brass Heat-Set Insert Bores
@@ -385,10 +392,10 @@ module top_plate_2d() {
             translate([x, y]) rrect_2d(sbtn_cut_w, sbtn_cut_h, sbtn_cut_r);
         for (x = col_xs)
             translate([x, enc_y]) circle(d = enc_hole_d);
-        translate([scr_x, header_y]) rrect_2d(scr_aa_w, scr_aa_h, 0.6);
-        for (ix = [-3:3]) for (iy = [-2:2])
-            translate([spk_x + ix * 2.1, header_y + iy * 2.1]) circle(d = 1.2, $fn = 20);
-        translate([mic_x, header_y]) circle(d = mic_hole_d);
+        translate([scr_aa_x, header_y]) rrect_2d(scr_aa_w, scr_aa_h, 0.6);
+        for (ix = [-2:2]) for (iy = [-3:3])
+            translate([spk_x + ix * 2.1, spk_y + iy * 2.1]) circle(d = 1.2, $fn = 20);
+        translate([mic_x, mic_y]) circle(d = mic_hole_d);
         for (pt = screw_pts)
             translate([pt[0], pt[1]]) circle(d = 2.2);
     }
