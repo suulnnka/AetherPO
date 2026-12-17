@@ -14,7 +14,7 @@ D1,USBLC6-2SC6,SOT-23-6,C7519,1,Basic,USB 2.0 ESD Protection
 "Q2,Q4,Q6",AO3400A,SOT-23,C20917,3,Basic,"N-MOSFET: Q2 LCD backlight PWM + Q4 Line Out hw mute + Q6 PWR_HOLD latch"
 Q3,MMBT3904,SOT-23,C20526,1,Basic,"NPN Transistor for PO-33 Sync In shaping (triggers ~0.76V, active-low)"
 LED1-LED16,SK6812MINI-E,LED-SK6812MINI-E-REV,C5149201,16,Extended,Reverse-mount RGB LED for 4x4 MX grid (3.4x3.0mm PCB cutout)
-J1,TYPE-C-31-M-12,USB-C-SMD-16P,C165948,1,Extended,USB-C 16-pin Receptacle (Top-edge Bottom SMT)
+J1,TYPE-C-31-M-12,USB-C-SMD-16P,C165948,1,Extended,USB-C 16-pin Receptacle (Top-right edge Bottom SMT)
 L1,2.2uH 2A Shielded,IND-SMD-4018,C167220,1,Basic,Power Inductor for SY8089 Buck
 R_10K,10k 1%,R0603,C25804,45,Basic,26 keys + 8 enc + EN/BOOT/BL/SHDN/PwrPath(5) + 2x Amp + 1x CTRL series + 2x SyncIn + 1x LineIn Tip PD
 R_100K,100k 1%,R0603,C25803,11,Basic,Buck FB(1) + VBAT(2) + LineIn R/RN bleed(2) + SyncIn B-E(1) + LINE_IN_DET PU(1) + HP_DET PU/RC(2) + SoftLatch Q5/Q6(2)
