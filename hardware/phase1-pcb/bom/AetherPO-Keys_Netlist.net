@@ -4453,11 +4453,11 @@ Channel ID
 DESIGNATOR
 LED1
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4465,37 +4465,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB1
 Designator
 LED1
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge62
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB1
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4509,11 +4563,11 @@ Channel ID
 DESIGNATOR
 LED2
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4521,37 +4575,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB2
 Designator
 LED2
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge63
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB2
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4565,11 +4673,11 @@ Channel ID
 DESIGNATOR
 LED3
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4577,37 +4685,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB3
 Designator
 LED3
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge64
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB3
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4621,11 +4783,11 @@ Channel ID
 DESIGNATOR
 LED4
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4633,37 +4795,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB4
 Designator
 LED4
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge65
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB4
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4677,11 +4893,11 @@ Channel ID
 DESIGNATOR
 LED5
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4689,37 +4905,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB5
 Designator
 LED5
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge66
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB5
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4733,11 +5003,11 @@ Channel ID
 DESIGNATOR
 LED6
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4745,37 +5015,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB6
 Designator
 LED6
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge67
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB6
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4789,11 +5113,11 @@ Channel ID
 DESIGNATOR
 LED7
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4801,37 +5125,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB7
 Designator
 LED7
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge68
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB7
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4845,11 +5223,11 @@ Channel ID
 DESIGNATOR
 LED8
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4857,37 +5235,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB8
 Designator
 LED8
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge69
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB8
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4901,11 +5333,11 @@ Channel ID
 DESIGNATOR
 LED9
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4913,37 +5345,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB9
 Designator
 LED9
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge70
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB9
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -4957,11 +5443,11 @@ Channel ID
 DESIGNATOR
 LED10
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -4969,37 +5455,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB10
 Designator
 LED10
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge71
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB10
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -5013,11 +5553,11 @@ Channel ID
 DESIGNATOR
 LED11
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -5025,37 +5565,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB11
 Designator
 LED11
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge72
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB11
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -5069,11 +5663,11 @@ Channel ID
 DESIGNATOR
 LED12
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -5081,37 +5675,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB12
 Designator
 LED12
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge73
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB12
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -5125,11 +5773,11 @@ Channel ID
 DESIGNATOR
 LED13
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -5137,37 +5785,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB13
 Designator
 LED13
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge74
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB13
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -5181,11 +5883,11 @@ Channel ID
 DESIGNATOR
 LED14
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -5193,37 +5895,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB14
 Designator
 LED14
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge75
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB14
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -5237,11 +5993,11 @@ Channel ID
 DESIGNATOR
 LED15
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -5249,37 +6005,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB15
 Designator
 LED15
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge76
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB15
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -5293,11 +6103,11 @@ Channel ID
 DESIGNATOR
 LED16
 FOOTPRINT
-LED-SMD_4P-L5.0-W5.0-TL_WS2812B-B
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
 PARTTYPE
-WS2812B-V5
+SK6812MINI-E_C5149201
 DESCRIPTION
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Component Kind
 Standard
 Add into BOM
@@ -5305,37 +6115,91 @@ yes
 Convert to PCB
 yes
 Device
-WS2812B-V5
+SK6812MINI-E_C5149201
 PCB Layer
 Default
-Symbol
-WS2812B-V5
+Name
+RGB16
 Designator
 LED16
+Symbol
+SK6812MINI-E_C5149201
 Unique ID
 gge77
 LCSC Part Name
-WS2812B-V5
+工作电压5V、发光角度120°、灰度调节256级的RGB LED
 Supplier Part
-C691873
+C5149201
 Manufacturer
-
+OPSCO(欧思科)
 Manufacturer Part
-WS2812B-V5
+SK6812MINI-E
 Supplier Footprint
-SMD,5x5mm
+SMD
 JLCPCB Part Class
 Extended Part
 Datasheet
-
+https://item.szlcsc.com/datasheet/SK6812MINI-E/5773397.html
 Supplier
 LCSC
 3D Model Title
-LED-SMD_4P-L5.0-W5.0-H1.57-TL_WS2812B-B
-Name
-RGB16
+LED-SMD_4P-L3.2-W2.8-LS5.9_SK6812MINI-E
+Dominant Wavelength - R
+620nm~625nm
+Dominant Wavelength - G
+515nm~525nm
+Dominant Wavelength - B
+460nm~470nm
+Data Transmission Rate
+800Kbit/s
+Voltage - Supply
+3.7V~5.5V
+Quiescent Current
+0.6mA
+Lens Color
+半透明透镜
+ESD Withstand Voltage
+2000V
+Installation method
+-
+Operating Temperature
+-40℃~+80℃
+Fixed-Frequency Pwm Mode
+1kHz
+Lamp Holder Type
+矩形灯头
+Viewing Angle
+120°
+Length
+3.2mm
+Width
+2.8mm
+Height
+1.78mm
+Pitch
+-
+Features
+-
+Peak Wavelength - R
+-
+Peak Wavelength - G
+-
+Peak Wavelength - B
+-
+Luminous Intensity - R
+160mcd~320mcd
+Luminous Intensity - G
+815mcd~1275mcd
+Luminous Intensity - B
+120mcd~240mcd
+Transmission Delay
+-
+Rise Time
+-
+Fall Time
+-
 Description
-
+工作电压：5 V @ 12 mA (OUT GRB)； 发光角度：120°； 胶体颜色：半透明； 内置复位电路，上电不亮灯； 灰度调节：256级； 单线归零码传输协议，可无限级联； 数据传输频率可达800Kbps， 当刷新速率30帧/秒时，级联数不小于1024点； 湿敏等级：5a； 静电ESD：2KV； 符合RoHS REACH。
 Reuse Block
 
 Group ID
@@ -8151,6 +9015,70 @@ Channel ID
 
 *
 ]
+[
+DESIGNATOR
+C67
+FOOTPRINT
+C0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CC0603KRX7R9BB104
+PCB Layer
+Default
+Name
+CC0603KRX7R9BB104
+Designator
+C67
+Symbol
+CC0603KRX7R9BB104
+Unique ID
+gge120
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C14663
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0603KRX7R9BB104
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+Supplier
+LCSC
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
 (
 KEY_PL 
 U7-1 AiP74HC165SA.TB-PL# Passive 
@@ -8230,42 +9158,42 @@ U10-14 AiP74HC165SA.TB-D3 Passive
 U10-15 AiP74HC165SA.TB-CE# Passive 
 C57-1 CC0603KRX7R9BB104-1 Passive 
 C58-1 CC0603KRX7R9BB104-1 Passive 
-SW17-2 TC-1101DR-5.0H-160-2 Passive 
+SW17-3 TC-1101DR-5.0H-160-3 Passive 
 SW17-4 TC-1101DR-5.0H-160-4 Passive 
-SW18-2 TC-1101DR-5.0H-160-2 Passive 
+SW18-3 TC-1101DR-5.0H-160-3 Passive 
 SW18-4 TC-1101DR-5.0H-160-4 Passive 
-SW19-2 TC-1101DR-5.0H-160-2 Passive 
+SW19-3 TC-1101DR-5.0H-160-3 Passive 
 SW19-4 TC-1101DR-5.0H-160-4 Passive 
-SW20-2 TC-1101DR-5.0H-160-2 Passive 
+SW20-3 TC-1101DR-5.0H-160-3 Passive 
 SW20-4 TC-1101DR-5.0H-160-4 Passive 
-SW21-2 TC-1101DR-5.0H-160-2 Passive 
+SW21-3 TC-1101DR-5.0H-160-3 Passive 
 SW21-4 TC-1101DR-5.0H-160-4 Passive 
-SW22-2 TC-1101DR-5.0H-160-2 Passive 
+SW22-3 TC-1101DR-5.0H-160-3 Passive 
 SW22-4 TC-1101DR-5.0H-160-4 Passive 
-SW23-2 TC-1101DR-5.0H-160-2 Passive 
+SW23-3 TC-1101DR-5.0H-160-3 Passive 
 SW23-4 TC-1101DR-5.0H-160-4 Passive 
-SW24-2 TC-1101DR-5.0H-160-2 Passive 
+SW24-3 TC-1101DR-5.0H-160-3 Passive 
 SW24-4 TC-1101DR-5.0H-160-4 Passive 
-SW25-2 TC-1101DR-5.0H-160-2 Passive 
+SW25-3 TC-1101DR-5.0H-160-3 Passive 
 SW25-4 TC-1101DR-5.0H-160-4 Passive 
-SW26-2 TC-1101DR-5.0H-160-2 Passive 
+SW26-3 TC-1101DR-5.0H-160-3 Passive 
 SW26-4 TC-1101DR-5.0H-160-4 Passive 
-LED1-3 WS2812B-V5-VSS Passive 
-LED2-3 WS2812B-V5-VSS Passive 
-LED3-3 WS2812B-V5-VSS Passive 
-LED4-3 WS2812B-V5-VSS Passive 
-LED5-3 WS2812B-V5-VSS Passive 
-LED6-3 WS2812B-V5-VSS Passive 
-LED7-3 WS2812B-V5-VSS Passive 
-LED8-3 WS2812B-V5-VSS Passive 
-LED9-3 WS2812B-V5-VSS Passive 
-LED10-3 WS2812B-V5-VSS Passive 
-LED11-3 WS2812B-V5-VSS Passive 
-LED12-3 WS2812B-V5-VSS Passive 
-LED13-3 WS2812B-V5-VSS Passive 
-LED14-3 WS2812B-V5-VSS Passive 
-LED15-3 WS2812B-V5-VSS Passive 
-LED16-3 WS2812B-V5-VSS Passive 
+LED1-1 SK6812MINI-E_C5149201-GND Passive 
+LED2-1 SK6812MINI-E_C5149201-GND Passive 
+LED3-1 SK6812MINI-E_C5149201-GND Passive 
+LED4-1 SK6812MINI-E_C5149201-GND Passive 
+LED5-1 SK6812MINI-E_C5149201-GND Passive 
+LED6-1 SK6812MINI-E_C5149201-GND Passive 
+LED7-1 SK6812MINI-E_C5149201-GND Passive 
+LED8-1 SK6812MINI-E_C5149201-GND Passive 
+LED9-1 SK6812MINI-E_C5149201-GND Passive 
+LED10-1 SK6812MINI-E_C5149201-GND Passive 
+LED11-1 SK6812MINI-E_C5149201-GND Passive 
+LED12-1 SK6812MINI-E_C5149201-GND Passive 
+LED13-1 SK6812MINI-E_C5149201-GND Passive 
+LED14-1 SK6812MINI-E_C5149201-GND Passive 
+LED15-1 SK6812MINI-E_C5149201-GND Passive 
+LED16-1 SK6812MINI-E_C5149201-GND Passive 
 C39-1 CC0603KRX7R9BB104-1 Passive 
 C47-1 CC0603KRX7R9BB104-1 Passive 
 C40-1 CC0603KRX7R9BB104-1 Passive 
@@ -8306,6 +9234,7 @@ U11-2 CJ74LVC1T45M6N-GND Passive
 C36-1 CC0603KRX7R9BB104-1 Passive 
 C37-1 CL31A476MPHNNNE-1 Passive 
 C38-1 CL31A476MPHNNNE-1 Passive 
+C67-1 CC0603KRX7R9BB104-1 Passive 
 )
 (
 SR_1_2 
@@ -8441,22 +9370,22 @@ R51-1 0603WAF1002T5E-1 Input
 (
 VBUS_5V 
 J1-3 2.54-1*8-3 Passive 
-LED1-1 WS2812B-V5-VDD Passive 
-LED2-1 WS2812B-V5-VDD Passive 
-LED3-1 WS2812B-V5-VDD Passive 
-LED4-1 WS2812B-V5-VDD Passive 
-LED5-1 WS2812B-V5-VDD Passive 
-LED6-1 WS2812B-V5-VDD Passive 
-LED7-1 WS2812B-V5-VDD Passive 
-LED8-1 WS2812B-V5-VDD Passive 
-LED9-1 WS2812B-V5-VDD Passive 
-LED10-1 WS2812B-V5-VDD Passive 
-LED11-1 WS2812B-V5-VDD Passive 
-LED12-1 WS2812B-V5-VDD Passive 
-LED13-1 WS2812B-V5-VDD Passive 
-LED14-1 WS2812B-V5-VDD Passive 
-LED15-1 WS2812B-V5-VDD Passive 
-LED16-1 WS2812B-V5-VDD Passive 
+LED1-3 SK6812MINI-E_C5149201-VDD Passive 
+LED2-3 SK6812MINI-E_C5149201-VDD Passive 
+LED3-3 SK6812MINI-E_C5149201-VDD Passive 
+LED4-3 SK6812MINI-E_C5149201-VDD Passive 
+LED5-3 SK6812MINI-E_C5149201-VDD Passive 
+LED6-3 SK6812MINI-E_C5149201-VDD Passive 
+LED7-3 SK6812MINI-E_C5149201-VDD Passive 
+LED8-3 SK6812MINI-E_C5149201-VDD Passive 
+LED9-3 SK6812MINI-E_C5149201-VDD Passive 
+LED10-3 SK6812MINI-E_C5149201-VDD Passive 
+LED11-3 SK6812MINI-E_C5149201-VDD Passive 
+LED12-3 SK6812MINI-E_C5149201-VDD Passive 
+LED13-3 SK6812MINI-E_C5149201-VDD Passive 
+LED14-3 SK6812MINI-E_C5149201-VDD Passive 
+LED15-3 SK6812MINI-E_C5149201-VDD Passive 
+LED16-3 SK6812MINI-E_C5149201-VDD Passive 
 C39-2 CC0603KRX7R9BB104-2 Passive 
 C47-2 CC0603KRX7R9BB104-2 Passive 
 C40-2 CC0603KRX7R9BB104-2 Passive 
@@ -8476,6 +9405,7 @@ C54-2 CC0603KRX7R9BB104-2 Passive
 U11-6 CJ74LVC1T45M6N-VCC(B) Passive 
 C37-2 CL31A476MPHNNNE-2 Passive 
 C38-2 CL31A476MPHNNNE-2 Passive 
+C67-2 CC0603KRX7R9BB104-2 Passive 
 )
 (
 KEY_DATA 
@@ -8491,28 +9421,28 @@ U11-3 CJ74LVC1T45M6N-A Passive
 KEYS1 
 U9-3 AiP74HC165SA.TB-D4 Passive 
 SW21-1 TC-1101DR-5.0H-160-1 Passive 
-SW21-3 TC-1101DR-5.0H-160-3 Passive 
+SW21-2 TC-1101DR-5.0H-160-2 Passive 
 R60-1 0603WAF1002T5E-1 Input   
 )
 (
 KEYS2 
 U9-4 AiP74HC165SA.TB-D5 Passive 
 SW22-1 TC-1101DR-5.0H-160-1 Passive 
-SW22-3 TC-1101DR-5.0H-160-3 Passive 
+SW22-2 TC-1101DR-5.0H-160-2 Passive 
 R61-1 0603WAF1002T5E-1 Input   
 )
 (
 KEYS3 
 U9-5 AiP74HC165SA.TB-D6 Passive 
 SW23-1 TC-1101DR-5.0H-160-1 Passive 
-SW23-3 TC-1101DR-5.0H-160-3 Passive 
+SW23-2 TC-1101DR-5.0H-160-2 Passive 
 R62-1 0603WAF1002T5E-1 Input   
 )
 (
 KEYS4 
 U9-6 AiP74HC165SA.TB-D7 Passive 
 SW24-1 TC-1101DR-5.0H-160-1 Passive 
-SW24-3 TC-1101DR-5.0H-160-3 Passive 
+SW24-2 TC-1101DR-5.0H-160-2 Passive 
 R63-1 0603WAF1002T5E-1 Input   
 )
 (
@@ -8524,123 +9454,123 @@ U10-10 AiP74HC165SA.TB-DS Passive
 KEYF1 
 U9-11 AiP74HC165SA.TB-D0 Passive 
 SW17-1 TC-1101DR-5.0H-160-1 Passive 
-SW17-3 TC-1101DR-5.0H-160-3 Passive 
+SW17-2 TC-1101DR-5.0H-160-2 Passive 
 R56-1 0603WAF1002T5E-1 Input   
 )
 (
 KEYF2 
 U9-12 AiP74HC165SA.TB-D1 Passive 
 SW18-1 TC-1101DR-5.0H-160-1 Passive 
-SW18-3 TC-1101DR-5.0H-160-3 Passive 
+SW18-2 TC-1101DR-5.0H-160-2 Passive 
 R57-1 0603WAF1002T5E-1 Input   
 )
 (
 KEYF3 
 U9-13 AiP74HC165SA.TB-D2 Passive 
 SW19-1 TC-1101DR-5.0H-160-1 Passive 
-SW19-3 TC-1101DR-5.0H-160-3 Passive 
+SW19-2 TC-1101DR-5.0H-160-2 Passive 
 R58-1 0603WAF1002T5E-1 Input   
 )
 (
 KEYF4 
 U9-14 AiP74HC165SA.TB-D3 Passive 
 SW20-1 TC-1101DR-5.0H-160-1 Passive 
-SW20-3 TC-1101DR-5.0H-160-3 Passive 
+SW20-2 TC-1101DR-5.0H-160-2 Passive 
 R59-1 0603WAF1002T5E-1 Input   
 )
 (
 KEY_ON 
 U10-11 AiP74HC165SA.TB-D0 Passive 
 SW25-1 TC-1101DR-5.0H-160-1 Passive 
-SW25-3 TC-1101DR-5.0H-160-3 Passive 
+SW25-2 TC-1101DR-5.0H-160-2 Passive 
 R64-1 0603WAF1002T5E-1 Input   
 )
 (
 KEY_SHF 
 U10-12 AiP74HC165SA.TB-D1 Passive 
 SW26-1 TC-1101DR-5.0H-160-1 Passive 
-SW26-3 TC-1101DR-5.0H-160-3 Passive 
+SW26-2 TC-1101DR-5.0H-160-2 Passive 
 R65-1 0603WAF1002T5E-1 Input   
 )
 (
 LED_D2 
-LED1-2 WS2812B-V5-DOUT Passive 
-LED2-4 WS2812B-V5-DIN Passive 
+LED1-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED2-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_IN 
-LED1-4 WS2812B-V5-DIN Passive 
+LED1-2 SK6812MINI-E_C5149201-DIN Passive 
 R39-1 0603WAF3300T5E-1 Input   
 )
 (
 LED_D3 
-LED2-2 WS2812B-V5-DOUT Passive 
-LED3-4 WS2812B-V5-DIN Passive 
+LED2-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED3-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D4 
-LED3-2 WS2812B-V5-DOUT Passive 
-LED4-4 WS2812B-V5-DIN Passive 
+LED3-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED4-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D5 
-LED4-2 WS2812B-V5-DOUT Passive 
-LED5-4 WS2812B-V5-DIN Passive 
+LED4-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED5-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D6 
-LED5-2 WS2812B-V5-DOUT Passive 
-LED6-4 WS2812B-V5-DIN Passive 
+LED5-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED6-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D7 
-LED6-2 WS2812B-V5-DOUT Passive 
-LED7-4 WS2812B-V5-DIN Passive 
+LED6-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED7-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D8 
-LED7-2 WS2812B-V5-DOUT Passive 
-LED8-4 WS2812B-V5-DIN Passive 
+LED7-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED8-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D9 
-LED8-2 WS2812B-V5-DOUT Passive 
-LED9-4 WS2812B-V5-DIN Passive 
+LED8-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED9-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D10 
-LED9-2 WS2812B-V5-DOUT Passive 
-LED10-4 WS2812B-V5-DIN Passive 
+LED9-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED10-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D11 
-LED10-2 WS2812B-V5-DOUT Passive 
-LED11-4 WS2812B-V5-DIN Passive 
+LED10-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED11-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D12 
-LED11-2 WS2812B-V5-DOUT Passive 
-LED12-4 WS2812B-V5-DIN Passive 
+LED11-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED12-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D13 
-LED12-2 WS2812B-V5-DOUT Passive 
-LED13-4 WS2812B-V5-DIN Passive 
+LED12-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED13-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D14 
-LED13-2 WS2812B-V5-DOUT Passive 
-LED14-4 WS2812B-V5-DIN Passive 
+LED13-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED14-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D15 
-LED14-2 WS2812B-V5-DOUT Passive 
-LED15-4 WS2812B-V5-DIN Passive 
+LED14-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED15-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 LED_D16 
-LED15-2 WS2812B-V5-DOUT Passive 
-LED16-4 WS2812B-V5-DIN Passive 
+LED15-4 SK6812MINI-E_C5149201-DOUT Passive 
+LED16-2 SK6812MINI-E_C5149201-DIN Passive 
 )
 (
 ENC1_B 

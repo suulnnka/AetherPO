@@ -2,8 +2,8 @@
   "name": "AetherPO-Keys",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "created_at": "2026-12-18 10:01:13",
-  "updated_at": "2026-12-18 10:01:13",
+  "created_at": "2026-12-18 18:52:59",
+  "updated_at": "2026-12-18 18:52:59",
   "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "content": "",
   "archive": false,
@@ -13,80 +13,80 @@
   "g_ticket": 1,
   "boards": [],
   "block_symbol_attrs_groups": {},
-  "default_sheet": "ad1f3921dd55590d",
+  "default_sheet": "d2b90d35cd2289b3",
   "branch_uuid": "",
   "pcb_count": 0,
   "format": "folder",
   "profile": {
     "boards": {
-      "44c45577086ce5ca": {
-        "uuid": "44c45577086ce5ca",
+      "4b774168067bb907": {
+        "uuid": "4b774168067bb907",
         "title": "Board1",
         "zIndex": 19
       }
     },
     "schematics": {
-      "45b30248749a1e63": {
-        "uuid": "45b30248749a1e63",
+      "972bc7c5363ea358": {
+        "uuid": "972bc7c5363ea358",
         "name": "Schematic1",
-        "board": "44c45577086ce5ca",
+        "board": "4b774168067bb907",
         "source": "",
-        "version": "1797559995712",
-        "updateTime": 1797559995712
+        "version": "1797591376091",
+        "updateTime": 1797591376091
       }
     },
     "sheets": {
-      "840e0c70f2f949c3": {
-        "uuid": "840e0c70f2f949c3",
+      "fecf3abd61b5a66f": {
+        "uuid": "fecf3abd61b5a66f",
         "title": "P1",
-        "schematic_uuid": "45b30248749a1e63",
+        "schematic_uuid": "972bc7c5363ea358",
         "zIndex": 1,
         "source": "",
-        "version": "1797559973649",
-        "updateTime": 1797559973649
+        "version": "1797591351633",
+        "updateTime": 1797591351633
       },
-      "643ad1f822b8acee": {
-        "uuid": "643ad1f822b8acee",
+      "df59efefe302ed9e": {
+        "uuid": "df59efefe302ed9e",
         "title": "P2",
-        "schematic_uuid": "45b30248749a1e63",
+        "schematic_uuid": "972bc7c5363ea358",
         "zIndex": 2,
         "source": "",
-        "version": "1797559980104",
-        "updateTime": 1797559980104
+        "version": "1797591359094",
+        "updateTime": 1797591359094
       },
-      "55bfac9b5a34b9f0": {
-        "uuid": "55bfac9b5a34b9f0",
+      "7ca26c6cf4d06d56": {
+        "uuid": "7ca26c6cf4d06d56",
         "title": "P3",
-        "schematic_uuid": "45b30248749a1e63",
+        "schematic_uuid": "972bc7c5363ea358",
         "zIndex": 3,
         "source": "",
-        "version": "1797559987561",
-        "updateTime": 1797559987561
+        "version": "1797591366562",
+        "updateTime": 1797591366562
       },
-      "4bc1991c88ccc7af": {
-        "uuid": "4bc1991c88ccc7af",
+      "8f4c0b63289bb9b0": {
+        "uuid": "8f4c0b63289bb9b0",
         "title": "P4",
-        "schematic_uuid": "45b30248749a1e63",
+        "schematic_uuid": "972bc7c5363ea358",
         "zIndex": 4,
         "source": "",
-        "version": "1797559995712",
-        "updateTime": 1797559995712
+        "version": "1797591376091",
+        "updateTime": 1797591376091
       }
     },
     "pcbs": {
-      "cf2def2b93807d6f": {
-        "uuid": "cf2def2b93807d6f",
+      "c0cf819c5718bf87": {
+        "uuid": "c0cf819c5718bf87",
         "title": "PCB2",
-        "board": "44c45577086ce5ca",
+        "board": "4b774168067bb907",
         "parent_uuid": "",
         "source": "",
-        "version": "1797583832023",
-        "updateTime": 1797583832023
+        "version": "1797600447423",
+        "updateTime": 1797600447423
       }
     },
     "panels": {
-      "03f67a78886f7c50": {
-        "uuid": "03f67a78886f7c50",
+      "8c8231513c47bada": {
+        "uuid": "8c8231513c47bada",
         "title": "Panel1",
         "zIndex": null
       }
@@ -99,7 +99,7 @@
     "simulations": {}
   },
   "config": {
-    "defaultSheet": "ad1f3921dd55590d",
+    "defaultSheet": "d2b90d35cd2289b3",
     "settings": {
       "UNIVERSAL": {
         "dataType": "UNIVERSAL",
