@@ -1,0 +1,123 @@
+{
+  "name": "AetherPO-Keys",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-18 10:01:13",
+  "updated_at": "2026-12-18 10:01:13",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "ad1f3921dd55590d",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "44c45577086ce5ca": {
+        "uuid": "44c45577086ce5ca",
+        "title": "Board1",
+        "zIndex": 19
+      }
+    },
+    "schematics": {
+      "45b30248749a1e63": {
+        "uuid": "45b30248749a1e63",
+        "name": "Schematic1",
+        "board": "44c45577086ce5ca",
+        "source": "",
+        "version": "1797559995712",
+        "updateTime": 1797559995712
+      }
+    },
+    "sheets": {
+      "840e0c70f2f949c3": {
+        "uuid": "840e0c70f2f949c3",
+        "title": "P1",
+        "schematic_uuid": "45b30248749a1e63",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797559973649",
+        "updateTime": 1797559973649
+      },
+      "643ad1f822b8acee": {
+        "uuid": "643ad1f822b8acee",
+        "title": "P2",
+        "schematic_uuid": "45b30248749a1e63",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797559980104",
+        "updateTime": 1797559980104
+      },
+      "55bfac9b5a34b9f0": {
+        "uuid": "55bfac9b5a34b9f0",
+        "title": "P3",
+        "schematic_uuid": "45b30248749a1e63",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797559987561",
+        "updateTime": 1797559987561
+      },
+      "4bc1991c88ccc7af": {
+        "uuid": "4bc1991c88ccc7af",
+        "title": "P4",
+        "schematic_uuid": "45b30248749a1e63",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797559995712",
+        "updateTime": 1797559995712
+      }
+    },
+    "pcbs": {
+      "cf2def2b93807d6f": {
+        "uuid": "cf2def2b93807d6f",
+        "title": "PCB2",
+        "board": "44c45577086ce5ca",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797583832023",
+        "updateTime": 1797583832023
+      }
+    },
+    "panels": {
+      "03f67a78886f7c50": {
+        "uuid": "03f67a78886f7c50",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "ad1f3921dd55590d",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

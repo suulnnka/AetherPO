@@ -1,0 +1,250 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+ENC1
+FOOTPRINT
+EC11-TH_EC110201E2J-HA1-005
+PARTTYPE
+KH-ES11051V15F20100D
+DESCRIPTION
+编码器ES11051V15F20100D
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KH-ES11051V15F20100D
+PCB Layer
+Default
+Name
+EC11
+Designator
+ENC1
+Symbol
+KH-ES11051V15F20100D
+Unique ID
+gge1
+LCSC Part Name
+11mm小型回转式增量型编码器，适用于电子设备内微小电子电路
+Supplier Part
+C49233183
+Manufacturer
+kinghelm(金航标)
+Manufacturer Part
+KH-ES11051V15F20100D
+Supplier Footprint
+插件
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/KH-ES11051V15F20100D/51648888.html
+Supplier
+LCSC
+3D Model Title
+EC11-TH_EC110201E2J-HA1-005
+Encoder Type
+增量式
+Number of Detents / Pulses (Incremental)
+20/20
+Output Form
+两相输出
+Mounting Type
+直插
+Current Rating (Max)
+10mA
+Rated Voltage (Max)
+5V
+Operating Temperature
+-10℃~+70℃
+Description
+编码器ES11051V15F20100D
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW1
+FOOTPRINT
+SW-SMD_4P-L6.2-W6.2-P4.50-LS9.2
+PARTTYPE
+YTS1K0021ABG00
+DESCRIPTION
+作用力:1.6N;开关长度:6.15mm;开关宽度:6.15mm;开关高度:4.3mm;工作寿命:-;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+YTS1K0021ABG00
+PCB Layer
+Default
+Symbol
+YTS1K0021ABG00
+Designator
+SW1
+Unique ID
+gge2
+LCSC Part Name
+6x6x4.3H-JT 160gf 防水编带轻触开关
+Supplier Part
+C5121237
+Manufacturer
+YIYUAN(怡远)
+Manufacturer Part
+YTS1K0021ABG00
+Supplier Footprint
+SMD,6.2x6.2mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/YTS1K0021ABG00/5707577.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L6.0-W6.0-H4.5-LS9.0-P4.50
+Operating Force
+1.6N
+Length
+6.15mm
+Width
+6.15mm
+Switch Height
+4.3mm
+Life
+-
+Name
+KEY
+Description
+作用力:1.6N;开关长度:6.15mm;开关宽度:6.15mm;开关高度:4.3mm;工作寿命:-;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+J1
+FOOTPRINT
+HDR-TH_5P-P2.54-V-M
+PARTTYPE
+2.54-1*5
+DESCRIPTION
+插针结构:1x5P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:5P;额定电流:2.5A;配合针长度:6mm;塑高:2.54mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+2.54-1*5
+PCB Layer
+Default
+Symbol
+2.54-1*5
+Designator
+J1
+Unique ID
+gge3
+LCSC Part Name
+1x5P 间距:2.54mm 方针 直插
+Supplier Part
+C5156614
+Manufacturer
+ZHOURI(洲日)
+Manufacturer Part
+2.54-1*5
+Supplier Footprint
+插件,P=2.54mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/2.54-1*5/5790714.html
+Supplier
+LCSC
+3D Model Title
+HDR-TH_5P-P2.54-M-LI-1X5P
+Pin Structure
+1x5P
+Pitch
+2.54mm
+Circluar Pins/Square Pins
+方针
+Mounting Type
+直插
+Number of Rows
+单排
+Number of Pins
+5P
+Current Rating
+2.5A
+Length of Mating Pin
+6mm
+Insulation Height
+2.54mm
+Length of End Connection Pin
+3mm
+Contact Material
+黄铜
+Contact Plating
+金
+Operating Temperature
+-40℃~+105℃
+Name
+2.54-1*5
+Description
+插针结构:1x5P;间距:2.54mm;圆针/方针:方针;安装方式:直插;排数:单排;总PIN位数:5P;额定电流:2.5A;配合针长度:6mm;塑高:2.54mm;端接针长度:3mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+(
+ENC_B 
+ENC1-B KH-ES11051V15F20100D-B Passive 
+J1-4 2.54-1*5-4 Passive 
+)
+(
+GND 
+ENC1-C KH-ES11051V15F20100D-C Passive 
+ENC1-E KH-ES11051V15F20100D-E Passive 
+ENC1-1 KH-ES11051V15F20100D-1 Passive 
+ENC1-2 KH-ES11051V15F20100D-2 Passive 
+SW1-2 YTS1K0021ABG00-2 Passive 
+SW1-4 YTS1K0021ABG00-4 Passive 
+J1-1 2.54-1*5-1 Passive 
+)
+(
+ENC_A 
+ENC1-A KH-ES11051V15F20100D-A Passive 
+J1-3 2.54-1*5-3 Passive 
+)
+(
+ENC_SW 
+ENC1-D KH-ES11051V15F20100D-D Passive 
+J1-5 2.54-1*5-5 Passive 
+)
+(
+KEY 
+SW1-1 YTS1K0021ABG00-1 Passive 
+SW1-3 YTS1K0021ABG00-3 Passive 
+J1-2 2.54-1*5-2 Passive 
+)

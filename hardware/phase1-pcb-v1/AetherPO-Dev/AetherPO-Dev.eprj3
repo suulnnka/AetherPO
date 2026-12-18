@@ -1,0 +1,150 @@
+{
+  "name": "AetherPO-Dev",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-18 01:21:20",
+  "updated_at": "2026-12-18 01:21:20",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "367ec203929a7ffa",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "6cbd62521f6e8b71": {
+        "uuid": "6cbd62521f6e8b71",
+        "title": "Board1_1",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "d52c857972bbb8d0": {
+        "uuid": "d52c857972bbb8d0",
+        "name": "Schematic1",
+        "board": "6cbd62521f6e8b71",
+        "source": "",
+        "version": "1797531507699",
+        "updateTime": 1797531507699
+      }
+    },
+    "sheets": {
+      "90e8495566e775e6": {
+        "uuid": "90e8495566e775e6",
+        "title": "P1",
+        "schematic_uuid": "d52c857972bbb8d0",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797531507699",
+        "updateTime": 1797531507699
+      },
+      "9d4a9a48f7754070": {
+        "uuid": "9d4a9a48f7754070",
+        "title": "P2",
+        "schematic_uuid": "d52c857972bbb8d0",
+        "zIndex": 2,
+        "source": "",
+        "version": "1797530836462",
+        "updateTime": 1797530836462
+      },
+      "6c787237e80a2e2b": {
+        "uuid": "6c787237e80a2e2b",
+        "title": "P3",
+        "schematic_uuid": "d52c857972bbb8d0",
+        "zIndex": 3,
+        "source": "",
+        "version": "1797531237766",
+        "updateTime": 1797531237766
+      },
+      "ee835e2748d3f3eb": {
+        "uuid": "ee835e2748d3f3eb",
+        "title": "P4",
+        "schematic_uuid": "d52c857972bbb8d0",
+        "zIndex": 4,
+        "source": "",
+        "version": "1797531505542",
+        "updateTime": 1797531505542
+      },
+      "3945ebebab39e495": {
+        "uuid": "3945ebebab39e495",
+        "title": "P5",
+        "schematic_uuid": "d52c857972bbb8d0",
+        "zIndex": 5,
+        "source": "",
+        "version": "1797531506399",
+        "updateTime": 1797531506399
+      },
+      "edf613d4dd587c5c": {
+        "uuid": "edf613d4dd587c5c",
+        "title": "P6",
+        "schematic_uuid": "d52c857972bbb8d0",
+        "zIndex": 6,
+        "source": "",
+        "version": "1797531165564",
+        "updateTime": 1797531165564
+      },
+      "ab6d2c883357a1a5": {
+        "uuid": "ab6d2c883357a1a5",
+        "title": "P7",
+        "schematic_uuid": "d52c857972bbb8d0",
+        "zIndex": 7,
+        "source": "",
+        "version": "1797531170830",
+        "updateTime": 1797531170830
+      }
+    },
+    "pcbs": {
+      "ffefd5e108d78a7e": {
+        "uuid": "ffefd5e108d78a7e",
+        "title": "PCB2",
+        "board": "6cbd62521f6e8b71",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797543687326",
+        "updateTime": 1797543687326
+      }
+    },
+    "panels": {
+      "675585d76ce784e4": {
+        "uuid": "675585d76ce784e4",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "367ec203929a7ffa",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
