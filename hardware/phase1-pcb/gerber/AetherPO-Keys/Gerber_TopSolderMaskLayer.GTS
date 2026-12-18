@@ -1,5 +1,5 @@
 G04 Layer: TopSolderMaskLayer*
-G04 EasyEDA Pro v4.1.128, 2026-12-18 21:27:30*
+G04 EasyEDA Pro v4.1.128, 2026-12-18 22:29:18*
 G04 Gerber Generator version 0.3*
 G04 Scale: 100 percent, Rotated: No, Reflected: No*
 G04 Dimensions in millimeters*
@@ -17,7 +17,7 @@ G04 Copper Areas: 0*
 %ADD13C,1.6016*%
 %ADD14C,2.5016*%
 %ADD15C,1.9016*%
-%ADD16C,1.8088*%
+%ADD16C,1.8085*%
 %ADD17C,1.8016*%
 G75*
 
