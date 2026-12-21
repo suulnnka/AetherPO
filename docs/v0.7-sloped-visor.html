@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherPO v0.7 — 斜面 2.79" 屏 + 14500 + 2415 结构交互示意图</title>
+  <style>
+    :root {
+      --background: #f5f4f0;
+      --card: #ffffff;
+      --border: #dfddd6;
+      --foreground: #18181b;
+      --muted-foreground: #66666e;
+      --primary: #e85016;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #121215;
+        --card: #1b1b20;
+        --border: #2e2e36;
+        --foreground: #f2f2f5;
+        --muted-foreground: #9a9aa6;
+        --primary: #e85a24;
+        --primary-foreground: #ffffff;
+        --success: #22c55e;
+        --warning: #f59e0b;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.45;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+    .sub { font-size: 12px; color: var(--muted-foreground); margin-top: 3px; }
+    .sub code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .sub code { padding: 1px 4px; border-radius: 4px; background: var(--card); border: 1px solid var(--border); }
+    .badge {
+      font-size: 12px; padding: 6px 10px; border-radius: 6px;
+      background: var(--card); border: 1px solid var(--border); white-space: nowrap;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    .controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 14px; font-size: 12px;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; }
+    .ctrl-label { color: var(--muted-foreground); white-space: nowrap; }
+    .seg {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 6px;
+      overflow: hidden; background: var(--background);
+    }
+    .seg button {
+      border: 0; background: transparent; color: var(--foreground); font-size: 12px;
+      padding: 5px 10px; cursor: pointer; font-weight: 500; transition: background 0.15s;
+    }
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button.active { background: var(--primary); color: var(--primary-foreground); }
+    .slider-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 190px; max-width: 270px; }
+    .slider-wrap input[type=range] { flex: 1; accent-color: var(--primary); }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: 12px; }
+    @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { padding: 10px 12px; }
+    .kpi .val { font-size: 14px; font-weight: 600; margin: 2px 0; }
+    .kpi .lbl, .kpi .note { color: var(--muted-foreground); }
+    .card-hd {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 500;
+    }
+    .cam-btns { display: flex; gap: 4px; }
+    .cam-btns button {
+      border: 1px solid var(--border); background: var(--background); color: var(--foreground);
+      font-size: 12px; padding: 3px 8px; border-radius: 5px; cursor: pointer;
+    }
+    .cam-btns button:hover { border-color: var(--primary); }
+    .canvas-box { position: relative; width: 100%; height: 420px; }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .drawings { display: grid; grid-template-columns: 7fr 5fr; gap: 14px; }
+    @media (max-width: 900px) { .drawings { grid-template-columns: 1fr; } }
+    .svg-pad { padding: 12px; overflow-x: auto; }
+    .svg-center { display: flex; justify-content: center; }
+    svg { display: block; height: auto; }
+    #svgSide { width: 100%; min-width: 520px; }
+    #svgFront { width: 100%; max-width: 300px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: 0; }
+    th { color: var(--muted-foreground); font-weight: 500; }
+    .ok { color: var(--success); font-weight: 600; }
+    .warn { color: var(--warning); font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    .muted { color: var(--muted-foreground); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>AetherPO v0.7 结构交互示意图（斜面 2.79" 屏 + 14500 + 2415）</h1>
+        <p class="sub">
+          单张矩形 PCB（额头无板）· 左 <code>14500</code> 电池 / 右横置喇叭 · <code>ON</code> 在 <code>SHIFT</code> 上 · <code>USB-C</code> 紧邻 <code>Line Out</code> · 常规 MX 热插拔
+        </p>
+      </div>
+      <div id="badge-outer" class="badge mono">84.4 × 174.2 × 11.0/18.25 mm</div>
+    </div>
+
+    <div class="card controls">
+      <div class="ctrl-group">
+        <span class="ctrl-label">喇叭组合</span>
+        <div class="seg">
+          <button data-preset="2415" class="preset-btn active">84.4 · 2415（定案）</button>
+          <button data-preset="3020" class="preset-btn">88.0 · 3020（备选）</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">视图模式</span>
+        <div class="seg">
+          <button data-mode="solid" class="mode-btn active">外观</button>
+          <button data-mode="xray" class="mode-btn">透视</button>
+          <button data-mode="explode" class="mode-btn">爆炸</button>
+        </div>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">配色</span>
+        <div class="seg">
+          <button data-finish="dark" class="finish-btn active">炭黑</button>
+          <button data-finish="light" class="finish-btn">哑光白</button>
+        </div>
+      </div>
+      <label class="slider-wrap">
+        <span class="ctrl-label">屏幕倾角</span>
+        <input id="slopeSlider" type="range" min="10" max="20" step="0.5" value="15" />
+        <span id="slopeVal" class="mono" style="font-weight:600;width:44px;text-align:right">15.0°</span>
+      </label>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi">
+        <div class="lbl">外廓 W × L (mm)</div>
+        <div id="kpi-wl" class="val mono">84.4 × 174.2</div>
+        <div id="kpi-aspect" class="note">长宽比 2.06 · 单板无挖空</div>
+      </div>
+      <div class="card kpi">
+        <div class="lbl">额头高 / 内腔净高</div>
+        <div id="kpi-fh" class="val mono">18.25 / 15.45 mm</div>
+        <div id="kpi-bat" class="note">14500 余量 +1.25 mm</div>
+      </div>
+      <div class="card kpi">
+        <div class="lbl">键区厚 / 含键帽总高</div>
+        <div class="val mono">11.0 / ~26.0 mm</div>
+        <div id="kpi-below" class="note">额头比键帽低 7.75 mm</div>
+      </div>
+      <div class="card kpi">
+        <div class="lbl">屏下净空（前缘）</div>
+        <div id="kpi-clear" class="val mono">USB +0.9 / MCU +1.2</div>
+        <div class="note">底板→PCB 仅 2.8 mm</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span>交互式 3D 透视预览（拖拽旋转 · 滚轮缩放）</span>
+        <div class="cam-btns">
+          <button data-cam="iso" class="cam-btn">3/4 视角</button>
+          <button data-cam="front" class="cam-btn">正视</button>
+          <button data-cam="side" class="cam-btn">右侧视</button>
+          <button data-cam="top" class="cam-btn">俯视</button>
+        </div>
+      </div>
+      <div class="canvas-box">
+        <canvas id="canvas3d"></canvas>
+      </div>
+    </div>
+
+    <div class="drawings">
+      <div class="card">
+        <div class="card-hd">
+          <span>侧面 Z 轴剖面图（实时联动倾角 · 单位 mm）</span>
+          <span class="muted mono">1:1 投影</span>
+        </div>
+        <div class="svg-pad">
+          <svg id="svgSide" viewBox="0 0 700 250"></svg>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd">
+          <span>正面 / 额头内部布局图</span>
+          <span id="frontSub" class="muted mono">84.4 × 174.2</span>
+        </div>
+        <div class="svg-pad svg-center">
+          <svg id="svgFront" viewBox="0 0 340 430"></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span>关键参数与干涉校验（随预设/倾角实时更新）</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模块</th>
+              <th>尺寸 / 规格</th>
+              <th>位置 / 净空校验</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody id="specTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const state = {
+    preset: '2415',
+    mode: 'solid',
+    finish: 'dark',
+    angle: 15.0,
+    yaw: -0.62,
+    pitch: 0.56,
+    zoom: 1.0,
+    explodeAmt: 0,
+    targetExplode: 0,
+    animating: false,
+  };
+
+  function calcGeo() {
+    const is3020 = state.preset === '3020';
+    const caseW = is3020 ? 88.0 : 84.4;
+    const wall = 2.0;
+    const innerW = caseW - 2 * wall;
+    const pcbW = innerW - 0.8;
+    const spkW = is3020 ? 30.0 : 24.0;
+    const spkH = is3020 ? 20.0 : 15.0;
+    const spkT = is3020 ? 5.5 : 4.5;
+    const fhInnerY = is3020 ? 20.6 : 15.6;
+
+    const botFloor = 1.6;
+    const underPcb = 2.8;
+    const pcbBotZ = botFloor + underPcb;
+    const pcbT = 1.6;
+    const pcbTopZ = pcbBotZ + pcbT;
+    const plateGap = 3.5;
+    const plateT = 1.5;
+    const deckZ = pcbTopZ + plateGap + plateT;
+    const splitZ = 5.2;
+
+    const th = state.angle * Math.PI / 180;
+    const lcdW = 69.43, lcdH = 24.38, lcdT = 2.10, lcdRecess = 0.4;
+    const rampLen = 28.0;
+    const rampY0 = 128.0;
+    const rampDY = rampLen * Math.cos(th);
+    const rampDZ = rampLen * Math.sin(th);
+    const rampY1 = rampY0 + rampDY;
+    const fhTopZ = deckZ + rampDZ;
+    const fhRoof = 1.2;
+    const fhCeilZ = fhTopZ - fhRoof;
+    const fhInnerH = fhCeilZ - botFloor;
+
+    const bulkY0 = Math.round(rampY1 * 10) / 10;
+    const bulkT = 1.6;
+    const bulkY1 = bulkY0 + bulkT;
+    const pcbY0 = 2.4;
+    const pcbY1 = bulkY0 - 0.2;
+    const pcbL = pcbY1 - pcbY0;
+    const caseL = bulkY1 + fhInnerY + wall;
+
+    const batLen = 50.5, batDia = 14.2, batBayW = 51.0, divW = 1.6;
+    const spkBayW = innerW - batBayW - divW;
+    const batX0 = -innerW / 2;
+    const batX1 = batX0 + batBayW;
+    const spkX0 = batX1 + divW;
+    const spkX1 = innerW / 2;
+
+    const glassBotAt = (y) => {
+      const s = (y - rampY0) / Math.cos(th);
+      return deckZ + s * Math.sin(th) - (lcdT + lcdRecess) * Math.cos(th);
+    };
+
+    const usbY0 = 133.5, usbY1 = 142.5, usbZTop = pcbTopZ + 3.16;
+    const espY0 = 135.0, espY1 = 153.0, espZTop = pcbTopZ + 3.25;
+    const usbGap = glassBotAt(usbY0) - usbZTop;
+    const espGap = glassBotAt(espY0) - espZTop;
+    const espBackGap = glassBotAt(espY1) - espZTop;
+    const pjZTop = pcbTopZ + 5.0;
+
+    const yGlass0 = rampY0 + 1.8 * Math.cos(th);
+    const yGlass1 = rampY0 + (1.8 + lcdH) * Math.cos(th);
+
+    const pitch = 19.05;
+    const colXs = [-1.5 * pitch, -0.5 * pitch, 0.5 * pitch, 1.5 * pitch];
+    const rowYs = [18.6, 37.65, 56.7, 75.75];
+    const encY = 95.6;
+    const r2Y = 110.5, r1Y = 124.5;
+    const fXs = is3020 ? [-26.5, -10.5, 5.5, 21.5] : [-27.0, -11.0, 5.0, 21.0];
+    const onX = is3020 ? 34.0 : 33.0;
+    const lineY = 117.5;
+    const usbCenterY = 138.0;
+
+    return {
+      is3020, caseW, caseL, wall, innerW, pcbW, pcbL, pcbY0, pcbY1,
+      spkW, spkH, spkT, fhInnerY,
+      botFloor, underPcb, pcbBotZ, pcbT, pcbTopZ, plateGap, plateT, deckZ, splitZ,
+      th, angle: state.angle, lcdW, lcdH, lcdT, lcdRecess, rampLen,
+      rampY0, rampY1, rampDY, rampDZ, yGlass0, yGlass1,
+      fhTopZ, fhRoof, fhCeilZ, fhInnerH,
+      bulkY0, bulkY1, bulkT,
+      batLen, batDia, batBayW, divW, spkBayW, batX0, batX1, spkX0, spkX1,
+      glassBotAt, usbY0, usbY1, usbCenterY, usbZTop, usbGap,
+      espY0, espY1, espZTop, espGap, espBackGap, pjZTop,
+      colXs, rowYs, encY, r2Y, r1Y, fXs, onX, lineY,
+      mxCapTop: deckZ + 15.0,
+    };
+  }
+
+  function getThemeColors() {
+    const cs = getComputedStyle(document.documentElement);
+    const get = (k, fb) => cs.getPropertyValue(k).trim() || fb;
+    const isLight = !window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return {
+      isLight,
+      fg: get('--foreground', isLight ? '#18181b' : '#f2f2f5'),
+      muted: get('--muted-foreground', isLight ? '#66666e' : '#9a9aa6'),
+      border: get('--border', isLight ? '#dfddd6' : '#2e2e36'),
+      card: get('--card', isLight ? '#ffffff' : '#1b1b20'),
+      bg: get('--background', isLight ? '#f5f4f0' : '#121215'),
+      primary: get('--primary', '#e85016'),
+      accent: '#e85016',
+      ok: get('--success', '#16a34a'),
+      warn: get('--warning', '#d97706'),
+    };
+  }
+
+  function syncButtons() {
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === state.preset));
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+    document.querySelectorAll('.finish-btn').forEach(b => b.classList.toggle('active', b.dataset.finish === state.finish));
+  }
+
+  const canvas = document.getElementById('canvas3d');
+  const ctx = canvas.getContext('2d');
+  const LIGHT = (() => {
+    const lx = -0.42, ly = 0.55, lz = 0.72, l = Math.hypot(lx, ly, lz);
+    return [lx / l, ly / l, lz / l];
+  })();
+
+  function shadeHex(rgb, factor) {
+    return rgb.map(v => Math.min(255, Math.max(0, Math.round(v * factor))));
+  }
+
+  function buildScene(g) {
+    const exp = state.explodeAmt;
+    const dark = state.finish === 'dark';
+    const xray = state.mode === 'xray';
+
+    const shellTopCol = dark ? [48, 50, 56] : [236, 234, 229];
+    const shellBotCol = dark ? [34, 36, 41] : [214, 211, 204];
+    const shellBevelCol = dark ? [58, 60, 67] : [244, 242, 238];
+    const pcbCol = [22, 62, 48];
+    const capCol = dark ? [26, 27, 30] : [52, 54, 60];
+    const sbtnCol = dark ? [62, 64, 72] : [188, 186, 180];
+    const orange = [232, 82, 24];
+    const batCol = [68, 148, 222];
+    const spkCol = [92, 98, 112];
+    const mcuCol = [165, 170, 180];
+    const jackCol = [42, 130, 128];
+    const usbCol = [180, 186, 198];
+    const hsCol = [218, 172, 64];
+    const alphaShell = xray ? 0.24 : 1.0;
+    const strokeShell = dark ? 'rgba(255,255,255,0.16)' : 'rgba(20,20,24,0.22)';
+    const faces = [];
+
+    function pushPoly(pts, rgb, alpha = 1.0, stroke = null, tag = '', normOverride = null) {
+      let nx, ny, nz;
+      if (normOverride) {
+        [nx, ny, nz] = normOverride;
+      } else {
+        const a = pts[0], b = pts[1], c = pts[2];
+        const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+        const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+        nx = uy * vz - uz * vy;
+        ny = uz * vx - ux * vz;
+        nz = ux * vy - uy * vx;
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        nx /= nl; ny /= nl; nz /= nl;
+      }
+      const diff = Math.max(0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+      const sc = shadeHex(rgb, 0.56 + 0.52 * diff);
+      faces.push({ pts, color: sc, alpha, stroke, tag, normal: [nx, ny, nz] });
+    }
+
+    function addBox(x0, x1, y0, y1, z0, z1, rgb, alpha = 1.0, stroke = null, tag = '') {
+      const p000 = [x0, y0, z0], p100 = [x1, y0, z0], p110 = [x1, y1, z0], p010 = [x0, y1, z0];
+      const p001 = [x0, y0, z1], p101 = [x1, y0, z1], p111 = [x1, y1, z1], p011 = [x0, y1, z1];
+      pushPoly([p001, p101, p111, p011], rgb, alpha, stroke, tag, [0, 0, 1]);
+      pushPoly([p000, p010, p110, p100], rgb, alpha, stroke, tag, [0, 0, -1]);
+      pushPoly([p000, p100, p101, p001], rgb, alpha, stroke, tag, [0, -1, 0]);
+      pushPoly([p110, p010, p011, p111], rgb, alpha, stroke, tag, [0, 1, 0]);
+      pushPoly([p010, p000, p001, p011], rgb, alpha, stroke, tag, [-1, 0, 0]);
+      pushPoly([p100, p110, p111, p101], rgb, alpha, stroke, tag, [1, 0, 0]);
+    }
+
+    function addPrismX(x0, x1, yzLoop, rgb, alpha = 1.0, stroke = null) {
+      const right = yzLoop.map(([y, z]) => [x1, y, z]);
+      const left = yzLoop.map(([y, z]) => [x0, y, z]);
+      pushPoly(right, rgb, alpha, stroke, '', [1, 0, 0]);
+      pushPoly([...left].reverse(), rgb, alpha, stroke, '', [-1, 0, 0]);
+      const n = yzLoop.length;
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        pushPoly([right[i], left[i], left[j], right[j]], rgb, alpha, stroke);
+      }
+    }
+
+    function addCylX(x0, x1, yc, zc, r, segs, rgb, alpha = 1.0) {
+      const capL = [], capR = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        capL.push([x0, yc + Math.cos(a) * r, zc + Math.sin(a) * r]);
+        capR.push([x1, yc + Math.cos(a) * r, zc + Math.sin(a) * r]);
+      }
+      pushPoly(capR, rgb, alpha, null, '', [1, 0, 0]);
+      pushPoly([...capL].reverse(), rgb, alpha, null, '', [-1, 0, 0]);
+      for (let i = 0; i < segs; i++) {
+        const j = (i + 1) % segs;
+        pushPoly([capR[i], capL[i], capL[j], capR[j]], rgb, alpha);
+      }
+    }
+
+    function addCylZ(xc, yc, z0, z1, r, segs, rgb, alpha = 1.0) {
+      const capB = [], capT = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        capB.push([xc + Math.cos(a) * r, yc + Math.sin(a) * r, z0]);
+        capT.push([xc + Math.cos(a) * r, yc + Math.sin(a) * r, z1]);
+      }
+      pushPoly(capT, rgb, alpha, null, '', [0, 0, 1]);
+      pushPoly([...capB].reverse(), rgb, alpha, null, '', [0, 0, -1]);
+      for (let i = 0; i < segs; i++) {
+        const j = (i + 1) % segs;
+        pushPoly([capB[i], capB[j], capT[j], capT[i]], rgb, alpha);
+      }
+    }
+
+    const hw = g.caseW / 2;
+    const zBot = -exp * 24, zPcb = -exp * 6, zInt = exp * 8, zTop = exp * 28, zCap = exp * 44;
+
+    addBox(-hw, hw, 0, g.caseL, zBot, zBot + g.splitZ, shellBotCol, alphaShell, strokeShell);
+    addBox(-g.pcbW / 2, g.pcbW / 2, g.pcbY0, g.pcbY1, zPcb + g.pcbBotZ, zPcb + g.pcbTopZ, pcbCol, xray ? 0.55 : 0.96, 'rgba(110,231,183,0.35)');
+
+    if (xray || exp > 0.05) {
+      for (const x of g.colXs) for (const y of g.rowYs) {
+        addBox(x - 6.5, x + 6.5, y - 5.2, y - 0.8, zPcb + g.pcbBotZ - 1.85, zPcb + g.pcbBotZ, hsCol, 0.9);
+      }
+    }
+
+    const fhYC = (g.bulkY1 + g.caseL - g.wall) / 2;
+    const batZC = g.botFloor + 0.5 + g.batDia / 2 + (xray ? 0 : zInt);
+    const batShiftZ = exp * 12;
+    if (xray || exp > 0.05) {
+      addCylX(g.batX0 + 0.5, g.batX0 + 0.5 + g.batLen, fhYC, batZC + batShiftZ, g.batDia / 2, 16, batCol, 0.95);
+      addCylX(g.batX0 + 0.5 + g.batLen, g.batX0 + 1.8 + g.batLen, fhYC, batZC + batShiftZ, 3.0, 10, [215, 220, 228], 0.95);
+      const spkXC = (g.spkX0 + g.spkX1) / 2;
+      const spkZ1 = g.fhCeilZ - 0.6 + batShiftZ;
+      addBox(spkXC - g.spkW / 2, spkXC + g.spkW / 2, fhYC - g.spkH / 2, fhYC + g.spkH / 2, spkZ1 - g.spkT, spkZ1, spkCol, 0.95, 'rgba(255,255,255,0.2)');
+      addBox(-hw + g.wall, hw - g.wall, g.bulkY0, g.bulkY1, zBot + g.botFloor, zBot + g.splitZ + 4, dark ? [55, 58, 66] : [180, 178, 172], 0.4);
+      addBox(-29.5, -4.0, g.espY0, g.espY1, zPcb + g.pcbTopZ, zPcb + g.pcbTopZ + 3.1, mcuCol, 0.96, 'rgba(255,255,255,0.35)');
+    }
+
+    addBox(-g.pcbW / 2 - 0.4, -g.pcbW / 2 + 13.6, g.lineY - 3.05, g.lineY + 3.05, zPcb + g.pcbTopZ, zPcb + g.pjZTop, jackCol, 0.95);
+    addBox(g.pcbW / 2 - 13.6, g.pcbW / 2 + 0.4, g.lineY - 3.05, g.lineY + 3.05, zPcb + g.pcbTopZ, zPcb + g.pjZTop, jackCol, 0.95);
+    addBox(g.pcbW / 2 - 6.6, g.pcbW / 2 + 0.8, g.usbY0, g.usbY1, zPcb + g.pcbTopZ, zPcb + g.usbZTop, usbCol, 0.98, 'rgba(20,20,24,0.35)');
+
+    addPrismX(-hw, hw, [
+      [0, zTop + g.splitZ], [g.caseL, zTop + g.splitZ], [g.caseL, zTop + g.fhTopZ],
+      [g.rampY1, zTop + g.fhTopZ], [g.rampY0, zTop + g.deckZ], [0, zTop + g.deckZ],
+    ], shellTopCol, alphaShell, strokeShell);
+
+    const cT = Math.cos(g.th), sT = Math.sin(g.th);
+    const s0 = 1.8, s1 = 1.8 + g.lcdH, scrLift = zTop + 0.18;
+    const scrNorm = [0, -sT, cT];
+    pushPoly([
+      [-g.lcdW / 2, g.rampY0 + s0 * cT, scrLift + g.deckZ + s0 * sT],
+      [ g.lcdW / 2, g.rampY0 + s0 * cT, scrLift + g.deckZ + s0 * sT],
+      [ g.lcdW / 2, g.rampY0 + s1 * cT, scrLift + g.deckZ + s1 * sT],
+      [-g.lcdW / 2, g.rampY0 + s1 * cT, scrLift + g.deckZ + s1 * sT],
+    ], [16, 20, 26], xray ? 0.65 : 1.0, 'rgba(120,220,255,0.45)', 'screen', scrNorm);
+
+    const aaS0 = s0 + 1.55, aaS1 = s1 - 1.55, aaW = 64.14;
+    const barColors = [[79, 209, 232], [232, 118, 42], [116, 214, 152], [236, 198, 72]];
+    for (let i = 0; i < 4; i++) {
+      const bx0 = -aaW / 2 + 1.6 + i * (aaW / 4), bx1 = bx0 + aaW / 4 - 3.2;
+      const lvl = [0.68, 0.45, 0.82, 0.56][i];
+      const bs0 = aaS0 + 2.0, bs1 = bs0 + (aaS1 - aaS0 - 4.0) * lvl;
+      const q = (x, s) => [x, g.rampY0 + s * cT, scrLift + 0.14 + g.deckZ + s * sT];
+      pushPoly([q(bx0, bs0), q(bx1, bs0), q(bx1, bs1), q(bx0, bs1)], barColors[i], xray ? 0.6 : 0.95, null, '', scrNorm);
+    }
+
+    const spkXC = (g.spkX0 + g.spkX1) / 2;
+    const cols = g.is3020 ? 7 : 6, rows = g.is3020 ? 4 : 3;
+    for (let ix = 0; ix < cols; ix++) for (let iy = 0; iy < rows; iy++) {
+      const dx = spkXC + (ix - (cols - 1) / 2) * 3.2;
+      const dy = fhYC + (iy - (rows - 1) / 2) * 3.2;
+      addBox(dx - 0.75, dx + 0.75, dy - 0.75, dy + 0.75, zTop + g.fhTopZ - 0.05, zTop + g.fhTopZ + 0.25, [18, 19, 22], xray ? 0.4 : 0.95);
+    }
+    if (!xray) {
+      addBox(g.batX0 + 18, g.batX0 + 32, fhYC - 1.5, fhYC + 1.5, zTop + g.fhTopZ - 0.05, zTop + g.fhTopZ + 0.18, shellBevelCol, 0.75);
+    }
+
+    for (let i = 0; i < 4; i++) {
+      const fx = g.fXs[i];
+      addBox(fx - 5.0, fx + 5.0, g.r1Y - 2.5, g.r1Y + 2.5, zTop + g.deckZ, zTop + g.deckZ + 2.2, sbtnCol, 1.0, strokeShell);
+      addBox(fx - 5.0, fx + 5.0, g.r2Y - 2.5, g.r2Y + 2.5, zTop + g.deckZ, zTop + g.deckZ + 2.2, sbtnCol, 1.0, strokeShell);
+    }
+    addBox(g.onX - 4.0, g.onX + 4.0, g.r1Y - 2.5, g.r1Y + 2.5, zTop + g.deckZ, zTop + g.deckZ + 2.4, orange, 1.0);
+    addBox(g.onX - 4.0, g.onX + 4.0, g.r2Y - 2.5, g.r2Y + 2.5, zTop + g.deckZ, zTop + g.deckZ + 2.2, sbtnCol, 1.0, strokeShell);
+
+    const knobCols = [
+      dark ? [38, 40, 46] : [72, 74, 82],
+      dark ? [56, 58, 66] : [108, 110, 118],
+      dark ? [84, 86, 96] : [142, 144, 150],
+      orange,
+    ];
+    for (let i = 0; i < 4; i++) addCylZ(g.colXs[i], g.encY, zTop + g.deckZ, zTop + g.deckZ + 7.6, 6.3, 14, knobCols[i], 1.0);
+
+    for (let ix = 0; ix < 4; ix++) for (let iy = 0; iy < 4; iy++) {
+      const x = g.colXs[ix], y = g.rowYs[iy];
+      addBox(x - 6.8, x + 6.8, y - 6.8, y + 6.8, zTop + g.deckZ, zTop + g.deckZ + 6.2, [78, 82, 92], xray ? 0.65 : 0.96);
+      const kcZ0 = zCap + g.deckZ + 6.0, kcZ1 = zCap + g.deckZ + 15.0, b = 8.9, t = 6.9;
+      const k00 = [x - b, y - b, kcZ0], k10 = [x + b, y - b, kcZ0], k11 = [x + b, y + b, kcZ0], k01 = [x - b, y + b, kcZ0];
+      const u00 = [x - t, y - t, kcZ1], u10 = [x + t, y - t, kcZ1], u11 = [x + t, y + t, kcZ1], u01 = [x - t, y + t, kcZ1];
+      const ckc = (iy === 0 && ix === 0) ? orange : capCol;
+      pushPoly([u00, u10, u11, u01], ckc, 1.0, strokeShell, '', [0, 0, 1]);
+      pushPoly([k00, k10, u10, u00], ckc, 1.0, strokeShell, '', [0, -1, 0]);
+      pushPoly([k11, k01, u01, u11], ckc, 1.0, strokeShell, '', [0, 1, 0]);
+      pushPoly([k01, k00, u00, u01], ckc, 1.0, strokeShell, '', [-1, 0, 0]);
+      pushPoly([k10, k11, u11, u10], ckc, 1.0, strokeShell, '', [1, 0, 0]);
+    }
+    return faces;
+  }
+
+  function render3D() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const g = calcGeo(), theme = getThemeColors();
+    const w = rect.width, h = rect.height;
+    const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.44, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+    bgGrad.addColorStop(0, theme.isLight ? '#faf9f5' : '#25262c');
+    bgGrad.addColorStop(1, theme.isLight ? '#e4e2dc' : '#141519');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+    const midY = g.caseL / 2, midZ = g.fhTopZ / 2 + 2;
+    const baseScale = Math.min(w / 225, h / 195) * state.zoom * 1.15;
+    const fov = 560;
+
+    function project(p) {
+      const px = p[0], py = p[1] - midY, pz = p[2] - midZ;
+      const rx = px * cy - py * sy, ry = px * sy + py * cy;
+      const y2 = ry * cp - pz * sp, z2 = ry * sp + pz * cp;
+      const k = (fov / Math.max(80, fov + y2)) * baseScale;
+      return [w / 2 + rx * k, h * 0.53 - z2 * k, y2];
+    }
+
+    ctx.strokeStyle = theme.isLight ? 'rgba(20,20,24,0.06)' : 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1;
+    for (let gx = -120; gx <= 120; gx += 30) {
+      const a = project([gx, -20, -2]), b = project([gx, g.caseL + 20, -2]);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    for (let gy = 0; gy <= g.caseL + 20; gy += 30) {
+      const a = project([-120, gy, -2]), b = project([120, gy, -2]);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+
+    const projected = buildScene(g).map(f => {
+      const pp = f.pts.map(project);
+      let depth = 0;
+      for (const q of pp) depth += q[2];
+      return { f, pp, depth: depth / pp.length };
+    });
+    projected.sort((a, b) => b.depth - a.depth);
+
+    for (const { f, pp } of projected) {
+      if (f.alpha >= 0.99) {
+        const n = f.normal;
+        const ny2 = (n[0] * sy + n[1] * cy) * cp - n[2] * sp;
+        if (ny2 > 0.05) continue;
+      }
+      ctx.beginPath();
+      ctx.moveTo(pp[0][0], pp[0][1]);
+      for (let i = 1; i < pp.length; i++) ctx.lineTo(pp[i][0], pp[i][1]);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(${f.color[0]},${f.color[1]},${f.color[2]},${f.alpha})`;
+      ctx.fill();
+      if (f.stroke) { ctx.strokeStyle = f.stroke; ctx.lineWidth = 0.7; ctx.stroke(); }
+    }
+
+    if (state.mode !== 'solid') {
+      const callouts = [
+        { p: [g.batX0 + g.batLen / 2, (g.bulkY1 + g.caseL) / 2, g.fhCeilZ + 1 + state.explodeAmt * 12], text: '14500 电池' },
+        { p: [(g.spkX0 + g.spkX1) / 2, (g.bulkY1 + g.caseL) / 2, g.fhCeilZ + 1 + state.explodeAmt * 12], text: g.is3020 ? '3020 喇叭' : '2415 喇叭' },
+        { p: [-16, 144, g.pcbTopZ + 4 - state.explodeAmt * 6], text: 'ESP32-S3' },
+        { p: [g.pcbW / 2 + 2, g.usbCenterY, g.pcbTopZ + 2 - state.explodeAmt * 6], text: 'USB-C' },
+      ];
+      ctx.font = '12px ui-monospace, SFMono-Regular, monospace';
+      for (const c of callouts) {
+        const q = project(c.p), tw = ctx.measureText(c.text).width;
+        ctx.fillStyle = theme.isLight ? 'rgba(255,255,255,0.9)' : 'rgba(20,20,24,0.9)';
+        ctx.strokeStyle = theme.primary; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.roundRect(q[0] - tw / 2 - 5, q[1] - 11, tw + 10, 19, 4);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = theme.fg; ctx.fillText(c.text, q[0] - tw / 2, q[1] + 2);
+      }
+    }
+
+    ctx.font = '12px sans-serif';
+    ctx.fillStyle = theme.muted;
+    ctx.fillText(`倾角 ${g.angle.toFixed(1)}°  ·  ${g.caseW.toFixed(1)} × ${g.caseL.toFixed(1)} × ${g.deckZ.toFixed(1)}/${g.fhTopZ.toFixed(2)} mm`, 14, h - 12);
+  }
+
+  function renderSideSVG() {
+    const g = calcGeo(), theme = getThemeColors();
+    const S = 3.2, ox = 56, oy = 205;
+    const tx = y => ox + y * S, tz = z => oy - z * S;
+    const okColor = (g.usbGap >= 0.4 && g.espGap >= 0.4 && g.fhInnerH >= 14.5) ? theme.ok : theme.warn;
+    const ptsOuter = [[0,0],[g.caseL,0],[g.caseL,g.fhTopZ],[g.rampY1,g.fhTopZ],[g.rampY0,g.deckZ],[0,g.deckZ]].map(([y,z]) => `${tx(y).toFixed(1)},${tz(z).toFixed(1)}`).join(' ');
+    const cT = Math.cos(g.th), sT = Math.sin(g.th), s0 = 1.8, s1 = 1.8 + g.lcdH;
+    const gy0 = g.rampY0 + s0 * cT, gz0 = g.deckZ + s0 * sT - g.lcdRecess * cT;
+    const gy1 = g.rampY0 + s1 * cT, gz1 = g.deckZ + s1 * sT - g.lcdRecess * cT;
+    const glassPts = [[gy0,gz0],[gy1,gz1],[gy1+g.lcdT*sT,gz1-g.lcdT*cT],[gy0+g.lcdT*sT,gz0-g.lcdT*cT]].map(([y,z]) => `${tx(y).toFixed(1)},${tz(z).toFixed(1)}`).join(' ');
+    const batY = (g.bulkY1 + g.caseL - g.wall) / 2, batZ = g.botFloor + 0.5 + g.batDia / 2;
+
+    document.getElementById('svgSide').innerHTML = `
+      <line x1="${tx(0)}" y1="${tz(g.mxCapTop)}" x2="${tx(g.caseL)}" y2="${tz(g.mxCapTop)}" stroke="${theme.muted}" stroke-dasharray="4 4" stroke-width="1" opacity="0.65"/>
+      <text x="${tx(g.caseL - 55)}" y="${tz(g.mxCapTop) - 6}" fill="${theme.muted}" font-size="12" font-family="monospace">MX 键帽顶 ~${g.mxCapTop.toFixed(1)}mm</text>
+      <polygon points="${ptsOuter}" fill="${theme.bg}" stroke="${theme.fg}" stroke-width="1.6"/>
+      <line x1="${tx(0)}" y1="${tz(g.splitZ)}" x2="${tx(g.caseL)}" y2="${tz(g.splitZ)}" stroke="${theme.muted}" stroke-dasharray="3 3" stroke-width="0.9"/>
+      <rect x="${tx(g.bulkY1)}" y="${tz(g.fhCeilZ)}" width="${((g.caseL - g.wall) - g.bulkY1) * S}" height="${g.fhInnerH * S}" fill="${theme.primary}" fill-opacity="0.10" stroke="${theme.primary}" stroke-width="0.8"/>
+      <rect x="${tx(g.bulkY0)}" y="${tz(g.fhCeilZ)}" width="${g.bulkT * S}" height="${g.fhInnerH * S}" fill="${theme.muted}" fill-opacity="0.35"/>
+      <circle cx="${tx(batY)}" cy="${tz(batZ)}" r="${(g.batDia / 2) * S}" fill="#3b82f6" fill-opacity="0.8" stroke="${theme.fg}" stroke-width="1"/>
+      <text x="${tx(batY)}" y="${tz(batZ) + 4}" text-anchor="middle" fill="#fff" font-size="12" font-family="monospace">Ø14.2</text>
+      <rect x="${tx(g.pcbY0)}" y="${tz(g.pcbTopZ)}" width="${g.pcbL * S}" height="${g.pcbT * S}" fill="#15803d"/>
+      ${g.rowYs.map(y => `<rect x="${tx(y - 3)}" y="${tz(g.pcbBotZ)}" width="${6 * S}" height="${1.85 * S}" fill="#d97706"/>`).join('')}
+      ${g.rowYs.map(y => `<rect x="${tx(y - 6.8)}" y="${tz(g.deckZ + 6.2)}" width="${13.6 * S}" height="${6.2 * S}" fill="${theme.muted}" fill-opacity="0.55" stroke="${theme.fg}" stroke-width="0.7"/><rect x="${tx(y - 8.2)}" y="${tz(g.deckZ + 15.0)}" width="${16.4 * S}" height="${9.0 * S}" rx="2" fill="${theme.fg}" fill-opacity="0.82"/>`).join('')}
+      <rect x="${tx(g.encY - 6.3)}" y="${tz(g.deckZ + 7.6)}" width="${12.6 * S}" height="${7.6 * S}" rx="1.5" fill="${theme.accent}"/>
+      <rect x="${tx(g.r2Y - 2.5)}" y="${tz(g.deckZ + 2.2)}" width="${5 * S}" height="${2.2 * S}" fill="${theme.fg}" fill-opacity="0.65"/>
+      <rect x="${tx(g.r1Y - 2.5)}" y="${tz(g.deckZ + 2.4)}" width="${5 * S}" height="${2.4 * S}" fill="${theme.accent}"/>
+      <rect x="${tx(g.lineY - 3.05)}" y="${tz(g.pjZTop)}" width="${6.1 * S}" height="${5.0 * S}" fill="#0d9488" fill-opacity="0.85"/>
+      <rect x="${tx(g.usbY0)}" y="${tz(g.usbZTop)}" width="${9.0 * S}" height="${3.16 * S}" fill="#94a3b8" stroke="${theme.fg}" stroke-width="0.6"/>
+      <rect x="${tx(g.espY0)}" y="${tz(g.espZTop)}" width="${18.0 * S}" height="${3.1 * S}" fill="#64748b" fill-opacity="0.75" stroke="${theme.fg}" stroke-width="0.6"/>
+      <polygon points="${glassPts}" fill="#0ea5e9" stroke="${theme.fg}" stroke-width="1"/>
+      <line x1="${tx(0)}" y1="${oy + 22}" x2="${tx(g.caseL)}" y2="${oy + 22}" stroke="${theme.fg}" stroke-width="1"/>
+      <line x1="${tx(0)}" y1="${oy + 6}" x2="${tx(0)}" y2="${oy + 26}" stroke="${theme.muted}" stroke-width="0.8"/>
+      <line x1="${tx(g.caseL)}" y1="${oy + 6}" x2="${tx(g.caseL)}" y2="${oy + 26}" stroke="${theme.muted}" stroke-width="0.8"/>
+      <text x="${tx(g.caseL / 2)}" y="${oy + 38}" text-anchor="middle" fill="${theme.fg}" font-size="12" font-family="monospace">总长 ${g.caseL.toFixed(1)} mm（单 PCB ${g.pcbL.toFixed(1)} mm，额头无板）</text>
+      <line x1="${tx(g.caseL) + 12}" y1="${tz(0)}" x2="${tx(g.caseL) + 12}" y2="${tz(g.fhTopZ)}" stroke="${theme.primary}" stroke-width="1.2"/>
+      <text x="${tx(g.caseL) + 17}" y="${tz(g.fhTopZ / 2) + 4}" fill="${theme.primary}" font-size="12" font-family="monospace">${g.fhTopZ.toFixed(1)}</text>
+      <line x1="${tx(0) - 10}" y1="${tz(0)}" x2="${tx(0) - 10}" y2="${tz(g.deckZ)}" stroke="${theme.fg}" stroke-width="1"/>
+      <text x="${tx(0) - 48}" y="${tz(g.deckZ / 2) + 4}" fill="${theme.fg}" font-size="12" font-family="monospace">${g.deckZ.toFixed(1)}</text>
+      <text x="${tx((g.rampY0 + g.rampY1) / 2) - 16}" y="${tz(g.fhTopZ) - 14}" fill="${theme.accent}" font-size="12" font-weight="600" font-family="monospace">${g.angle.toFixed(1)}° 斜屏</text>
+      <text x="${tx(g.espY0) - 4}" y="${tz(g.mxCapTop) + 18}" fill="${okColor}" font-size="12" font-family="monospace">USB+${g.usbGap.toFixed(1)} / MCU+${g.espGap.toFixed(1)}</text>
+      <text x="${tx(6)}" y="${tz(g.mxCapTop) - 24}" fill="${theme.muted}" font-size="12" font-family="monospace">下仓 2.8mm (热插拔 1.85) · 键区板隙 3.5+1.5=5.0mm</text>
+    `;
+  }
+
+  function renderFrontSVG() {
+    const g = calcGeo(), theme = getThemeColors();
+    document.getElementById('frontSub').textContent = `${g.caseW.toFixed(1)} × ${g.caseL.toFixed(1)} mm`;
+    const S = 2.08, cx = 170, botY = 404;
+    const tx = x => cx + x * S, ty = y => botY - y * S;
+    const hw = g.caseW / 2, fhYC = (g.bulkY1 + g.caseL - g.wall) / 2, spkXC = (g.spkX0 + g.spkX1) / 2;
+
+    document.getElementById('svgFront').innerHTML = `
+      <rect x="${tx(-hw)}" y="${ty(g.caseL)}" width="${g.caseW * S}" height="${g.caseL * S}" rx="5" fill="${theme.bg}" stroke="${theme.fg}" stroke-width="1.6"/>
+      <rect x="${tx(-g.pcbW / 2)}" y="${ty(g.pcbY1)}" width="${g.pcbW * S}" height="${g.pcbL * S}" fill="none" stroke="#16a34a" stroke-dasharray="4 3" stroke-width="1.1"/>
+      <rect x="${tx(-g.innerW / 2)}" y="${ty(g.bulkY1)}" width="${g.innerW * S}" height="${g.bulkT * S}" fill="${theme.muted}" fill-opacity="0.45"/>
+      <rect x="${tx(g.batX1)}" y="${ty(g.caseL - g.wall)}" width="${g.divW * S}" height="${g.fhInnerY * S}" fill="${theme.muted}" fill-opacity="0.45"/>
+      <rect x="${tx(g.batX0 + 0.5)}" y="${ty(fhYC + g.batDia / 2)}" width="${g.batLen * S}" height="${g.batDia * S}" rx="4" fill="#3b82f6" fill-opacity="0.28" stroke="#3b82f6" stroke-width="1.2"/>
+      <text x="${tx(g.batX0 + g.batLen / 2)}" y="${ty(fhYC) + 4}" text-anchor="middle" fill="${theme.fg}" font-size="12" font-family="monospace">14500</text>
+      <rect x="${tx(spkXC - g.spkW / 2)}" y="${ty(fhYC + g.spkH / 2)}" width="${g.spkW * S}" height="${g.spkH * S}" rx="2" fill="${theme.accent}" fill-opacity="0.22" stroke="${theme.accent}" stroke-width="1.2"/>
+      <text x="${tx(spkXC)}" y="${ty(fhYC) + 4}" text-anchor="middle" fill="${theme.fg}" font-size="12" font-family="monospace">${g.is3020 ? '3020' : '2415'}</text>
+      <rect x="${tx(-g.lcdW / 2)}" y="${ty(g.yGlass1)}" width="${g.lcdW * S}" height="${(g.yGlass1 - g.yGlass0) * S}" rx="2" fill="#0ea5e9" fill-opacity="0.2" stroke="#0ea5e9" stroke-width="1.3"/>
+      <rect x="${tx(-29.5)}" y="${ty(g.espY1)}" width="${25.5 * S}" height="${(g.espY1 - g.espY0) * S}" fill="none" stroke="${theme.muted}" stroke-dasharray="3 2" stroke-width="1"/>
+      <text x="${tx(-16.75)}" y="${ty(144) + 4}" text-anchor="middle" fill="${theme.muted}" font-size="12" font-family="monospace">ESP32</text>
+      ${g.fXs.map(x => `<rect x="${tx(x - 5)}" y="${ty(g.r1Y + 2.5)}" width="${10 * S}" height="${5 * S}" rx="1.5" fill="${theme.card}" stroke="${theme.fg}" stroke-width="0.9"/><rect x="${tx(x - 5)}" y="${ty(g.r2Y + 2.5)}" width="${10 * S}" height="${5 * S}" rx="1.5" fill="${theme.card}" stroke="${theme.fg}" stroke-width="0.9"/>`).join('')}
+      <rect x="${tx(g.onX - 4)}" y="${ty(g.r1Y + 2.5)}" width="${8 * S}" height="${5 * S}" rx="1.5" fill="${theme.accent}"/>
+      <rect x="${tx(g.onX - 4)}" y="${ty(g.r2Y + 2.5)}" width="${8 * S}" height="${5 * S}" rx="1.5" fill="${theme.card}" stroke="${theme.fg}" stroke-width="0.9"/>
+      <text x="${tx(g.onX)}" y="${ty(g.r1Y) + 4}" text-anchor="middle" fill="#fff" font-size="12" font-family="monospace">O</text>
+      <rect x="${tx(-hw - 6)}" y="${ty(g.lineY + 3.1)}" width="${6 * S}" height="${6.2 * S}" rx="1" fill="#0d9488"/>
+      <rect x="${tx(hw)}" y="${ty(g.lineY + 3.1)}" width="${6 * S}" height="${6.2 * S}" rx="1" fill="#0d9488"/>
+      <text x="${tx(hw + 7)}" y="${ty(g.lineY) + 4}" fill="${theme.fg}" font-size="12" font-family="monospace">Out</text>
+      <rect x="${tx(hw)}" y="${ty(g.usbY1)}" width="${6 * S}" height="${(g.usbY1 - g.usbY0) * S}" rx="1" fill="#64748b"/>
+      <text x="${tx(hw + 7)}" y="${ty(g.usbCenterY) + 4}" fill="${theme.fg}" font-size="12" font-family="monospace">USB</text>
+      <rect x="${tx(hw + 1)}" y="${ty(g.lineY + 4.5)}" width="10" height="${9 * S}" fill="none" stroke="#0d9488" stroke-dasharray="2 2" stroke-width="0.8"/>
+      <rect x="${tx(hw + 1)}" y="${ty(g.usbCenterY + 5.8)}" width="10" height="${11.6 * S}" fill="none" stroke="#64748b" stroke-dasharray="2 2" stroke-width="0.8"/>
+      ${g.colXs.map((x, i) => `<circle cx="${tx(x)}" cy="${ty(g.encY)}" r="${6.3 * S}" fill="${i === 3 ? theme.accent : theme.card}" stroke="${theme.fg}" stroke-width="1"/>`).join('')}
+      ${g.colXs.map(x => g.rowYs.map(y => `<rect x="${tx(x - 8.8)}" y="${ty(y + 8.8)}" width="${17.6 * S}" height="${17.6 * S}" rx="2" fill="${theme.card}" stroke="${theme.fg}" stroke-width="0.85"/>`).join('')).join('')}
+      <text x="${cx}" y="${botY + 20}" text-anchor="middle" fill="${theme.fg}" font-size="12" font-family="monospace">宽 ${g.caseW.toFixed(1)} mm · 内宽 ${g.innerW.toFixed(1)} mm</text>
+    `;
+  }
+
+  function renderReadouts() {
+    const g = calcGeo(), batMargin = g.fhInnerH - g.batDia;
+    const ok = (val, min) => val >= min ? `<span class="ok">OK</span>` : `<span class="warn">偏紧</span>`;
+
+    document.getElementById('badge-outer').textContent = `${g.caseW.toFixed(1)} × ${g.caseL.toFixed(1)} × ${g.deckZ.toFixed(1)}/${g.fhTopZ.toFixed(2)} mm`;
+    document.getElementById('kpi-wl').textContent = `${g.caseW.toFixed(1)} × ${g.caseL.toFixed(1)}`;
+    document.getElementById('kpi-aspect').textContent = `长宽比 ${(g.caseL / g.caseW).toFixed(2)} · 单板 ${g.pcbW.toFixed(1)}×${g.pcbL.toFixed(1)}`;
+    document.getElementById('kpi-fh').textContent = `${g.fhTopZ.toFixed(2)} / ${g.fhInnerH.toFixed(2)} mm`;
+    document.getElementById('kpi-bat').textContent = `14500 余量 ${batMargin >= 0 ? '+' : ''}${batMargin.toFixed(2)} mm`;
+    document.getElementById('kpi-below').textContent = `额头比键帽低 ${(g.mxCapTop - g.fhTopZ).toFixed(2)} mm`;
+    document.getElementById('kpi-clear').textContent = `USB +${g.usbGap.toFixed(1)} / MCU +${g.espGap.toFixed(1)}`;
+
+    const rows = [
+      ['额头左：14500 电池', 'Ø14.2 × 50.5 mm（焊片）', `仓宽 ${g.batBayW.toFixed(1)} × Y ${g.fhInnerY.toFixed(1)} × H ${g.fhInnerH.toFixed(2)} mm`, ok(batMargin, 0.3)],
+      [`额头右：${g.is3020 ? '3020' : '2415'} 喇叭`, `${g.spkW.toFixed(0)} × ${g.spkH.toFixed(0)} × ${g.spkT.toFixed(1)} mm（横置）`, `仓宽 ${g.spkBayW.toFixed(1)} × Y ${g.fhInnerY.toFixed(1)} × H ${g.fhInnerH.toFixed(2)} mm`, ok(g.spkBayW - g.spkW, 0.2)],
+      ['2.79" NV3007 斜屏', '69.43 × 24.38 × 2.10 mm', `倾角 ${g.angle.toFixed(1)}° · 水平投影 Y ${g.rampDY.toFixed(2)} mm`, ok(1, 0)],
+      ['ESP32-S3（正贴屏下）', '25.5 × 18.0 × 3.10 mm', `前缘净空 ${g.espGap.toFixed(2)} mm · 后缘 ${g.espBackGap.toFixed(2)} mm`, ok(g.espGap, 0.3)],
+      ['USB-C（Line Out 旁）', '9.0 × 7.4 × 3.16 mm', `Y=${g.usbCenterY.toFixed(1)}（屏下净空 ${g.usbGap.toFixed(2)} mm · 双插头距 ${(g.usbCenterY - 5.8 - (g.lineY + 4.5)).toFixed(1)} mm）`, ok(g.usbGap, 0.3)],
+      ['Line In / Line Out', 'PJ-313 正置 5.0 mm', `Y=${g.lineY.toFixed(1)}（夹于 ON/SHIFT 间，齐平 deck 11.0）`, ok(0.65, 0.3)],
+      ['单张矩形主 PCB', `${g.pcbW.toFixed(1)} × ${g.pcbL.toFixed(1)} × 1.6 mm`, `底板→PCB ${g.underPcb.toFixed(1)} mm（热插拔座 1.85 mm）`, ok(g.underPcb - 1.85, 0.5)],
+    ];
+    document.getElementById('specTable').innerHTML = rows.map(r => `
+      <tr>
+        <td style="font-weight:500">${r[0]}</td>
+        <td class="muted mono">${r[1]}</td>
+        <td class="mono">${r[2]}</td>
+        <td>${r[3]}</td>
+      </tr>
+    `).join('');
+  }
+
+  function redrawAll() { syncButtons(); renderReadouts(); renderSideSVG(); renderFrontSVG(); render3D(); }
+
+  function tickExplode() {
+    const diff = state.targetExplode - state.explodeAmt;
+    if (Math.abs(diff) < 0.008) { state.explodeAmt = state.targetExplode; state.animating = false; render3D(); return; }
+    state.explodeAmt += diff * 0.2; render3D(); requestAnimationFrame(tickExplode);
+  }
+  function setExplode(t) { state.targetExplode = t; if (!state.animating) { state.animating = true; requestAnimationFrame(tickExplode); } }
+
+  document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => { state.preset = b.dataset.preset; redrawAll(); }));
+  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.mode; syncButtons(); setExplode(state.mode === 'explode' ? 1 : 0); if (!state.animating) render3D(); }));
+  document.querySelectorAll('.finish-btn').forEach(b => b.addEventListener('click', () => { state.finish = b.dataset.finish; syncButtons(); render3D(); }));
+  document.querySelectorAll('.cam-btn').forEach(b => b.addEventListener('click', () => {
+    const c = b.dataset.cam;
+    if (c === 'iso')   { state.yaw = -0.62; state.pitch = 0.56; state.zoom = 1.0; }
+    if (c === 'front') { state.yaw =  0.00; state.pitch = 0.14; state.zoom = 1.05; }
+    if (c === 'side')  { state.yaw = -1.57; state.pitch = 0.08; state.zoom = 1.08; }
+    if (c === 'top')   { state.yaw =  0.00; state.pitch = 1.48; state.zoom = 1.0; }
+    render3D();
+  }));
+  const slider = document.getElementById('slopeSlider');
+  slider.addEventListener('input', () => {
+    state.angle = parseFloat(slider.value);
+    document.getElementById('slopeVal').textContent = state.angle.toFixed(1) + '°';
+    redrawAll();
+  });
+
+  let dragging = false, lx = 0, ly = 0;
+  canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    state.yaw += (e.clientX - lx) * 0.01;
+    state.pitch = Math.max(-0.08, Math.min(1.52, state.pitch + (e.clientY - ly) * 0.01));
+    lx = e.clientX; ly = e.clientY; render3D();
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.zoom = Math.max(0.65, Math.min(1.9, state.zoom * (e.deltaY > 0 ? 0.93 : 1.07)));
+    render3D();
+  }, { passive: false });
+
+  window.addEventListener('resize', redrawAll);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
+  redrawAll();
+})();
+</script>
+</body>
+</html>
