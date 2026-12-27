@@ -23,4 +23,5 @@
 - [docs/3d-viewer.html](docs/3d-viewer.html) — 交互式 3D 效果图网页（Three.js，支持旋转缩放、炭黑/哑光白切换、爆炸图层级、点击按键与旋钮实时联动 2.25" 屏幕波形）
 - [docs/renders/](docs/renders/) — 炭黑 MJF 尼龙、哑光白与内部结构爆炸效果图
 - [docs/v0.7-sloped-visor-spec.md](docs/v0.7-sloped-visor-spec.md) — **v0.7 新方案定案文档**（`84.4 × 174.2 × 11.0/18.25 mm`，`15.0°` 斜面 `2.79"` 屏 + `14500` 电池 + 横置 `2415` 喇叭 + 单张矩形 PCB + 常规 MX 热插拔座）
-- [docs/v0.7-sloped-visor.html](docs/v0.7-sloped-visor.html) — v0.7 交互式结构示意图（零外链单文件，支持 3D 旋转/透视/爆炸、倾角滑块与 2D 剖面/俯视实时联动）
+- [docs/v0.7-sloped-visor.html](docs/v0.7-sloped-visor.html) — v0.7 交互式 3D 结构预览（Three.js WebGL 实时渲染，支持旋转/透视/爆炸、倾角滑块、点击按键与旋钮联动 2.79" 屏幕及 2D 剖面/俯视实时联动）
+- [docs/compare-v06-v07.html](docs/compare-v06-v07.html) — **v0.6 (2.25" 屏) vs v0.7 (2.79" 斜屏) 同屏左右 1:1 同步对比网页**（旋转/缩放/视角/配色/透视/爆炸/步进演示全参数实时同步，左侧支持切换 v0.6 原版机身或 v0.7 机身+2.25" 屏）

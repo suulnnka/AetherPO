@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AetherPO 同屏 3D 对比 — 上版 2.25" 屏 (v0.6) vs 新版 2.79" 斜屏 (v0.7)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2318181c'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%23e85016'/%3E%3Crect x='6' y='8' width='11' height='4' rx='1' fill='%234fd1e8'/%3E%3Crect x='6' y='16' width='20' height='10' rx='2' fill='%232e2e35'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-inner: #f1f0eb;
+      --bg-outer: #d7d5ce;
+      --ink: #161618;
+      --ink-muted: #5b5b63;
+      --surface: rgba(250, 249, 246, 0.84);
+      --surface-solid: #faf9f6;
+      --surface-hover: rgba(22, 22, 24, 0.07);
+      --hairline: rgba(22, 22, 24, 0.14);
+      --accent: #e85016;
+      --accent-ink: #ffffff;
+      --shadow: 0 10px 30px rgba(20, 20, 24, 0.09);
+    }
+    body[data-stage="dark"] {
+      --bg-inner: #24252b;
+      --bg-outer: #111216;
+      --ink: #f2f2f5;
+      --ink-muted: #9898a3;
+      --surface: rgba(26, 26, 31, 0.84);
+      --surface-solid: #1a1a1f;
+      --surface-hover: rgba(255, 255, 255, 0.09);
+      --hairline: rgba(255, 255, 255, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 50% 44%, var(--bg-inner) 0%, var(--bg-outer) 100%);
+      -webkit-font-smoothing: antialiased;
+      user-select: none; -webkit-user-select: none;
+    }
+
+    #viewport {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      touch-action: none; cursor: grab;
+    }
+    #viewport.dragging { cursor: grabbing; }
+    #viewport.pointer { cursor: pointer; }
+
+    /* Center split divider */
+    .split-line {
+      position: fixed; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: var(--hairline); pointer-events: none; z-index: 6;
+    }
+    .split-badge {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      padding: 4px 8px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--hairline);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px; font-weight: 600; color: var(--ink-muted);
+      letter-spacing: 0.06em; pointer-events: none; z-index: 7;
+    }
+
+    /* Top Header */
+    .hud-top {
+      position: fixed; top: 14px; left: 16px; right: 16px;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; pointer-events: none; z-index: 12;
+    }
+    .pane-card {
+      pointer-events: auto;
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 8px 12px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--hairline);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      max-width: calc(50% - 140px);
+    }
+    .pane-title-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .pane-title { font-size: 14px; font-weight: 600; letter-spacing: 0.01em; }
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+      background: var(--surface-hover); color: var(--ink-muted);
+    }
+    .tag.accent { background: var(--accent); color: #fff; }
+    .pane-spec {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: var(--ink-muted);
+    }
+    .mini-seg {
+      display: inline-flex; background: var(--surface-hover); border-radius: 6px; padding: 2px; gap: 1px;
+      margin-top: 2px; align-self: flex-start;
+    }
+    .mini-seg button {
+      border: 0; background: transparent; color: var(--ink-muted);
+      font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 5px;
+      cursor: pointer; transition: all 0.14s;
+    }
+    .mini-seg button.active { background: var(--ink); color: var(--surface-solid); }
+
+    /* Center Camera Bar */
+    .cam-bar {
+      pointer-events: auto;
+      display: flex; align-items: center; gap: 2px; padding: 4px;
+      border-radius: 10px; background: var(--surface); border: 1px solid var(--hairline);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow); flex-wrap: wrap; justify-content: center;
+    }
+    .btn {
+      appearance: none; border: none; background: transparent; color: var(--ink-muted);
+      font-family: inherit; font-size: 12px; font-weight: 500;
+      padding: 5px 9px; border-radius: 7px; cursor: pointer;
+      transition: background 0.14s, color 0.14s; white-space: nowrap;
+      text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .btn:hover { background: var(--surface-hover); color: var(--ink); }
+    .btn.active { background: var(--ink); color: var(--surface-solid); }
+    .btn.accent.active { background: var(--accent); color: var(--accent-ink); }
+    .sep { width: 1px; height: 16px; background: var(--hairline); margin: 0 3px; flex-shrink: 0; }
+
+    /* Bottom Dock */
+    .hud-bottom {
+      position: fixed; bottom: 16px; left: 16px; right: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      pointer-events: none; z-index: 12;
+    }
+    .readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: var(--ink-muted);
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--hairline);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .dock {
+      pointer-events: auto;
+      display: flex; align-items: center; flex-wrap: wrap; justify-content: center;
+      gap: 6px; padding: 6px 10px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--hairline);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow); max-width: 100%;
+    }
+    .ctrl-block { display: flex; align-items: center; gap: 6px; padding: 0 3px; }
+    .ctrl-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; color: var(--ink-muted); white-space: nowrap;
+    }
+    .seg {
+      display: inline-flex; background: var(--surface-hover); border-radius: 8px; padding: 2px; gap: 1px;
+    }
+    .seg .btn { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
+    .swatch {
+      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+      margin-right: 4px; vertical-align: -1px; border: 1px solid rgba(128,128,128,0.4);
+    }
+    .swatch.dark { background: #1e1e22; }
+    .swatch.white { background: #eceae2; }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 96px; height: 4px;
+      border-radius: 999px; background: var(--hairline); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 13px; height: 13px;
+      border-radius: 50%; background: var(--accent); border: 2px solid var(--surface-solid);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.28);
+    }
+    .val-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right;
+    }
+
+    #fallback {
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+      padding: 24px; text-align: center; z-index: 30;
+    }
+    #fallback.show { display: flex; }
+    .fallback-card {
+      max-width: 420px; padding: 22px; border-radius: 12px;
+      background: var(--surface-solid); border: 1px solid var(--hairline); box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 960px) {
+      .hud-top { flex-wrap: wrap; }
+      .pane-card { max-width: 48%; }
+      .cam-bar { order: 3; width: 100%; }
+    }
+  </style>
+</head>
+<body data-stage="light">
+  <canvas id="viewport" aria-label="AetherPO v0.6 与 v0.7 同步 3D 对比画布"></canvas>
+  <div class="split-line"></div>
+  <div class="split-badge">1:1 SYNC</div>
+
+  <header class="hud-top">
+    <!-- Left Pane Header -->
+    <div class="pane-card">
+      <div class="pane-title-row">
+        <span class="pane-title" id="leftTitle">上一版 v0.6 · 2.25" 屏</span>
+        <span class="tag">76×284 ST7789P3</span>
+      </div>
+      <div class="pane-spec" id="leftSpec">84.4 × 154.0 × 15.6 mm · 平面屏 · 矮轴 · 802050 + 1511</div>
+      <div class="mini-seg" role="group" aria-label="左侧对比机型">
+        <button data-left="v06" class="active">v0.6 原版机身</button>
+        <button data-left="v07_225">v0.7 机身 + 2.25" 屏</button>
+      </div>
+    </div>
+
+    <!-- Synchronized Camera Presets -->
+    <nav class="cam-bar" aria-label="同步视角预设">
+      <button class="btn active" data-cam="iso">3/4 视角</button>
+      <button class="btn" data-cam="front">正视</button>
+      <button class="btn" data-cam="top">顶边</button>
+      <button class="btn" data-cam="side">右侧视</button>
+      <button class="btn" data-cam="back">背面</button>
+      <span class="sep"></span>
+      <button class="btn" id="btnSpin">旋转</button>
+      <span class="sep"></span>
+      <a class="btn" href="v0.7-sloped-visor.html" title="返回 v0.7 详情页">v0.7 详情 ↗</a>
+    </nav>
+
+    <!-- Right Pane Header -->
+    <div class="pane-card" style="text-align:right; align-items:flex-end;">
+      <div class="pane-title-row">
+        <span class="tag accent">142×428 NV3007</span>
+        <span class="pane-title">当前版 v0.7 · 2.79" 斜屏</span>
+      </div>
+      <div class="pane-spec" id="rightSpec">84.4 × 174.2 × 11.0/18.25 mm · 15.0° 斜屏 · MX 热插拔 · 14500 + 2415</div>
+      <div class="mini-seg" role="group" aria-label="右侧喇叭组合">
+        <button data-preset="2415" class="active">84.4 · 2415</button>
+        <button data-preset="3020">88.0 · 3020</button>
+      </div>
+    </div>
+  </header>
+
+  <footer class="hud-bottom">
+    <div class="readout" id="readout">左右 1:1 等比例同步 · 拖拽任意一侧旋转 · 滚轮缩放 · 点击按键 / 拖拽旋钮双屏联动</div>
+    <div class="dock" role="toolbar" aria-label="同步参数控制栏">
+      <div class="ctrl-block">
+        <div class="seg" role="group" aria-label="外壳配色">
+          <button class="btn active" data-finish="dark"><span class="swatch dark"></span>炭黑 MJF</button>
+          <button class="btn" data-finish="white"><span class="swatch white"></span>哑光白</button>
+        </div>
+      </div>
+
+      <span class="sep"></span>
+
+      <div class="ctrl-block">
+        <div class="seg" role="group" aria-label="视图模式">
+          <button class="btn active" data-mode="solid">外观</button>
+          <button class="btn" data-mode="xray">透视</button>
+        </div>
+      </div>
+
+      <span class="sep"></span>
+
+      <div class="ctrl-block">
+        <label class="ctrl-label" for="explodeSlider">爆炸</label>
+        <input id="explodeSlider" type="range" min="0" max="100" value="0" />
+        <span class="val-mono" id="explodeVal">0%</span>
+      </div>
+
+      <span class="sep"></span>
+
+      <div class="ctrl-block">
+        <label class="ctrl-label" for="slopeSlider">倾角</label>
+        <input id="slopeSlider" type="range" min="10" max="20" step="0.5" value="15" />
+        <span class="val-mono" id="slopeVal">15.0°</span>
+      </div>
+
+      <span class="sep"></span>
+
+      <div class="ctrl-block">
+        <button class="btn" id="btnStage">暗棚</button>
+        <button class="btn accent active" id="btnSeq">● 演示</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="fallback" role="alert">
+    <div class="fallback-card">
+      <h2 style="font-size:16px;margin-bottom:8px;">无法加载 3D 渲染引擎</h2>
+      <p style="font-size:13px;color:var(--ink-muted);">请确认网络连接可用以加载 Three.js（jsDelivr CDN）。</p>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(() => {
+  if (typeof THREE === 'undefined') {
+    document.getElementById('fallback').classList.add('show');
+    return;
+  }
+
+  // =========================================================================
+  // Shared Synchronized State
+  // =========================================================================
+  const state = {
+    leftMode: 'v06',     // 'v06' | 'v07_225'
+    v07Preset: '2415',   // '2415' | '3020'
+    finish: 'dark',      // 'dark' | 'white'
+    viewMode: 'solid',   // 'solid' | 'xray'
+    stage: 'light',      // 'light' | 'dark'
+    angle: 15.0,
+    explodeTarget: 0,
+    explodeVal: 0,
+    autoSpin: false,
+    seqPlaying: true,
+    currentStep: 0,
+    seqTimer: 0,
+  };
+
+  const padActive = [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1];
+  const padPress = new Float32Array(16);
+  const sbtnPress = new Float32Array(10);
+  const knobVals = [0.68, 0.45, 0.56, 0.82];
+  const knobNames = ['CUT', 'RES', 'PCH', 'VOL'];
+
+  const SCALE = 0.02; // 1 mm = 0.02 scene units (exact 1:1 physical scale across both viewports)
+  const S = v => v * SCALE;
+
+  // =========================================================================
+  // Single WebGLRenderer + Scissor Split (2 Scenes, 1 Locked Camera)
+  // =========================================================================
+  const canvas = document.getElementById('viewport');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setScissorTest(true);
+
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 80);
+
+  // Shared Studio PMREM Environment
+  function buildStudioEnv() {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x28282d);
+    const addPanel = (color, intensity, w, h, pos, rot) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity) })
+      );
+      m.position.set(...pos);
+      m.rotation.set(...rot);
+      envScene.add(m);
+    };
+    addPanel(0xfffaf2, 2.7, 12, 8, [2, 8, 2], [Math.PI / 2, 0, 0]);
+    addPanel(0xdbe8ff, 1.9, 10, 4, [-8, 3, -2], [0, Math.PI / 2, 0]);
+    addPanel(0xffe6cc, 1.3, 9, 4, [8, 2.5, 3], [0, -Math.PI / 2, 0]);
+    addPanel(0xffffff, 1.6, 10, 2.4, [0, 3.8, 9], [0.35, Math.PI, 0]);
+    addPanel(0x66666d, 0.7, 18, 18, [0, -6, 0], [-Math.PI / 2, 0, 0]);
+    const tex = pmrem.fromScene(envScene, 0.04).texture;
+    pmrem.dispose();
+    return tex;
+  }
+  const studioEnv = buildStudioEnv();
+
+  function createLitScene() {
+    const sc = new THREE.Scene();
+    sc.environment = studioEnv;
+    const hemi = new THREE.HemisphereLight(0xfaf8f5, 0x3b3b42, 0.68);
+    sc.add(hemi);
+    const key = new THREE.DirectionalLight(0xfff7ec, 2.15);
+    key.position.set(3.4, 6.6, 4.0);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 18;
+    const d = 3.2;
+    key.shadow.camera.left = -d; key.shadow.camera.right = d;
+    key.shadow.camera.top = d; key.shadow.camera.bottom = -d;
+    key.shadow.bias = -0.0004; key.shadow.normalBias = 0.014;
+    sc.add(key);
+    const rim = new THREE.DirectionalLight(0xd5e4ff, 0.95);
+    rim.position.set(-4.5, 3.4, -3.5);
+    sc.add(rim);
+    const fill = new THREE.DirectionalLight(0xffeedd, 0.45);
+    fill.position.set(0, -3, 2.5);
+    sc.add(fill);
+    const floorMat = new THREE.ShadowMaterial({ opacity: 0.22 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.004;
+    floor.receiveShadow = true;
+    sc.add(floor);
+    const root = new THREE.Group();
+    sc.add(root);
+    return { scene: sc, root, hemi, key, floorMat };
+  }
+
+  const leftStage = createLitScene();
+  const rightStage = createLitScene();
+
+  // =========================================================================
+  // Shared Textures & Materials
+  // =========================================================================
+  const nylonBump = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 256;
+    const ctx = c.getContext('2d');
+    const img = ctx.createImageData(256, 256);
+    let seed = 1337;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = 110 + Math.floor((rand() - 0.5) * 48);
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+      img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(10, 18);
+    return tex;
+  })();
+
+  const haloTex = (() => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 22, 64, 64, 64);
+    g.addColorStop(0.0, 'rgba(255,255,255,0.0)');
+    g.addColorStop(0.70, 'rgba(255,255,255,0.22)');
+    g.addColorStop(0.89, 'rgba(255,255,255,0.95)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  })();
+
+  // Two synchronized live display textures: 2.25" (284x76 @2x) and 2.79" (428x142 @2x)
+  const scr225Canvas = document.createElement('canvas');
+  scr225Canvas.width = 568; scr225Canvas.height = 152;
+  const scr225Ctx = scr225Canvas.getContext('2d');
+  const scr225Tex = new THREE.CanvasTexture(scr225Canvas);
+  scr225Tex.colorSpace = THREE.SRGBColorSpace;
+  scr225Tex.anisotropy = 4;
+
+  const scr279Canvas = document.createElement('canvas');
+  scr279Canvas.width = 856; scr279Canvas.height = 284;
+  const scr279Ctx = scr279Canvas.getContext('2d');
+  const scr279Tex = new THREE.CanvasTexture(scr279Canvas);
+  scr279Tex.colorSpace = THREE.SRGBColorSpace;
+  scr279Tex.anisotropy = 4;
+
+  const mats = {
+    shellTop: new THREE.MeshStandardMaterial({ color: 0x222328, roughness: 0.76, metalness: 0.05, bumpMap: nylonBump, bumpScale: 0.0018 }),
+    shellBot: new THREE.MeshStandardMaterial({ color: 0x18191d, roughness: 0.80, metalness: 0.04, bumpMap: nylonBump, bumpScale: 0.0018 }),
+    shellBevel: new THREE.MeshStandardMaterial({ color: 0x2c2e35, roughness: 0.65, metalness: 0.08 }),
+    keycap: new THREE.MeshPhysicalMaterial({ color: 0x111216, roughness: 0.22, metalness: 0.02, clearcoat: 0.72, clearcoatRoughness: 0.16 }),
+    keycapAccent: new THREE.MeshPhysicalMaterial({ color: 0xe85016, roughness: 0.26, metalness: 0.02, clearcoat: 0.55, clearcoatRoughness: 0.18 }),
+    smallKey: new THREE.MeshStandardMaterial({ color: 0x303138, roughness: 0.56, metalness: 0.05 }),
+    onKey: new THREE.MeshStandardMaterial({ color: 0xe85016, roughness: 0.45, metalness: 0.04 }),
+    shiftKey: new THREE.MeshStandardMaterial({ color: 0x555660, roughness: 0.52, metalness: 0.05 }),
+    pcbV06: new THREE.MeshStandardMaterial({ color: 0x121316, roughness: 0.42, metalness: 0.15 }),
+    pcbV07: new THREE.MeshStandardMaterial({ color: 0x123326, roughness: 0.42, metalness: 0.16 }),
+    gold: new THREE.MeshStandardMaterial({ color: 0xd9ad4e, roughness: 0.25, metalness: 0.92 }),
+    metal: new THREE.MeshStandardMaterial({ color: 0xc8cdd4, roughness: 0.26, metalness: 0.88 }),
+    darkMetal: new THREE.MeshStandardMaterial({ color: 0x353840, roughness: 0.42, metalness: 0.75 }),
+    switchHousing: new THREE.MeshStandardMaterial({ color: 0x24252a, roughness: 0.55, metalness: 0.05 }),
+    switchTop: new THREE.MeshPhysicalMaterial({ color: 0xdce0e8, roughness: 0.24, transparent: true, opacity: 0.70 }),
+    redStem: new THREE.MeshStandardMaterial({ color: 0xd9362b, roughness: 0.35, metalness: 0.05 }),
+    batBlue: new THREE.MeshStandardMaterial({ color: 0x2979c9, roughness: 0.32, metalness: 0.25 }),
+    lipo: new THREE.MeshStandardMaterial({ color: 0xd2d6dc, roughness: 0.26, metalness: 0.82 }),
+    kapton: new THREE.MeshStandardMaterial({ color: 0xd99b26, roughness: 0.32, metalness: 0.2 }),
+    spkBox: new THREE.MeshStandardMaterial({ color: 0x2e313a, roughness: 0.65, metalness: 0.15 }),
+    lcdFrame: new THREE.MeshStandardMaterial({ color: 0x0e1014, roughness: 0.25, metalness: 0.35 }),
+    lcdGlass: new THREE.MeshPhysicalMaterial({ color: 0x06080b, roughness: 0.05, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.04, transparent: true, opacity: 0.22 }),
+    grilleHole: new THREE.MeshStandardMaterial({ color: 0x0d0e11, roughness: 0.9, metalness: 0.0 }),
+    wireRed: new THREE.MeshStandardMaterial({ color: 0xcc2e25, roughness: 0.5 }),
+    wireBlk: new THREE.MeshStandardMaterial({ color: 0x151517, roughness: 0.5 }),
+    tick: new THREE.MeshBasicMaterial({ color: 0x777782 }),
+    screen225: new THREE.MeshBasicMaterial({ map: scr225Tex }),
+    screen279: new THREE.MeshBasicMaterial({ map: scr279Tex }),
+  };
+
+  const knobMats = [0x1d1e23, 0x3b3d46, 0x676a75, 0xe85016].map(c =>
+    new THREE.MeshStandardMaterial({ color: c, roughness: 0.50, metalness: 0.05, bumpMap: nylonBump, bumpScale: 0.001 })
+  );
+
+  // =========================================================================
+  // Shared Geometry Helpers
+  // =========================================================================
+  function makeRRectShape(w, h, r, cx = 0, cy = 0, isPath = false) {
+    const s = isPath ? new THREE.Path() : new THREE.Shape();
+    const x = cx - w / 2, y = cy - h / 2;
+    const rr = Math.min(r, w / 2, h / 2);
+    s.moveTo(x + rr, y);
+    s.lineTo(x + w - rr, y);
+    s.absarc(x + w - rr, y + rr, rr, -Math.PI / 2, 0, false);
+    s.lineTo(x + w, y + h - rr);
+    s.absarc(x + w - rr, y + h - rr, rr, 0, Math.PI / 2, false);
+    s.lineTo(x + rr, y + h);
+    s.absarc(x + rr, y + h - rr, rr, Math.PI / 2, Math.PI, false);
+    s.lineTo(x, y + rr);
+    s.absarc(x + rr, y + rr, rr, Math.PI, Math.PI * 1.5, false);
+    return s;
+  }
+
+  function makeCirclePath(cx, cy, d) {
+    const p = new THREE.Path();
+    p.absarc(cx, cy, d / 2, 0, Math.PI * 2, true);
+    return p;
+  }
+
+  function extrudeXY(shape, z0, z1, bevel = null, curveSegments = 18) {
+    const opts = { depth: z1 - z0, bevelEnabled: !!bevel, curveSegments };
+    if (bevel) Object.assign(opts, bevel);
+    const geo = new THREE.ExtrudeGeometry(shape, opts);
+    geo.translate(0, 0, z0);
+    geo.rotateX(-Math.PI / 2);
+    geo.scale(SCALE, SCALE, SCALE);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  function extrudeYZ(ptsYZ, x0, x1, bevel = null) {
+    const sh = new THREE.Shape();
+    sh.moveTo(ptsYZ[0][0], ptsYZ[0][1]);
+    for (let i = 1; i < ptsYZ.length; i++) sh.lineTo(ptsYZ[i][0], ptsYZ[i][1]);
+    sh.closePath();
+    const opts = { depth: x1 - x0, bevelEnabled: !!bevel, curveSegments: 8 };
+    if (bevel) Object.assign(opts, bevel);
+    const geo = new THREE.ExtrudeGeometry(sh, opts);
+    geo.translate(0, 0, x0);
+    geo.rotateY(Math.PI / 2);
+    geo.scale(SCALE, SCALE, SCALE);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  // Sculpted Cherry/DSA MX keycap (for v0.7)
+  const mxCapGeo = (() => {
+    const segs = 32;
+    const rings = [
+      { half: 8.95, r: 1.5, z: 0.0 },
+      { half: 8.85, r: 1.5, z: 1.2 },
+      { half: 7.90, r: 1.7, z: 5.5 },
+      { half: 7.05, r: 1.85, z: 8.4 },
+      { half: 6.55, r: 1.80, z: 9.0 },
+      { half: 4.80, r: 1.40, z: 8.55 },
+    ];
+    function sampleRRect(half, r, t) {
+      const a = t * Math.PI * 2;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const sx = ca >= 0 ? 1 : -1, sy = sa >= 0 ? 1 : -1;
+      const inner = half - r;
+      return [
+        sx * inner + r * Math.sign(ca) * Math.pow(Math.abs(ca), 0.72),
+        sy * inner + r * Math.sign(sa) * Math.pow(Math.abs(sa), 0.72),
+      ];
+    }
+    const pos = [], idx = [];
+    for (let ri = 0; ri < rings.length; ri++) {
+      const { half, r, z } = rings[ri];
+      for (let si = 0; si < segs; si++) {
+        const [x, y] = sampleRRect(half, r, si / segs);
+        pos.push(S(x), S(z), S(-y));
+      }
+    }
+    const cIdx = rings.length * segs;
+    pos.push(0, S(8.35), 0);
+    for (let ri = 0; ri < rings.length - 1; ri++) {
+      const r0 = ri * segs, r1 = (ri + 1) * segs;
+      for (let si = 0; si < segs; si++) {
+        const sn = (si + 1) % segs;
+        idx.push(r0 + si, r0 + sn, r1 + sn, r0 + si, r1 + sn, r1 + si);
+      }
+    }
+    const topR = (rings.length - 1) * segs;
+    for (let si = 0; si < segs; si++) idx.push(topR + si, topR + ((si + 1) % segs), cIdx);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    return geo;
+  })();
+
+  // Low-profile 1U keycap (for v0.6)
+  const lpCapGeo = extrudeXY(
+    makeRRectShape(16.0, 16.0, 1.4), 0.6, 3.8,
+    { bevelEnabled: true, bevelThickness: 0.75, bevelSize: 0.75, bevelSegments: 3 }
+  );
+
+  const fluteGeo = new THREE.BoxGeometry(S(0.45), S(6.5), S(0.45));
+
+  function makeKnob(idx, name, x, yZ, zPos, interactiveList) {
+    const kg = new THREE.Group();
+    kg.position.set(S(x), S(zPos), S(yZ));
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(S(6.15), S(6.3), S(7.0), 32), knobMats[idx]);
+    body.position.y = S(3.5);
+    body.castShadow = body.receiveShadow = true;
+    body.userData = { type: 'knob', index: idx, name };
+    kg.add(body);
+    interactiveList.push(body);
+    const topCap = new THREE.Mesh(new THREE.CylinderGeometry(S(5.7), S(6.15), S(0.5), 32), knobMats[idx]);
+    topCap.position.y = S(7.25);
+    kg.add(topCap);
+    for (let f = 0; f < 28; f++) {
+      const a = (f / 28) * Math.PI * 2;
+      const fm = new THREE.Mesh(fluteGeo, knobMats[idx]);
+      fm.position.set(Math.cos(a) * S(6.2), S(3.45), Math.sin(a) * S(6.2));
+      fm.rotation.y = -a;
+      kg.add(fm);
+    }
+    const ind = new THREE.Mesh(
+      new THREE.BoxGeometry(S(0.65), S(0.18), S(3.2)),
+      new THREE.MeshBasicMaterial({ color: idx === 3 ? 0xfff3ec : 0xd8d8df })
+    );
+    ind.position.set(0, S(7.55), S(-2.8));
+    kg.add(ind);
+    return kg;
+  }
+
+  function disposeGroup(grp) {
+    while (grp.children.length) {
+      const ch = grp.children.pop();
+      if (ch.children && ch.children.length) disposeGroup(ch);
+      if (ch.geometry && ch.geometry !== mxCapGeo && ch.geometry !== lpCapGeo && ch.geometry !== fluteGeo) {
+        ch.geometry.dispose();
+      }
+    }
+  }
+
+  // =========================================================================
+  // Model Builder A: v0.6 (2.25" Flat Screen, 84.4 x 154.0 x 15.6 mm)
+  // =========================================================================
+  function buildV06Model(targetRoot) {
+    disposeGroup(targetRoot);
+    const C = {
+      caseW: 84.4, caseL: 154.0, cornerR: 2.2, wall: 2.0, bottomFloor: 1.6,
+      pcbBottomZ: 8.0, pcbT: 1.6, pcbTopZ: 9.6, plateT: 1.5, deckZ: 14.6, topZ: 15.6, splitZ: 8.8,
+      pcbW: 80.0, pcbL: 148.6, pcbCutXMax: 20.2, pcbCutYMin: 51.4,
+      colXs: [-1.5 * 19.05, -0.5 * 19.05, 0.5 * 19.05, 1.5 * 19.05],
+      rowYs: [-1.25, -20.30, -39.35, -58.40],
+      encY: 18.6, headerY: 59.0, visorY: 50.3, visorW: 77.2, visorH: 38.0,
+      scrGlassX: -7.8, scrGlassW: 62.5, scrGlassH: 17.9, scrGlassT: 2.36,
+      scrAaX: -9.8, scrAaW: 55.8, scrAaH: 15.2,
+      sbtnPwrX: 32.2, sbtnR1Y: 44.8, sbtnR2Y: 35.8,
+      spkX: 32.2, spkY: 59.0, spkW: 11.4, spkH: 15.4,
+      batX: -7.5, batY: 63.75, portAudioY: 40.3, portUsbX: 27.5,
+    };
+    const sbtnScrXs = [-1.5, -0.5, 0.5, 1.5].map(i => C.scrAaX + i * (55.8 / 4));
+    const sbtnPts = [
+      ...sbtnScrXs.map(x => [x, C.sbtnR1Y]), [C.sbtnPwrX, C.sbtnR1Y],
+      ...sbtnScrXs.map(x => [x, C.sbtnR2Y]), [C.sbtnPwrX, C.sbtnR2Y],
+    ];
+
+    const layers = {
+      bot:  { group: new THREE.Group(), offset: 0 },
+      bat:  { group: new THREE.Group(), offset: 24 },
+      pcb:  { group: new THREE.Group(), offset: 48 },
+      comp: { group: new THREE.Group(), offset: 74 },
+      top:  { group: new THREE.Group(), offset: 104 },
+      caps: { group: new THREE.Group(), offset: 134 },
+    };
+    Object.values(layers).forEach(l => targetRoot.add(l.group));
+
+    const interactive = [], pads = [], sbtns = [], knobs = [], leds = [];
+    const boxMM = (w, l, h, cx, cy, z0, mat) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(S(w), S(h), S(l)), mat);
+      m.position.set(S(cx), S(z0 + h / 2), S(-cy));
+      m.castShadow = m.receiveShadow = true;
+      return m;
+    };
+    const cylMM = (d, h, cx, cy, z0, mat, segs = 24) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(S(d / 2), S(d / 2), S(h), segs), mat);
+      m.position.set(S(cx), S(z0 + h / 2), S(-cy));
+      m.castShadow = m.receiveShadow = true;
+      return m;
+    };
+
+    // Bottom shell
+    {
+      const g = layers.bot.group;
+      const floorM = new THREE.Mesh(extrudeXY(makeRRectShape(C.caseW - 1.4, C.caseL - 1.4, C.cornerR - 0.2), 0.35, C.bottomFloor, { bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.65, bevelSegments: 2 }), mats.shellBot);
+      floorM.castShadow = floorM.receiveShadow = true; g.add(floorM);
+      const ws = makeRRectShape(C.caseW, C.caseL, C.cornerR);
+      ws.holes.push(makeRRectShape(C.caseW - 2 * C.wall, C.caseL - 2 * C.wall, 1.0, 0, 0, true));
+      const wm = new THREE.Mesh(extrudeXY(ws, 1.4, C.splitZ), mats.shellBot);
+      wm.castShadow = wm.receiveShadow = true; g.add(wm);
+      for (const side of [-1, 1]) for (let gy = -55; gy <= -15; gy += 3.0) {
+        g.add(boxMM(0.45, 0.85, 4.4, side * (C.caseW / 2 + 0.05), gy, 2.9, mats.shellBevel));
+      }
+    }
+
+    // 802050 Battery
+    {
+      const g = layers.bat.group;
+      const b = new THREE.Mesh(extrudeXY(makeRRectShape(49.5, 19.5, 1.8, C.batX, C.batY), 1.9, 9.4, { bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25, bevelSegments: 2 }), mats.lipo);
+      b.castShadow = b.receiveShadow = true; g.add(b);
+      g.add(boxMM(4.2, 18.8, 7.5, C.batX + 23.0, C.batY, 1.9, mats.kapton));
+      g.add(boxMM(1.0, 10.0, 1.0, C.batX + 13.0, C.batY - 12.0, 5.0, mats.wireRed));
+      g.add(boxMM(1.0, 10.0, 1.0, C.batX + 16.0, C.batY - 12.0, 5.0, mats.wireBlk));
+    }
+
+    // L-Notched PCB
+    {
+      const g = layers.pcb.group;
+      const hy = C.pcbL / 2;
+      const sh = new THREE.Shape();
+      sh.moveTo(-40, -hy); sh.lineTo(40, -hy); sh.lineTo(40, hy);
+      sh.lineTo(C.pcbCutXMax, hy); sh.lineTo(C.pcbCutXMax, C.pcbCutYMin); sh.lineTo(-40, C.pcbCutYMin);
+      sh.closePath();
+      const pm = new THREE.Mesh(extrudeXY(sh, C.pcbBottomZ, C.pcbTopZ), mats.pcbV06);
+      pm.castShadow = pm.receiveShadow = true; g.add(pm);
+      g.add(boxMM(18.0, 18.0, 3.0, -6.25, 38.0, C.pcbBottomZ - 3.0, mats.metal));
+      g.add(boxMM(9.0, 7.35, 3.16, C.portUsbX, hy - 3.1, C.pcbBottomZ - 3.16, mats.metal));
+      for (const side of [-1, 1]) {
+        g.add(boxMM(11.2, 6.0, 5.0, side * (40.0 - 5.6), C.portAudioY, C.pcbBottomZ - 5.0, mats.switchHousing));
+        const br = new THREE.Mesh(new THREE.CylinderGeometry(S(2.9), S(2.9), S(2.6), 20), mats.metal);
+        br.rotation.z = Math.PI / 2;
+        br.position.set(S(side * 41.1), S(C.pcbBottomZ - 2.5), S(-C.portAudioY));
+        g.add(br);
+      }
+    }
+
+    // Components: 2.25" flat LCD + 1511 speaker + switches + encoders
+    {
+      const g = layers.comp.group;
+      const lcdZ0 = C.pcbTopZ + 1.1;
+      g.add(boxMM(C.scrGlassW, C.scrGlassH, C.scrGlassT, C.scrGlassX, C.headerY, lcdZ0, mats.lcdFrame));
+      const sp = new THREE.Mesh(new THREE.PlaneGeometry(S(55.3), S(14.8)), mats.screen225);
+      sp.rotation.x = -Math.PI / 2;
+      sp.position.set(S(C.scrAaX), S(lcdZ0 + C.scrGlassT + 0.05), S(-C.headerY));
+      g.add(sp);
+      const gp = new THREE.Mesh(new THREE.PlaneGeometry(S(C.scrAaW), S(C.scrAaH)), mats.lcdGlass);
+      gp.rotation.x = -Math.PI / 2;
+      gp.position.set(S(C.scrAaX), S(lcdZ0 + C.scrGlassT + 0.14), S(-C.headerY));
+      g.add(gp);
+      g.add(boxMM(C.spkW - 0.4, C.spkH - 0.4, 3.3, C.spkX, C.spkY, C.pcbTopZ + 0.1, mats.spkBox));
+      for (const x of C.colXs) {
+        g.add(boxMM(11.7, 11.7, 4.5, x, C.encY, C.pcbTopZ, mats.metal));
+        g.add(cylMM(5.6, 5.0, x, C.encY, C.pcbTopZ + 4.5, mats.darkMetal, 16));
+      }
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        const x = C.colXs[c], y = C.rowYs[r];
+        g.add(boxMM(13.8, 13.8, 3.5, x, y, C.pcbTopZ, mats.switchHousing));
+        g.add(boxMM(13.2, 13.2, 2.2, x, y, C.pcbTopZ + 3.5, mats.switchTop));
+        g.add(cylMM(4.4, 2.2, x, y, C.pcbTopZ + 5.7, mats.redStem, 14));
+      }
+    }
+
+    // Top Shell (flat 15.6mm, 3 recessed trays)
+    {
+      const g = layers.top.group;
+      const plateBotZ = C.deckZ - C.plateT;
+      const ss = makeRRectShape(C.caseW, C.caseL, C.cornerR);
+      ss.holes.push(makeRRectShape(C.caseW - 2 * C.wall, C.caseL - 2 * C.wall, 1.0, 0, 0, true));
+      const sm = new THREE.Mesh(extrudeXY(ss, C.splitZ + 0.25, plateBotZ), mats.shellTop);
+      sm.castShadow = sm.receiveShadow = true; g.add(sm);
+
+      const seam = makeRRectShape(C.caseW - 0.7, C.caseL - 0.7, C.cornerR - 0.3);
+      seam.holes.push(makeRRectShape(C.caseW - 2 * C.wall, C.caseL - 2 * C.wall, 1.0, 0, 0, true));
+      g.add(new THREE.Mesh(extrudeXY(seam, C.splitZ, C.splitZ + 0.28), mats.shellBot));
+
+      const ps = makeRRectShape(C.caseW, C.caseL, C.cornerR);
+      for (const x of C.colXs) for (const y of C.rowYs) ps.holes.push(makeRRectShape(14.0, 14.0, 0.25, x, y, true));
+      for (const x of C.colXs) ps.holes.push(makeCirclePath(x, C.encY, 7.6));
+      ps.holes.push(makeRRectShape(C.scrAaW, C.scrAaH, 0.6, C.scrAaX, C.headerY, true));
+      for (let ix = -2; ix <= 2; ix++) for (let iy = -3; iy <= 3; iy++) {
+        ps.holes.push(makeCirclePath(C.spkX + ix * 2.1, C.spkY + iy * 2.1, 1.2));
+      }
+      const pm = new THREE.Mesh(extrudeXY(ps, plateBotZ, C.deckZ), mats.shellTop);
+      pm.castShadow = pm.receiveShadow = true; g.add(pm);
+
+      const bs = makeRRectShape(C.caseW - 0.5, C.caseL - 0.5, C.cornerR - 0.2);
+      bs.holes.push(makeRRectShape(77.2, 77.4, 1.4, 0, -29.825, true));
+      bs.holes.push(makeRRectShape(77.2, 16.4, 1.4, 0, C.encY, true));
+      bs.holes.push(makeRRectShape(C.visorW, C.visorH, 1.4, 0, C.visorY, true));
+      const bm = new THREE.Mesh(extrudeXY(bs, C.deckZ, C.topZ - 0.25, { bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25, bevelSegments: 2 }), mats.shellTop);
+      bm.castShadow = bm.receiveShadow = true; g.add(bm);
+
+      for (const x of C.colXs) g.add(boxMM(0.7, 1.4, 0.12, x, C.encY + 7.2, C.deckZ, mats.tick));
+    }
+
+    // Controls: 4x4 low-profile keycaps, 10x small buttons, 4x fluted knobs
+    {
+      const g = layers.caps.group;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        const idx = r * 4 + c;
+        const x = C.colXs[c], y = C.rowYs[r];
+        const m = new THREE.Mesh(lpCapGeo, (r === 3 && c === 0) ? mats.keycapAccent : mats.keycap);
+        const baseY = S(C.deckZ + 0.5);
+        m.position.set(S(x), baseY, S(-y));
+        m.castShadow = m.receiveShadow = true;
+        m.userData = { type: 'pad', index: idx, baseY };
+        g.add(m); pads[idx] = m; interactive.push(m);
+
+        const lMat = new THREE.MeshBasicMaterial({ color: 0x000000, map: haloTex, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+        leds[idx] = lMat;
+        const halo = new THREE.Mesh(new THREE.PlaneGeometry(S(18.0), S(18.0)), lMat);
+        halo.rotation.x = -Math.PI / 2;
+        halo.position.set(S(x), S(C.deckZ + 0.12), S(-y));
+        g.add(halo);
+      }
+
+      const sGeo = extrudeXY(makeRRectShape(9.4, 4.6, 0.85), 0, 2.3, { bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.28, bevelSegments: 2 });
+      const labels = ['SOUND', 'PATTERN', 'WRITE', 'FX', 'ON', 'TRIM', 'MIX', 'BPM', 'CLEAR', 'SHIFT'];
+      sbtnPts.forEach(([x, y], i) => {
+        const kMat = i === 4 ? mats.onKey : i === 9 ? mats.shiftKey : mats.smallKey;
+        const m = new THREE.Mesh(sGeo, kMat);
+        const baseY = S(C.deckZ - 0.6);
+        m.position.set(S(x), baseY, S(-y));
+        m.castShadow = m.receiveShadow = true;
+        m.userData = { type: 'sbtn', index: i, label: labels[i], baseY };
+        g.add(m); sbtns.push(m); interactive.push(m);
+      });
+
+      for (let i = 0; i < 4; i++) {
+        const kg = makeKnob(i, knobNames[i], C.colXs[i], -C.encY, C.deckZ + 0.6, interactive);
+        g.add(kg); knobs.push(kg);
+      }
+    }
+
+    return { layers, interactive, pads, sbtns, knobs, leds };
+  }
+
+  // =========================================================================
+  // Model Builder B: v0.7 Sloped Visor (supports both 2.79" and 2.25" screens!)
+  // =========================================================================
+  function buildV07Model(targetRoot, opts = { preset: '2415', angle: 15.0, screenType: '279' }) {
+    disposeGroup(targetRoot);
+    const is3020 = opts.preset === '3020';
+    const is225 = opts.screenType === '225';
+    const caseW = is3020 ? 88.0 : 84.4, wall = 2.0, innerW = caseW - 2 * wall, pcbW = innerW - 0.8;
+    const spkW = is3020 ? 30.0 : 24.0, spkH = is3020 ? 20.0 : 15.0, spkT = is3020 ? 5.5 : 4.5;
+    const fhInnerY = is3020 ? 20.6 : 15.6;
+    const botFloor = 1.6, underPcb = 2.8, pcbBotZ = botFloor + underPcb, pcbT = 1.6, pcbTopZ = pcbBotZ + pcbT;
+    const deckZ = pcbTopZ + 5.0, splitZ = 5.2;
+    const th = opts.angle * Math.PI / 180;
+    const lcdW = is225 ? 62.5 : 69.43, lcdH = is225 ? 17.9 : 24.38;
+    const lcdAaW = is225 ? 55.8 : 64.14, lcdAaH = is225 ? 15.2 : 21.28;
+    const rampLen = 28.0, rampY0 = 128.0;
+    const rampY1 = rampY0 + rampLen * Math.cos(th);
+    const fhTopZ = deckZ + rampLen * Math.sin(th);
+    const fhCeilZ = fhTopZ - 1.2;
+    const bulkY0 = Math.round(rampY1 * 10) / 10, bulkT = 1.6, bulkY1 = bulkY0 + bulkT;
+    const pcbY0 = 2.4, pcbY1 = bulkY0 - 0.2, pcbL = pcbY1 - pcbY0;
+    const caseL = bulkY1 + fhInnerY + wall;
+    const batLen = 50.5, batDia = 14.2, batBayW = 51.0, divW = 1.6;
+    const batX0 = -innerW / 2, batX1 = batX0 + batBayW, spkX0 = batX1 + divW, spkX1 = innerW / 2;
+    const colXs = [-1.5 * 19.05, -0.5 * 19.05, 0.5 * 19.05, 1.5 * 19.05];
+    const rowYs = [18.6, 37.65, 56.7, 75.75];
+    const encY = 95.6, r2Y = 110.5, r1Y = 124.5, lineY = 117.5, usbCenterY = 138.0;
+    const fXs = is3020 ? [-26.5, -10.5, 5.5, 21.5] : [-27.0, -11.0, 5.0, 21.0];
+    const onX = is3020 ? 34.0 : 33.0;
+
+    const midY = caseL / 2;
+    const yL = y => y - midY;
+    const hw = caseW / 2, cornerR = 2.2;
+
+    const layers = {
+      bot:  { group: new THREE.Group(), offset: 0 },
+      pcb:  { group: new THREE.Group(), offset: 26 },
+      int:  { group: new THREE.Group(), offset: 54 },
+      top:  { group: new THREE.Group(), offset: 90 },
+      caps: { group: new THREE.Group(), offset: 128 },
+    };
+    Object.values(layers).forEach(l => targetRoot.add(l.group));
+
+    const interactive = [], pads = [], sbtns = [], knobs = [], leds = [];
+    const boxSpec = (w, l, h, cx, cy, z0, mat) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(S(w), S(h), S(l)), mat);
+      m.position.set(S(cx), S(z0 + h / 2), S(-yL(cy)));
+      m.castShadow = m.receiveShadow = true;
+      return m;
+    };
+    const cylSpecZ = (d, h, cx, cy, z0, mat, segs = 20) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(S(d / 2), S(d / 2), S(h), segs), mat);
+      m.position.set(S(cx), S(z0 + h / 2), S(-yL(cy)));
+      m.castShadow = m.receiveShadow = true;
+      return m;
+    };
+
+    // Bottom shell
+    {
+      const g = layers.bot.group;
+      const fm = new THREE.Mesh(extrudeXY(makeRRectShape(caseW - 1.6, caseL - 1.6, cornerR - 0.3), 0.3, botFloor, { bevelEnabled: true, bevelThickness: 0.3, bevelSize: 0.55, bevelSegments: 2 }), mats.shellBot);
+      fm.castShadow = fm.receiveShadow = true; g.add(fm);
+      const ws = makeRRectShape(caseW, caseL, cornerR);
+      ws.holes.push(makeRRectShape(innerW, caseL - 2 * wall, 1.0, 0, 0, true));
+      const wm = new THREE.Mesh(extrudeXY(ws, botFloor - 0.1, splitZ), mats.shellBot);
+      wm.castShadow = wm.receiveShadow = true; g.add(wm);
+      for (const side of [-1, 1]) for (let gy = 20; gy <= 72; gy += 3.0) {
+        g.add(boxSpec(0.45, 0.9, 2.8, side * (hw + 0.05), gy, 1.8, mats.shellBevel));
+      }
+      g.add(boxSpec(innerW, bulkT, splitZ + 2.5 - botFloor, 0, (bulkY0 + bulkY1) / 2, botFloor, mats.shellBot));
+      g.add(boxSpec(divW, fhInnerY, splitZ + 2.5 - botFloor, (batX1 + spkX0) / 2, (bulkY1 + caseL - wall) / 2, botFloor, mats.shellBot));
+    }
+
+    // PCB + Hot-swap + ESP32 + Ports + MX switches
+    {
+      const g = layers.pcb.group;
+      g.add(boxSpec(pcbW, pcbL, pcbT, 0, (pcbY0 + pcbY1) / 2, pcbBotZ, mats.pcbV07));
+      for (const x of colXs) for (const y of rowYs) {
+        g.add(boxSpec(12.6, 4.4, 1.85, x, y - 3.2, pcbBotZ - 1.85, mats.switchHousing));
+        g.add(boxSpec(2.2, 1.6, 1.85, x - 4.4, y - 3.2, pcbBotZ - 1.88, mats.gold));
+      }
+      g.add(boxSpec(18.0, 18.0, 3.1, -13.0, 144.0, pcbTopZ, mats.metal));
+      g.add(boxSpec(7.5, 18.0, 0.85, -25.75, 144.0, pcbTopZ, mats.pcbV07));
+      g.add(boxSpec(7.4, 9.0, 3.16, pcbW / 2 - 2.9, usbCenterY, pcbTopZ, mats.metal));
+      g.add(boxSpec(0.6, 7.6, 2.2, hw + 0.08, usbCenterY, pcbTopZ + 0.48, mats.grilleHole));
+      for (const side of [-1, 1]) {
+        g.add(boxSpec(13.8, 6.1, 5.0, side * (pcbW / 2 - 6.7), lineY, pcbTopZ, mats.switchHousing));
+        const br = new THREE.Mesh(new THREE.CylinderGeometry(S(2.9), S(2.9), S(2.6), 20), mats.metal);
+        br.rotation.z = Math.PI / 2;
+        br.position.set(S(side * (hw - 0.4)), S(pcbTopZ + 2.5), S(-yL(lineY)));
+        g.add(br);
+      }
+      for (const x of colXs) {
+        g.add(boxSpec(11.7, 11.7, 4.5, x, encY, pcbTopZ, mats.metal));
+        g.add(cylSpecZ(5.6, 4.2, x, encY, pcbTopZ + 7.5, mats.metal, 16));
+      }
+      for (const x of colXs) for (const y of rowYs) {
+        g.add(boxSpec(13.8, 13.8, 5.0, x, y, pcbTopZ, mats.switchHousing));
+        g.add(boxSpec(13.2, 13.2, 4.8, x, y, deckZ, mats.switchTop));
+        g.add(boxSpec(4.1, 1.25, 3.4, x, y, deckZ + 4.2, mats.redStem));
+        g.add(boxSpec(1.25, 4.1, 3.4, x, y, deckZ + 4.2, mats.redStem));
+      }
+    }
+
+    // Forehead Internals (14500 + Speaker)
+    const fhYC = (bulkY1 + caseL - wall) / 2;
+    const batZC = botFloor + 0.5 + batDia / 2;
+    const spkXC = (spkX0 + spkX1) / 2;
+    {
+      const g = layers.int.group;
+      const batCyl = new THREE.Mesh(new THREE.CylinderGeometry(S(batDia / 2), S(batDia / 2), S(batLen), 26), mats.batBlue);
+      batCyl.rotation.z = Math.PI / 2;
+      batCyl.position.set(S(batX0 + 0.5 + batLen / 2), S(batZC), S(-yL(fhYC)));
+      batCyl.castShadow = batCyl.receiveShadow = true; g.add(batCyl);
+      const posCap = new THREE.Mesh(new THREE.CylinderGeometry(S(2.8), S(2.8), S(1.4), 16), mats.metal);
+      posCap.rotation.z = Math.PI / 2;
+      posCap.position.set(S(batX0 + 0.5 + batLen + 0.6), S(batZC), S(-yL(fhYC)));
+      g.add(posCap);
+      const spkZ1 = fhCeilZ - 0.5;
+      g.add(boxSpec(spkW, spkH, spkT, spkXC, fhYC, spkZ1 - spkT, mats.spkBox));
+    }
+
+    // Top Shell + Sloped Visor + Screen
+    {
+      const g = layers.top.group;
+      const seam = makeRRectShape(caseW - 0.6, caseL - 0.6, cornerR - 0.25);
+      seam.holes.push(makeRRectShape(innerW, caseL - 2 * wall, 1.0, 0, 0, true));
+      g.add(new THREE.Mesh(extrudeXY(seam, splitZ, splitZ + 0.28), mats.shellBot));
+
+      const deckCy = yL(rampY0 / 2);
+      const ds = makeRRectShape(caseW, rampY0, cornerR, 0, deckCy);
+      for (const x of colXs) for (const y of rowYs) ds.holes.push(makeRRectShape(14.0, 14.0, 0.3, x, yL(y), true));
+      for (const x of colXs) ds.holes.push(makeCirclePath(x, yL(encY), 7.6));
+      const dm = new THREE.Mesh(extrudeXY(ds, splitZ + 0.25, deckZ), mats.shellTop);
+      dm.castShadow = dm.receiveShadow = true; g.add(dm);
+
+      const rs = makeRRectShape(caseW - 0.5, rampY0 - 0.5, cornerR - 0.2, 0, deckCy);
+      rs.holes.push(makeRRectShape(77.4, 77.4, 1.4, 0, yL(47.175), true));
+      rs.holes.push(makeRRectShape(77.4, 16.4, 1.4, 0, yL(encY), true));
+      rs.holes.push(makeRRectShape(77.4, 21.0, 1.4, 0, yL(117.5), true));
+      const rm = new THREE.Mesh(extrudeXY(rs, deckZ, deckZ + 0.65, { bevelEnabled: true, bevelThickness: 0.18, bevelSize: 0.18, bevelSegments: 2 }), mats.shellTop);
+      rm.castShadow = rm.receiveShadow = true; g.add(rm);
+      for (const x of colXs) g.add(boxSpec(0.7, 1.5, 0.12, x, encY + 7.2, deckZ, mats.tick));
+
+      const vPts = [
+        [yL(rampY0), splitZ + 0.25], [yL(caseL), splitZ + 0.25],
+        [yL(caseL), fhTopZ], [yL(rampY1), fhTopZ], [yL(rampY0), deckZ],
+      ];
+      const vm = new THREE.Mesh(extrudeYZ(vPts, -hw + 0.35, hw - 0.35, { bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 2 }), mats.shellTop);
+      vm.castShadow = vm.receiveShadow = true; g.add(vm);
+
+      // Sloped LCD (2.79" or 2.25")
+      const cT = Math.cos(th), sT = Math.sin(th);
+      const sMid = rampLen / 2;
+      const scrGroup = new THREE.Group();
+      scrGroup.position.set(0, S(deckZ + sMid * sT), S(-yL(rampY0 + sMid * cT)));
+      scrGroup.rotation.x = th - Math.PI / 2;
+      const bp = new THREE.Mesh(new THREE.BoxGeometry(S(lcdW), S(lcdH), S(0.45)), mats.lcdFrame);
+      bp.position.z = S(0.28); scrGroup.add(bp);
+      const ap = new THREE.Mesh(new THREE.PlaneGeometry(S(lcdAaW), S(lcdAaH)), is225 ? mats.screen225 : mats.screen279);
+      ap.position.z = S(0.54); scrGroup.add(ap);
+      const gp = new THREE.Mesh(new THREE.PlaneGeometry(S(lcdW - 0.8), S(lcdH - 0.8)), mats.lcdGlass);
+      gp.position.z = S(0.62); scrGroup.add(gp);
+      g.add(scrGroup);
+
+      // Forehead speaker grille
+      const cols = is3020 ? 7 : 6, rows = is3020 ? 4 : 3;
+      for (let ix = 0; ix < cols; ix++) for (let iy = 0; iy < rows; iy++) {
+        g.add(cylSpecZ(1.45, 0.25, spkXC + (ix - (cols - 1) / 2) * 3.1, fhYC + (iy - (rows - 1) / 2) * 3.1, fhTopZ + 0.16, mats.grilleHole, 12));
+      }
+      g.add(boxSpec(34.0, 1.4, 0.15, batX0 + 25.5, fhYC, fhTopZ + 0.22, mats.shellBevel));
+    }
+
+    // Controls: 4x4 Sculpted MX Keycaps + 10x Tactile Buttons + 4x Fluted Knobs
+    {
+      const g = layers.caps.group;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+        const idx = (3 - r) * 4 + c;
+        const x = colXs[c], y = rowYs[r];
+        const m = new THREE.Mesh(mxCapGeo, (r === 0 && c === 0) ? mats.keycapAccent : mats.keycap);
+        const baseY = S(deckZ + 6.0);
+        m.position.set(S(x), baseY, S(-yL(y)));
+        m.castShadow = m.receiveShadow = true;
+        m.userData = { type: 'pad', index: idx, baseY };
+        g.add(m); pads[idx] = m; interactive.push(m);
+
+        const lMat = new THREE.MeshBasicMaterial({ color: 0x000000, map: haloTex, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+        leds[idx] = lMat;
+        const halo = new THREE.Mesh(new THREE.PlaneGeometry(S(18.2), S(18.2)), lMat);
+        halo.rotation.x = -Math.PI / 2;
+        halo.position.set(S(x), S(deckZ + 0.15), S(-yL(y)));
+        g.add(halo);
+      }
+
+      const sGeoW = extrudeXY(makeRRectShape(9.6, 4.6, 0.85), 0, 2.2, { bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.28, bevelSegments: 2 });
+      const sGeoN = extrudeXY(makeRRectShape(7.6, 4.6, 0.85), 0, 2.2, { bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.28, bevelSegments: 2 });
+      const defs = [
+        ...fXs.map((x, i) => ({ x, y: r1Y, geo: sGeoW, mat: mats.smallKey, label: ['SOUND', 'PATTERN', 'WRITE', 'FX'][i] })),
+        { x: onX, y: r1Y, geo: sGeoN, mat: mats.onKey, label: 'ON' },
+        ...fXs.map((x, i) => ({ x, y: r2Y, geo: sGeoW, mat: mats.smallKey, label: ['TRIM', 'MIX', 'BPM', 'CLEAR'][i] })),
+        { x: onX, y: r2Y, geo: sGeoN, mat: mats.shiftKey, label: 'SHIFT' },
+      ];
+      defs.forEach((b, i) => {
+        const m = new THREE.Mesh(b.geo, b.mat);
+        const baseY = S(deckZ + 0.15);
+        m.position.set(S(b.x), baseY, S(-yL(b.y)));
+        m.castShadow = m.receiveShadow = true;
+        m.userData = { type: 'sbtn', index: i, label: b.label, baseY };
+        g.add(m); sbtns.push(m); interactive.push(m);
+      });
+
+      for (let i = 0; i < 4; i++) {
+        const kg = makeKnob(i, knobNames[i], colXs[i], -yL(encY), deckZ + 0.5, interactive);
+        g.add(kg); knobs.push(kg);
+      }
+    }
+
+    return { layers, interactive, pads, sbtns, knobs, leds, caseW, caseL, fhTopZ };
+  }
+
+  let leftModel = null, rightModel = null;
+
+  function rebuildBoth() {
+    if (state.leftMode === 'v06') {
+      leftModel = buildV06Model(leftStage.root);
+      document.getElementById('leftTitle').textContent = '上一版 v0.6 · 2.25" 屏';
+      document.getElementById('leftSpec').textContent = '84.4 × 154.0 × 15.6 mm · 平面屏 · 矮轴 · 802050 + 1511';
+    } else {
+      leftModel = buildV07Model(leftStage.root, { preset: state.v07Preset, angle: state.angle, screenType: '225' });
+      document.getElementById('leftTitle').textContent = 'v0.7 机身 + 2.25" 屏';
+      document.getElementById('leftSpec').textContent = `${leftModel.caseW.toFixed(1)} × ${leftModel.caseL.toFixed(1)} × 11.0/${leftModel.fhTopZ.toFixed(2)} mm · ${state.angle.toFixed(1)}° 斜屏 · 仅对比屏幕尺寸`;
+    }
+    rightModel = buildV07Model(rightStage.root, { preset: state.v07Preset, angle: state.angle, screenType: '279' });
+    document.getElementById('rightSpec').textContent = `${rightModel.caseW.toFixed(1)} × ${rightModel.caseL.toFixed(1)} × 11.0/${rightModel.fhTopZ.toFixed(2)} mm · ${state.angle.toFixed(1)}° 斜屏 · MX 热插拔 · 14500 + ${state.v07Preset}`;
+    applyVisuals();
+  }
+
+  function applyVisuals() {
+    const dark = state.finish === 'dark';
+    const xray = state.viewMode === 'xray';
+    mats.shellTop.color.setHex(dark ? 0x222328 : 0xe9e6de);
+    mats.shellBot.color.setHex(dark ? 0x18191d : 0xdad6cb);
+    mats.shellBevel.color.setHex(dark ? 0x2e3038 : 0xd0ccc0);
+    mats.keycap.color.setHex(dark ? 0x121317 : 0xf4f2ec);
+    mats.keycap.roughness = dark ? 0.22 : 0.36;
+    mats.keycap.clearcoat = dark ? 0.72 : 0.25;
+    mats.smallKey.color.setHex(dark ? 0x303138 : 0x3a3b42);
+    mats.tick.color.setHex(dark ? 0x7a7b86 : 0x6e6c66);
+    [mats.shellTop, mats.shellBot, mats.shellBevel].forEach(m => {
+      m.transparent = xray;
+      m.opacity = xray ? 0.22 : 1.0;
+      m.depthWrite = !xray;
+      m.needsUpdate = true;
+    });
+  }
+
+  // =========================================================================
+  // Synchronized Dual Screen Renderers (284x76 vs 428x142)
+  // =========================================================================
+  function drawScreens(t) {
+    const pulse = state.seqPlaying && padActive[state.currentStep] ? 1.0 - (state.seqTimer / 0.121) * 0.55 : 0.46;
+    const cut = 0.5 + knobVals[0] * 1.4, res = 0.3 + knobVals[1] * 0.9;
+    const colors = ['#4fd1e8', '#8a94a0', '#e6a23c', '#e85016'];
+
+    // 1. v0.6 2.25" 284x76 (568x152)
+    {
+      const ctx = scr225Ctx, W = 568, H = 152;
+      ctx.fillStyle = '#06090e'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(0, 0, W, 24);
+      ctx.font = '600 13px ui-monospace, monospace';
+      ctx.fillStyle = '#8aa0b8'; ctx.fillText('AETHERPO v0.6', 10, 17);
+      ctx.fillStyle = '#e85016'; ctx.fillText(state.seqPlaying ? '▶ PLAY' : '■ STOP', 132, 17);
+      ctx.fillStyle = '#cfd8e3'; ctx.fillText('124 BPM', 214, 17);
+      ctx.fillStyle = '#5ed3f3'; ctx.fillText('2.25" 284×76', 294, 17);
+      for (let i = 0; i < 16; i++) {
+        ctx.fillStyle = (i === state.currentStep && state.seqPlaying) ? '#e85016' : padActive[i] ? '#5ed3f3' : '#1e2833';
+        ctx.fillRect(416 + i * 8.6, 8, 6, 8);
+      }
+      const midY = 74;
+      ctx.strokeStyle = 'rgba(94,211,243,0.16)'; ctx.beginPath(); ctx.moveTo(10, midY); ctx.lineTo(W - 10, midY); ctx.stroke();
+      for (let i = 0; i < 88; i++) {
+        const u = i / 87;
+        const env = Math.exp(-Math.pow((u - 0.28) * 3.8, 2)) + 0.55 * Math.exp(-Math.pow((u - 0.64) * 5.2, 2));
+        const wave = Math.abs(Math.sin(u * 38 * cut + t * 4.5) * Math.cos(u * 17 * res - t * 2.1));
+        const h = Math.max(2, env * (16 + wave * 32) * (0.65 + pulse * 0.65));
+        const bx = 14 + u * (W - 28);
+        ctx.fillStyle = u < 0.32 ? '#6ee7ff' : '#35b6e8';
+        ctx.fillRect(bx, midY - h, 3.2, h * 2);
+      }
+      const phX = 14 + ((state.currentStep + (state.seqPlaying ? state.seqTimer / 0.121 : 0)) / 16) * (W - 28);
+      ctx.fillStyle = '#e85016'; ctx.fillRect(phX, 30, 2, 84);
+      const colW = (W - 24) / 4;
+      for (let i = 0; i < 4; i++) {
+        const cx = 12 + i * colW;
+        ctx.fillStyle = '#18212b'; ctx.fillRect(cx + 4, 128, colW - 14, 12);
+        ctx.fillStyle = colors[i]; ctx.fillRect(cx + 4, 128, (colW - 14) * knobVals[i], 12);
+        ctx.font = '600 11px ui-monospace, monospace';
+        ctx.fillStyle = '#8091a3'; ctx.fillText(knobNames[i], cx + 4, 123);
+        ctx.fillStyle = '#d9e2ec'; ctx.fillText(Math.round(knobVals[i] * 100) + '%', cx + colW - 40, 123);
+      }
+      scr225Tex.needsUpdate = true;
+    }
+
+    // 2. v0.7 2.79" 428x142 (856x284)
+    {
+      const ctx = scr279Ctx, W = 856, H = 284;
+      ctx.fillStyle = '#070a10'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(0, 0, W, 38);
+      ctx.font = '600 18px ui-monospace, monospace';
+      ctx.fillStyle = '#8aa2ba'; ctx.fillText('AETHERPO v0.7', 18, 25);
+      ctx.fillStyle = '#e85016'; ctx.fillText(state.seqPlaying ? '▶ PLAY' : '■ STOP', 196, 25);
+      ctx.fillStyle = '#d6dfe9'; ctx.fillText('124 BPM', 310, 25);
+      ctx.fillStyle = '#5ed3f3'; ctx.fillText('2.79" 428×142 · 2.82× PX', 420, 25);
+      for (let i = 0; i < 16; i++) {
+        ctx.fillStyle = (i === state.currentStep && state.seqPlaying) ? '#e85016' : padActive[i] ? '#5ed3f3' : '#1e2834';
+        ctx.fillRect(682 + i * 10, 13, 7, 12);
+      }
+      const midY = 132;
+      ctx.strokeStyle = 'rgba(94,211,243,0.16)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(16, midY); ctx.lineTo(W - 16, midY); ctx.stroke();
+      for (let i = 0; i < 128; i++) {
+        const u = i / 127;
+        const env = Math.exp(-Math.pow((u - 0.26) * 3.6, 2)) + 0.62 * Math.exp(-Math.pow((u - 0.63) * 4.8, 2)) + 0.25 * Math.exp(-Math.pow((u - 0.85) * 6.5, 2));
+        const wave = Math.abs(Math.sin(u * 42 * cut + t * 4.5) * Math.cos(u * 19 * res - t * 2.1));
+        const h = Math.max(3, env * (26 + wave * 52) * (0.65 + pulse * 0.65));
+        const bx = 18 + u * (W - 36);
+        ctx.fillStyle = u < 0.34 ? '#6ee7ff' : '#35b6e8';
+        ctx.fillRect(bx, midY - h, 4.2, h * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.fillRect(bx, midY - h * 0.3, 4.2, h * 0.6);
+      }
+      const phX = 18 + ((state.currentStep + (state.seqPlaying ? state.seqTimer / 0.121 : 0)) / 16) * (W - 36);
+      ctx.fillStyle = '#e85016'; ctx.fillRect(phX, 48, 3, 168);
+      const colW = (W - 32) / 4;
+      for (let i = 0; i < 4; i++) {
+        const cx = 16 + i * colW;
+        ctx.fillStyle = '#18212b'; ctx.fillRect(cx + 6, 246, colW - 20, 18);
+        ctx.fillStyle = colors[i]; ctx.fillRect(cx + 6, 246, (colW - 20) * knobVals[i], 18);
+        ctx.font = '600 16px ui-monospace, monospace';
+        ctx.fillStyle = '#8aa0b8'; ctx.fillText(knobNames[i], cx + 6, 238);
+        ctx.fillStyle = '#e2eaf2'; ctx.fillText(Math.round(knobVals[i] * 100) + '%', cx + colW - 56, 238);
+      }
+      scr279Tex.needsUpdate = true;
+    }
+  }
+
+  // =========================================================================
+  // Synchronized Orbit Camera & Dual-Pane Raycasting
+  // =========================================================================
+  const orbit = {
+    theta: 0.50, phi: 0.88, radius: 7.4,
+    target: new THREE.Vector3(0, 0.22, 0),
+    tTheta: 0.50, tPhi: 0.88, tRadius: 7.4,
+    tTarget: new THREE.Vector3(0, 0.22, 0),
+  };
+
+  const camPresets = {
+    iso:   { theta: 0.50, phi: 0.88, radius: 7.4, y: 0.22 },
+    front: { theta: 0.0,  phi: 0.08, radius: 7.0, y: 0.22 },
+    top:   { theta: Math.PI, phi: 1.46, radius: 5.2, y: 0.22 },
+    side:  { theta: Math.PI / 2, phi: 1.45, radius: 6.4, y: 0.20 },
+    back:  { theta: Math.PI + 0.35, phi: 2.38, radius: 7.2, y: 0.14 },
+  };
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const readout = document.getElementById('readout');
+  let isDragging = false, activeKnob = -1, lastX = 0, lastY = 0, downX = 0, downY = 0;
+
+  function hitTestPane(e) {
+    const w = window.innerWidth, h = window.innerHeight, halfW = w / 2;
+    const isLeft = e.clientX < halfW;
+    const localX = isLeft ? e.clientX : e.clientX - halfW;
+    pointer.x = (localX / halfW) * 2 - 1;
+    pointer.y = -(e.clientY / h) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const list = isLeft ? leftModel.interactive : rightModel.interactive;
+    const hits = raycaster.intersectObjects(list, false);
+    return hits.length ? hits[0].object : null;
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    downX = lastX = e.clientX; downY = lastY = e.clientY;
+    const hit = hitTestPane(e);
+    if (hit && hit.userData.type === 'knob') {
+      activeKnob = hit.userData.index;
+      canvas.classList.add('dragging');
+      return;
+    }
+    isDragging = true;
+    canvas.classList.add('dragging');
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if (activeKnob >= 0) {
+      knobVals[activeKnob] = Math.max(0, Math.min(1, knobVals[activeKnob] + (dx - dy) * 0.006));
+      readout.textContent = `双机同步 · ENC-${activeKnob + 1} ${knobNames[activeKnob]} ${Math.round(knobVals[activeKnob] * 100)}%`;
+      return;
+    }
+    if (isDragging) {
+      orbit.tTheta -= dx * 0.0075;
+      orbit.tPhi = Math.max(0.05, Math.min(Math.PI - 0.08, orbit.tPhi - dy * 0.0075));
+      return;
+    }
+    const hit = hitTestPane(e);
+    canvas.classList.toggle('pointer', !!hit);
+    if (hit) {
+      const u = hit.userData;
+      if (u.type === 'pad') readout.textContent = `双机同步 · PAD ${String(u.index + 1).padStart(2, '0')} (${padActive[u.index] ? 'ON' : 'OFF'})`;
+      else if (u.type === 'knob') readout.textContent = `双机同步 · ENC-${u.index + 1} ${u.name} ${Math.round(knobVals[u.index] * 100)}% (拖拽调节)`;
+      else if (u.type === 'sbtn') readout.textContent = `双机同步 · BTN ${u.label}`;
+    }
+  });
+
+  canvas.addEventListener('pointerup', e => {
+    const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+    if (moved < 5 && activeKnob < 0) {
+      const hit = hitTestPane(e);
+      if (hit) {
+        const u = hit.userData;
+        if (u.type === 'pad') { padActive[u.index] = padActive[u.index] ? 0 : 1; padPress[u.index] = 1.0; }
+        else if (u.type === 'sbtn') {
+          sbtnPress[u.index] = 1.0;
+          if (u.label === 'ON') toggleSeq();
+          if (u.label === 'CLEAR') padActive.fill(0);
+        }
+      }
+    }
+    isDragging = false; activeKnob = -1;
+    canvas.classList.remove('dragging');
+  });
+
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    orbit.tRadius = Math.max(3.2, Math.min(16.0, orbit.tRadius + e.deltaY * 0.005));
+  }, { passive: false });
+
+  // =========================================================================
+  // UI Event Bindings
+  // =========================================================================
+  document.querySelectorAll('[data-left]').forEach(b => b.addEventListener('click', () => {
+    state.leftMode = b.dataset.left;
+    document.querySelectorAll('[data-left]').forEach(x => x.classList.toggle('active', x === b));
+    rebuildBoth();
+  }));
+
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    state.v07Preset = b.dataset.preset;
+    document.querySelectorAll('[data-preset]').forEach(x => x.classList.toggle('active', x === b));
+    rebuildBoth();
+  }));
+
+  document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => {
+    const p = camPresets[b.dataset.cam];
+    if (!p) return;
+    document.querySelectorAll('[data-cam]').forEach(x => x.classList.toggle('active', x === b));
+    orbit.tTheta = p.theta; orbit.tPhi = p.phi;
+    orbit.tRadius = p.radius + state.explodeTarget * 3.4;
+    orbit.tTarget.set(0, p.y + state.explodeTarget * 1.15, 0);
+  }));
+
+  document.querySelectorAll('[data-finish]').forEach(b => b.addEventListener('click', () => {
+    state.finish = b.dataset.finish;
+    document.querySelectorAll('[data-finish]').forEach(x => x.classList.toggle('active', x === b));
+    applyVisuals();
+  }));
+
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    state.viewMode = b.dataset.mode;
+    document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
+    applyVisuals();
+  }));
+
+  const btnSpin = document.getElementById('btnSpin');
+  btnSpin.addEventListener('click', () => {
+    state.autoSpin = !state.autoSpin;
+    btnSpin.classList.toggle('active', state.autoSpin);
+  });
+
+  const explodeSlider = document.getElementById('explodeSlider');
+  const explodeValEl = document.getElementById('explodeVal');
+  explodeSlider.addEventListener('input', () => {
+    const v = Number(explodeSlider.value);
+    state.explodeTarget = v / 100;
+    explodeValEl.textContent = v + '%';
+    orbit.tTarget.y = 0.22 + state.explodeTarget * 1.15;
+    if (state.explodeTarget > 0.25 && orbit.tRadius < 8.6) orbit.tRadius = 7.4 + state.explodeTarget * 3.4;
+  });
+
+  const slopeSlider = document.getElementById('slopeSlider');
+  const slopeValEl = document.getElementById('slopeVal');
+  slopeSlider.addEventListener('input', () => {
+    state.angle = parseFloat(slopeSlider.value);
+    slopeValEl.textContent = state.angle.toFixed(1) + '°';
+    rebuildBoth();
+  });
+
+  const btnStage = document.getElementById('btnStage');
+  btnStage.addEventListener('click', () => {
+    state.stage = state.stage === 'light' ? 'dark' : 'light';
+    document.body.dataset.stage = state.stage;
+    btnStage.textContent = state.stage === 'dark' ? '亮棚' : '暗棚';
+    [leftStage, rightStage].forEach(st => {
+      st.floorMat.opacity = state.stage === 'dark' ? 0.55 : 0.22;
+      st.key.intensity = state.stage === 'dark' ? 1.85 : 2.15;
+      st.hemi.intensity = state.stage === 'dark' ? 0.40 : 0.68;
+    });
+  });
+
+  const btnSeq = document.getElementById('btnSeq');
+  function toggleSeq() {
+    state.seqPlaying = !state.seqPlaying;
+    btnSeq.classList.toggle('active', state.seqPlaying);
+    btnSeq.textContent = state.seqPlaying ? '● 演示' : '▶ 演示';
+  }
+  btnSeq.addEventListener('click', toggleSeq);
+
+  function handleResize() {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+  window.addEventListener('resize', handleResize);
+  handleResize();
+  rebuildBoth();
+
+  // =========================================================================
+  // Synchronized Render Loop
+  // =========================================================================
+  let lastTime = performance.now();
+
+  function updateModelAnim(model) {
+    if (!model) return;
+    Object.values(model.layers).forEach(l => {
+      l.group.position.y = S(l.offset * state.explodeVal);
+    });
+    for (let i = 0; i < 16; i++) {
+      const pm = model.pads[i];
+      if (pm) pm.position.y = pm.userData.baseY - S(1.8 * padPress[i]);
+      const lm = model.leds[i];
+      if (lm) {
+        if (state.seqPlaying && i === state.currentStep) lm.color.setHex(0xff5b1f);
+        else if (padActive[i]) lm.color.setHex(0x28c6e8);
+        else lm.color.setHex(0x000000);
+      }
+    }
+    for (let i = 0; i < model.sbtns.length; i++) {
+      const sm = model.sbtns[i];
+      if (sm) sm.position.y = sm.userData.baseY - S(0.8 * sbtnPress[i]);
+    }
+    for (let i = 0; i < model.knobs.length; i++) {
+      model.knobs[i].rotation.y = -(knobVals[i] - 0.5) * 4.7;
+    }
+  }
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    const t = now / 1000;
+
+    if (state.seqPlaying) {
+      state.seqTimer += dt;
+      if (state.seqTimer >= 0.121) {
+        state.seqTimer -= 0.121;
+        state.currentStep = (state.currentStep + 1) % 16;
+      }
+    }
+
+    for (let i = 0; i < 16; i++) if (padPress[i] > 0) padPress[i] = Math.max(0, padPress[i] - dt * 6);
+    for (let i = 0; i < 10; i++) if (sbtnPress[i] > 0) sbtnPress[i] = Math.max(0, sbtnPress[i] - dt * 6);
+
+    state.explodeVal += (state.explodeTarget - state.explodeVal) * Math.min(1, dt * 8.5);
+    if (state.autoSpin && !isDragging && activeKnob < 0) orbit.tTheta += dt * 0.36;
+
+    const damp = Math.min(1, dt * 10);
+    orbit.theta += (orbit.tTheta - orbit.theta) * damp;
+    orbit.phi += (orbit.tPhi - orbit.phi) * damp;
+    orbit.radius += (orbit.tRadius - orbit.radius) * damp;
+    orbit.target.lerp(orbit.tTarget, damp);
+
+    camera.position.set(
+      orbit.target.x + orbit.radius * Math.sin(orbit.phi) * Math.sin(orbit.theta),
+      orbit.target.y + orbit.radius * Math.cos(orbit.phi),
+      orbit.target.z + orbit.radius * Math.sin(orbit.phi) * Math.cos(orbit.theta)
+    );
+    camera.lookAt(orbit.target);
+
+    updateModelAnim(leftModel);
+    updateModelAnim(rightModel);
+    drawScreens(t);
+
+    const w = window.innerWidth, h = window.innerHeight;
+    const halfW = Math.floor(w / 2);
+    camera.aspect = halfW / Math.max(1, h);
+    camera.updateProjectionMatrix();
+
+    // Render Left Half (v0.6 or v0.7+2.25")
+    renderer.setViewport(0, 0, halfW, h);
+    renderer.setScissor(0, 0, halfW, h);
+    renderer.render(leftStage.scene, camera);
+
+    // Render Right Half (v0.7 2.79")
+    renderer.setViewport(halfW, 0, w - halfW, h);
+    renderer.setScissor(halfW, 0, w - halfW, h);
+    renderer.render(rightStage.scene, camera);
+  }
+
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
